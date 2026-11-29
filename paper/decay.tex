@@ -1,0 +1,56 @@
+\section{Exponential decay of correlations}\label{sec:decay}
+
+This section proves Corollary~\ref{cor:decay}. Let \(\Psi\), \(\sigma\), \(M\) and \(J_n\) be as in Theorem~B and Section~\ref{sec:proofB}. The windows \(J_n=(\beta_-,\beta_+)\) have rational endpoints computed from \(n\), so their midpoints \(q_n\) are computable rationals. The interaction \(H_n=q_n\Psi\) has the anchored terms of \(\Psi\) multiplied by \(q_n\), so its terms take the values \(0\) and \(q_n\). At inverse temperature one its finite-volume weights are \(e^{-q_nH_\Lam}\), where \(H_\Lam\) is the Hamiltonian of \(\Psi\) in Section~\ref{sec:model}. Hence the specification of \(H_n\) at inverse temperature one is the specification of \(\Psi\) at \(\beta=q_n\in J_n\), and both have the same DLR measures.
+
+\begin{lemma}[Clustering from arbitrary-volume mixing]\label{lem:clustering}
+Let \(\gamma\) be the specification of a finite-range interaction on a finite alphabet on \(\Z^2\), satisfying \eqref{eq:wsm} with constants \(C,c\), and let \(\mu\) be a DLR measure of \(\gamma\). For disjoint finite \(E,F\subset\Z^2\) and functions \(f,g\) of the spins in \(E\) and in \(F\), respectively,
+\[
+|\Cov_\mu(f,g)|\le 2C|E|\,\|f\|_\infty\|g\|_\infty e^{-c\dist(E,F)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(L=\dist(E,F)\ge1\) and \(\Lam=\{v\in\Z^2:\dist(v,E)<L\}\). This set is finite, contains \(E\) and is disjoint from \(F\). If \(v\in E\) and \(u\notin\Lam\), then \(\dist(v,u)\ge\dist(u,E)\ge L\), so \(\dist(v,\Lam^c)\ge L\). Write \(\gamma^\omega_\Lam(f)\) for the expectation of \(f\) under \(\gamma_\Lam\) with exterior \(\omega_{\Lam^c}\). Since \(g\) depends only on spins off \(\Lam\), the DLR equations give
+\[
+\mu(fg)=\int g(\omega)\,\gamma^\omega_\Lam(f)\,\mu(d\omega),\qquad
+\mu(f)=\int \gamma^{\omega'}_\Lam(f)\,\mu(d\omega').
+\]
+For two exteriors \(\omega,\omega'\), the function \(f\) depends only on spins in \(E\), so
+\begin{align*}
+|\gamma^\omega_\Lam(f)-\gamma^{\omega'}_\Lam(f)|
+&\le2\|f\|_\infty\,\dtv\bigl((\gamma^\omega_\Lam)_E,(\gamma^{\omega'}_\Lam)_E\bigr)\\
+&\le2C\|f\|_\infty\sum_{v\in E}e^{-c\dist(v,\Lam^c)}
+\le2C|E|\,\|f\|_\infty e^{-cL}.
+\end{align*}
+Averaging over \(\omega'\) bounds \(|\gamma^\omega_\Lam(f)-\mu(f)|\) by the same quantity. Therefore
+\[
+|\Cov_\mu(f,g)|=\Bigl|\int g(\omega)\bigl(\gamma^\omega_\Lam(f)-\mu(f)\bigr)\mu(d\omega)\Bigr|
+\le2C|E|\,\|f\|_\infty\|g\|_\infty e^{-cL}.
+\]
+\end{proof}
+
+\begin{lemma}[Nondecay in the symmetric ordered mixture]\label{lem:nondecay}
+Let \(\mu^+\) be a translation-invariant probability measure on \(\mathcal B^{\Z^2}\) with \(\mu^+(M_0)\ge1/4\), and let \(\mu^-\) be its image under the sitewise involution \(\sigma\). Put \(\nu=(\mu^++\mu^-)/2\). Then \(\nu\) is translation invariant, \(\nu(M_x)=0\) and \(\Cov_\nu(M_x,M_y)=\mu^+(M_xM_y)\) for all \(x,y\). For every square \(\Lam_L=\{0,\ldots,L-1\}^2\),
+\[
+\frac1{L^4}\sum_{x,y\in\Lam_L}\Cov_\nu(M_x,M_y)\ge\frac1{16}.
+\]
+Consequently neither \(\Cov_\nu(M_0,M_z)\) nor \(\mu^+(M_0M_z)\) tends to zero as \(|z|\to\infty\).
+\end{lemma}
+
+\begin{proof}
+Translation invariance of \(\mu^-\) and \(\nu\) follows from that of \(\mu^+\), since \(\sigma\) acts at every site. As \(M\circ\sigma=-M\), we have \(\mu^-(M_x)=-\mu^+(M_x)\) and \(\mu^-(M_xM_y)=\mu^+(M_xM_y)\). Hence \(\nu(M_x)=0\) and \(\Cov_\nu(M_x,M_y)=\nu(M_xM_y)=\mu^+(M_xM_y)\). With \(S_L=\sum_{x\in\Lam_L}M_x\), Jensen's inequality and translation invariance give
+\[
+\sum_{x,y\in\Lam_L}\mu^+(M_xM_y)=\mu^+(S_L^2)\ge\mu^+(S_L)^2=L^4\mu^+(M_0)^2\ge\frac{L^4}{16}.
+\]
+Suppose \(\Cov_\nu(M_0,M_z)\to0\) as \(|z|\to\infty\), and choose \(R\) such that \(|\Cov_\nu(M_0,M_z)|\le1/32\) whenever \(|z|_\infty>R\). By translation invariance \(\Cov_\nu(M_x,M_y)=\Cov_\nu(M_0,M_{y-x})\). Since \(M\) takes values in \(\{-1/2,0,1/2\}\), every covariance here is at most \(1/4\) in absolute value, and at most \(L^2(2R+1)^2\) pairs in \(\Lam_L\) have \(|y-x|_\infty\le R\). Hence the average above is at most \((2R+1)^2/(4L^2)+1/32\), which is less than \(1/16\) for large \(L\). This contradiction proves the claim for \(\nu\), and the identity \(\Cov_\nu(M_0,M_z)=\mu^+(M_0M_z)\) proves it for \(\mu^+\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:decay}]
+Let \(\beta\in J_n\) and let \(U(n)\) halt. By Theorem~B, \(\Psi\) has at \(\beta\) exactly one DLR measure \(\mu_\beta\) and its specification satisfies \eqref{eq:wsm} with some constants \(C',c\). Lemma~\ref{lem:clustering} gives the bound in \textup{(i)} with \(C=2C'\). Since \(\sigma\) permutes the terms of \(\Psi\) (Lemma~\ref{lem:doubling}), every finite-volume Hamiltonian is invariant under the sitewise action of \(\sigma\), so the image of a DLR measure under \(\sigma\) is again a DLR measure. Uniqueness gives \(\mu_\beta\circ\sigma^{-1}=\mu_\beta\), and therefore \(\mu_\beta(M_x)=-\mu_\beta(M_x)=0\). In particular the raw correlation \(\mu_\beta(M_0M_x)\) equals \(\Cov_{\mu_\beta}(M_0,M_x)\) and decays exponentially.
+
+Let \(\beta\in J_n\) and let \(U(n)\) run forever. By Theorem~B there are translation-invariant DLR measures \(\mu^+\) and \(\mu^-\) at \(\beta\), exchanged by \(\sigma\), with \(\mu^+(M_0)\ge1/4\). The DLR measures form a convex set, so \(\nu_\beta=(\mu^++\mu^-)/2\) is a DLR measure. Lemma~\ref{lem:nondecay} proves \textup{(ii)}.
+
+Let \(\mathsf P\) be a property of probability measures that every measure satisfying the bound in \textup{(i)}, for some constants, has, and that implies \(\Cov(M_0,M_x)\to0\) as \(|x|\to\infty\). If \(U(n)\) halts, the only DLR measure at every \(\beta\in J_n\) has \(\mathsf P\). If \(U(n)\) runs forever, \(\nu_\beta\) is a DLR measure without \(\mathsf P\) at every \(\beta\in J_n\). The windows are computable from \(n\), so an algorithm deciding, at rational inverse temperatures in the windows, whether every Gibbs state of \(\Psi\) has \(\mathsf P\) would decide the halting problem. At \(\beta=q_n\) the DLR measures are those of \(H_n\) at inverse temperature one, so the set of \(n\) for which every DLR measure of \(H_n\) has \(\mathsf P\) is \(\{n:U(n)\text{ halts}\}\); the finite table of \(H_n\) is computable from \(n\).
+
+For the rational weights, a search over rationals with certified enclosures of \(e^{-\beta_+}\) and \(e^{-\beta_-}\) computes a rational \(w_n\) with \(e^{-\beta_+}<w_n<e^{-\beta_-}\); the search terminates because this interval is open and nonempty. Put \(\beta_n'=-\log w_n\in J_n\). The interaction \(\beta_n'\Psi\) has Boltzmann weights \(1\) and \(w_n\) at inverse temperature one, and its specification is that of \(\Psi\) at \(\beta_n'\). The preceding paragraph applies with \(\beta_n'\) in place of \(q_n\).
+\end{proof}

@@ -1,0 +1,104 @@
+\section{Closed windows and two stationary laws on the line}\label{sec:closed-windows}
+
+Let \(F\) be the automaton constructed for Theorem~A. Its alphabet is \(\A\), its fixed clock period is \(T\ge2\), and
+\[
+ A_n=8^{n+n_0},\qquad I_n=(2^{-A_n},2^{1-A_n}).
+\]
+Theorem~A holds for every sufficiently large final offset \(n_0\) (Appendix~\ref{sec:constants}). Here \(n_0\) is in addition so large that the receiver slack displayed in the proof of Lemma~\ref{lem:window-uniform} holds on every window; this is a choice of the one rule, made before any input \(n\) is fixed. Write \(P_\varepsilon\) for the uniform whole-symbol replacement kernel. The random map \(\Phi_{\varepsilon,t}\) means \(t\) updates with one common innovation field for all starting rows. A local map is nonconstant if two starting rows give different output symbols at that site. All probabilities below concern the innovations, not a distribution chosen for the starting row.
+
+\begin{lemma}[Uniformity on a halting window]\label{lem:window-uniform}
+Fix \(n\) for which \(U(n)\) halts. There are \(C_n<\infty\) and \(c_n>0\), independent of \(\varepsilon\in I_n\), such that, for every site \(x\) and integer \(t\ge0\),
+\begin{equation}\label{eq:uniform-map}
+ \Pr\{\eta\mapsto\Phi_{\varepsilon,t}(\eta)(x)\text{ is nonconstant}\}\le C_n e^{-c_nt}.
+\end{equation}
+Consequently the same estimate, multiplied by \(|B|\), bounds nonconstancy on any finite set \(B\). The constants need not be uniform in \(n\), and no effective bound in \(n\) is asserted. The lemma concerns the construction with its last small-rate choice made with the strict margins below; it is not a consequence of the two alternatives of Theorem~A alone.
+\end{lemma}
+
+\begin{proof}
+We expose the parameter dependence in the proofs of Sections~\ref{sec:estimates} and~\ref{sec:dynamics}. Put
+\[
+ a=2^{-A_n-1},\qquad b=2^{-A_n},\qquad p=\varepsilon/2\in(a,b).
+\]
+The lock is at \(n+1\) by Lemma~\ref{lem:locking}. The true locked tape, and hence the first halted rank \(K\), depend on \(n\) and its halting computation, not on \(p\) or on the local stripe phases. This is exactly the distinction between the read-only operand and the arbitrary physical data in the proof of that lemma.
+
+First consider the helpers. In Lemma~\ref{lem:receiver-mixing} the reset depth and the all-input failure coefficient satisfy
+\[
+ d_{\rm rec}(p)\le C p^{-14},\qquad
+ q_{\rm rec}(p)\le C'p^{29/2}+C''p^{36}+h(p),
+\]
+where \(h\) is smaller than every fixed power of \(p\) and the constants are fixed after the receiver template and helper counts are chosen. These are the last two paragraphs of that proof, following its prefix and eight-slab construction. Section~\ref{sec:receiver} explains why the polynomial dependence on the hardwired \(n_0\) is absorbed by choosing \(n_0\) last. The same final small-\(p\) choice can therefore enforce the receiver slack
+\[
+ (2r_0d_{\rm rec}(p)+1)q_{\rm rec}(p)\le\tfrac12
+\]
+throughout all construction windows: the displayed product tends to zero with at least a positive power of \(p\). This is a choice of the one rule, before \(n\) is fixed, not a retuning at an endpoint. On the present window \(d_{\rm rec}(p)\le D_n\) for a finite \(D_n\), for example a fixed enlargement of \(Ca^{-14}\). The slab-chain argument in the same proof gives a bound \(2\exp[-(\log2)t/D_n]\) after its bounded command burn-in. Variable integer slab depths cause no problem: for each \(p\) use its own depth, and then bound \(\lfloor t/d_{\rm rec}(p)\rfloor\) from below using \(D_n\). All these reset tests work for every common exogenous reference trajectory; no independence from that trajectory is required.
+
+The reference-register refresh probability in Lemma~\ref{lem:stripes} is
+\[
+ \rho(p)=2p^{b_h+1}(1-p)\ge 2a^{b_h+1}(1-b)=:\rho_n>0.
+\]
+Once such a refresh occurs its proposal is independent of all incoming states, and subsequent common proposals and replacements preserve agreement. A finite physical cone has polynomially many necessary reference reads. Thus the final paragraph of Lemma~\ref{lem:stripes}, using the preceding receiver bound, gives constants \(H_n'<\infty\) and \(h_n>0\) common to this window for the nonconstancy of each helper slot at time \(t\). Here and below a polynomial factor in \(t\) is absorbed by decreasing a strictly positive exponential rate. All geometric ranges, slots and cone dimensions are fixed with the physical rule. This proves the required uniform helper estimate, including the undecoded storage.
+
+Next consider the finite-cap cluster estimate. Lemma~\ref{lem:sparse-witness} states its raw constants independently of the rate as well as of rank and translation. The choices of short and long admission exponents and helper counts in Lemma~\ref{lem:joint} are fixed before the final \(n_0\). We keep those constants and their strict slack. Its auxiliary ranks are the first ranks satisfying
+\[
+ \min(P,T)^{j_s}\ge p^{-17},\qquad
+ \min(P,T)^{j_l}\ge p^{-(b_h+6)},
+\]
+with the fixed enlargements specified there. Since \(p\ge a\), these integers are bounded by their thresholds at \(a\), with the same fixed enlargements. For a fixed cap \(K\), every ball type used in that proof therefore has radius at most some finite \(R_n\ge1\), uniformly over \(p\in(a,b)\). One may take a fixed multiple of \(\max(P,T)^{\max(K+1,j_s(a),j_l(a))+c_0}\), increasing the fixed integer \(c_0\) for its collars and rounding. If a type is absent for a particular \(p\) it is simply omitted.
+
+Let \(r_\lambda(p)\) and \(a_\lambda(p)\) be the radii and probability bounds in that proof. Its displayed equation~\eqref{eq:ballsum} gives
+\[
+ \sum_\lambda C_1 r_\lambda(p)^4\sqrt{a_\lambda(p)}<\tfrac12,
+ \qquad C_1\ge1.
+\]
+In particular \(a_\lambda(p)\le1/4\). Zero-probability types can be omitted. Hence the positive rate extracted in the last paragraph of the proof has the uniform lower bound
+\[
+ \kappa(p)=\min_\lambda
+ \frac{-\log a_\lambda(p)}{2r_\lambda(p)}
+ \ge\frac{\log2}{R_n}.
+\]
+That paragraph retains disjoint marked balls from a path reaching max-distance \(u\), whose radii sum to at least \(u/8\). Reserving half of the product probability gives the factor \(\exp[-(\log2)u/(8R_n)]\). The other half, with all center counts, sums to at most \(\sum_{j\ge1}(1/2)^j\). Thus the cluster tail has both a uniform positive exponent and a uniform finite prefactor. This uses the proof's finite cap; no maximum over unbounded ranks is taken.
+
+Finally, the burn-in in Lemma~\ref{lem:ascent} is bounded on this window. Its geometric displacements and centered tests are functions of \(P,T,m,K\) only. The additional required helper innovation prefixes have depths bounded using \(a\), as above. Lemma~\ref{lem:cap-cut} uses the same fixed halted literal for every \(p\) in this window. Choose a common finite burn-in larger than all these past extents.
+
+Repeat Section~\ref{sec:halting}. In the late half of a site's physical cone the probability that some helper read has input dependence is at most a fixed polynomial in \(t\) times a window-uniform exponential. If the helpers have no such dependence and the output map is nonconstant, select two starting rows producing different outputs and trace a differing data input backwards. This is possible until the midpoint, since a common replacement erases a discrepancy and equal inputs have equal proposals. Every disputed vertex has a live data value in at least one of the two histories. Lemma~\ref{lem:ascent} therefore places the entire late disputed chain in the same noise-measurable marked set, regardless of which history supplied that live value. The chain has temporal span at least \(t/2-O(1)\). The just-proved uniform cluster bound controls its probability. These two exceptional noise events cover nonconstancy for every pair of starts simultaneously; a union over starting rows is unnecessary. There are finitely many physical slots. For example any fixed \(0<c_n<\min\{h_n/4,(\log2)/(32R_n)\}\) works after enlarging \(C_n\): the late-cone helper union loses only a polynomial factor from \(e^{-h_nt/2}\), and the marked-chain radius is \(t/2-O(1)\). A union over the slots and a further increase for the bounded early times prove~\eqref{eq:uniform-map}. If the halted proposal is already the rank-zero proposal, data reset in one tick and the helper estimate alone supplies the conclusion. A final union gives the finite-set statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:doubled}]
+Even and odd sites of \(D(F)\), in their own logical coordinates, use disjoint physical innovations. Its kernel is therefore exactly \(P_\varepsilon\otimes P_\varepsilon\). Suppose \(F\) attracts all initial laws to \(\mu\). Conditional on a pair of deterministic starting rows, the expectation of a product of two cylinder indicators after \(t\) steps is the product of their one-line expectations, and tends to the corresponding expectation under \(\mu\otimes\mu\). Bounded convergence integrates this assertion against any initial joint law. Finite linear combinations of such indicators give all cylinders. Thus the product attracts every initial law. Its stationary law is unique, since any stationary start must have that limit. The converse follows by projection of a start whose first marginal is any prescribed law. This proves the first assertion without a uniformity assumption.
+
+For a fixed site and time, the nonconstancy event of the common random map is determined by finitely many innovations and finitely many input letters in its light cone. Its probability is a polynomial in \(\varepsilon\): sum over the finitely many flag and uniform-symbol assignments that make the finite input-output table nonconstant. Taking a limit from \(I_n\) in Lemma~\ref{lem:window-uniform} proves the same estimate at each endpoint. Compactness and the Feller property supply a stationary law at each such rate, as in Section~\ref{sec:model}. Couple an arbitrary start with a start sampled from that law, independently of the future innovations. A discrepancy requires nonconstancy of the random map. The finite-set bound proves \eqref{eq:uee}, with the same constants throughout \(\overline I_n\), and uniqueness follows. On two logical lines the same bound, summed over the observed physical sites, proves the assertion for \(D(F)\). No continuity of a stationary law in the parameter was assumed. This proves the second assertion.
+
+Fix a nonhalting window and an interior rate. Lemmas~\ref{lem:past} and~\ref{lem:clock-witness}, together with the phase-average paragraph following the latter, supply laws \(\lambda_i\), \(i\bmod T\), such that
+\[
+ \lambda_iP_\varepsilon=\lambda_{i+1},\qquad
+ a_0:=\lambda_0(C)\ge3/4,\quad
+ a_1:=\lambda_1(C)\le1/4,
+\]
+where \(C\) is the one-site event that the origin is live of age zero. The same \(T\) and \(C\) work for every window. For clarity, these laws can also be obtained by simultaneous weak limits of \(N^{-1}\sum_{k<N}\nu_{i+kT}\); applying the kernel shifts each mean into the next, with a vanishing endpoint term at the wraparound. Put \(\mu=T^{-1}\sum_i\lambda_i\) and \(\bar a=T^{-1}\sum_ia_i\). The two laws
+\[
+ \pi^{\rm ind}_\varepsilon=\mu\otimes\mu,\qquad
+ \pi^{\rm diag}_\varepsilon=T^{-1}\sum_i\lambda_i\otimes\lambda_i
+\]
+are invariant under the product kernel. On \(C\times C\) their difference is
+\[
+ T^{-1}\sum_i(a_i-\bar a)^2
+ \ge T^{-1}\big((a_0-\bar a)^2+(a_1-\bar a)^2\big)
+ \ge\frac{(a_0-a_1)^2}{2T}\ge\frac1{8T}.
+\]
+Thus they are distinct.
+
+Now let interior nonhalting rates tend to any \(\varepsilon_*\in N_*\). Compactness supplies a common subsequence along which both stationary laws converge. For every cylinder function \(f\), \(P_\varepsilon f\) depends on finitely many inputs, with polynomial coefficients in \(\varepsilon\), and converges uniformly as the rate converges. Therefore the limits remain stationary for \(P_{\varepsilon_*}\otimes P_{\varepsilon_*}\). The fixed cylinder is clopen, so its gap of at least \(1/(8T)\) persists. In particular \(N_*\) contains both endpoints of every nonhalting window, and it contains \(0\) because infinitely many inputs run forever. The window formula shows that endpoints of distinct windows are separated, so there is no conflict with the closed halting assertion. This proves the third assertion.
+\end{proof}
+
+\begin{proposition}[An open margin around a halting window]\label{prop:open-margin}
+For each halting \(n\) there is an open interval \(I_n^+\) containing \(\overline I_n\) on which \(F\), and therefore \(D(F)\), is uniformly exponentially ergodic with constants common to \(I_n^+\). No effective margin in \(n\) is asserted.
+\end{proposition}
+
+\begin{proof}
+We use a finite-block stability observation for the canonical maps. For a line automaton of radius \(r\), let \(q_s(e)\) be the probability that its \(s\)-step full-symbol map at the origin is nonconstant over all starts, and put \(m_s=2rs+1\). This is a continuous polynomial in \(e\). If \(m_sq_s(e)\le\theta<1\), nonconstancy through \(k\) blocks of length \(s\) requires a backward chain of nonconstant block maps, with at most \(m_s\) choices at each cut. Each prescribed chain uses disjoint innovation time slabs, so its probability is at most \(q_s(e)^k\). A union over chains bounds nonconstancy at a block date by \(\theta^k\). Fewer than \(s\) leftover steps contribute at most \(m_s\) possible parents. Thus the whole-symbol canonical coalescence is exponentially fast, and stationary comparison gives uniform exponential ergodicity. This argument is uniform wherever the same \(s\) and \(\theta\) work.
+
+For the present window choose a fixed \(s\) so large that \(m_s C_n e^{-c_ns}<1/4\). Lemma~\ref{lem:window-uniform} and its polynomial endpoint extension bound \(q_s\) by this quantity divided by \(m_s\) throughout \(\overline I_n\). Continuity on that compact interval gives an open interval \(I_n^+\supset\overline I_n\), still in \((0,1)\), on which \(m_sq_s<1/2\). The block argument with \(\theta=1/2\) gives common constants on \(I_n^+\). The independent even and odd copies transfer them to \(D(F)\), as in the preceding proof.
+\end{proof}
+
+\paragraph{Dependencies.}
+The arguments of this section use the construction of Theorem~A only through Sections~\ref{sec:model}, \ref{sec:receiver}, \ref{sec:halting} and Appendix~\ref{sec:constants}, Lemmas~\ref{lem:receiver-mixing}, \ref{lem:stripes}, \ref{lem:sparse-witness} and~\ref{lem:joint} with its estimate~\eqref{eq:ballsum}, Lemmas~\ref{lem:locking}, \ref{lem:cap-cut}, \ref{lem:ascent}, \ref{lem:past} and~\ref{lem:clock-witness}, and the phase-average paragraph following the last lemma.

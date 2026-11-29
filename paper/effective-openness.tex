@@ -114,3 +114,11 @@ u_n(\beta_0)+K_B\rho<N_B.
 \]
 Every enumerated closed interval satisfies the certificate, hence has EWM by Lemma~\ref{lem:block-sufficient}. Conversely, an EWM point has a strict square certificate by Lemma~\ref{lem:block-complete}. Continuity, rational density and sufficiently accurate upper bounds supply an enumerated interval containing it. This remains true when \(K_B=0\). Intersect the union with \([a,b]\); a mixing endpoint is covered by an ordinary neighborhood before restriction. The enumeration uses only the finite table and range, never the external mixing constants.
 \end{proof}
+
+\subsection{The ceiling is attained}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ceiling}]
+As stated at the beginning of this section, the proof of Theorem~D applies to every translation-invariant finite-range interaction with a finite alphabet and rational energies; the involution and the observable are not used. Put \(a_n=\beta_n/2\) and \(b_n=2\beta_n\). Uniformly in \(n\), that proof gives an enumeration of rational open intervals \(O_{n,k}\) with \(\mathcal M_\Phi\cap[a_n,b_n]=[a_n,b_n]\cap\bigcup_kO_{n,k}\). Since \(\beta_n\in[a_n,b_n]\), the interaction has EWM at \(\beta_n\) exactly when \(\beta_n\in O_{n,k}\) for some \(k\), and each such membership is decided by comparing rationals. Dovetailing over \(n\) and \(k\) lists the set of \(n\) with EWM at \(\beta_n\), which is therefore computably enumerable.
+
+For \(\Psi\) and \(\beta_n\in J_n\), Theorem~B gives EWM at \(\beta_n\) when \(U(n)\) halts. When \(U(n)\) runs forever it gives two DLR measures at \(\beta_n\), and EWM would force uniqueness, by letting a surrounding box grow in the DLR equations as in Section~\ref{sec:proofB}. So the set is \(\{n:U(n)\text{ halts}\}\). Its complement is not computably enumerable, so by the first assertion it is not the EWM index set of any interaction and computable sequence of the kind considered.
+\end{proof}
