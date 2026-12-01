@@ -1,0 +1,182 @@
+\section{What heat and field measurements see}\label{sec:field}
+
+This section proves Theorem~\ref{thm:field}. Throughout, \(\Psi\), \(\mathcal B\), \(\sigma\), \(M\) and \(J_n\) are those of Theorem~B and Section~\ref{sec:proofB}, and \(\beta>0\) is fixed unless stated otherwise. The interaction \(\Psi\) has \(2T\) anchored terms at each site, each with values in \(\{0,1\}\). Its supports are \((x+[-r_0,r_0])\times\{k\}\) and \(\{(x,k)\}\cup(x+[-r_0,r_0])\times\{k-1\}\), so every support has maximum-norm diameter at most \(R=\max\{2r_0,1\}\) and contains its anchor. The observable \(M\) takes values in \(\{-1/2,0,1/2\}\). It compares the clock phases of the two copies; the field below is the one-site term conjugate to it, an engineered term like \(M\) itself.
+
+\subsection{Squares, boundary terms and fields}\label{sec:field-setting}
+
+For \(L\ge1\) let \(\Lam_L=\{0,\ldots,L-1\}^2\) and \(S_L=\sum_{x\in\Lam_L}M_x\), so \(|S_L|\le L^2/2\). Let \(H^0_L\) be the sum of the anchored terms of \(\Psi\) whose support lies in \(\Lam_L\), and \(b_L\) the number of anchored terms whose support meets both \(\Lam_L\) and its complement. The anchor of such a term lies within maximum-norm distance \(R\) of both sets, hence in an annulus of \((L+2R)^2-(L-2R)^2=8RL\) sites, so
+\begin{equation}\label{eq:bL}
+b_L\le16TRL\qquad(L\ge2R).
+\end{equation}
+A \emph{boundary term} is any function \(W:\mathcal B^{\Lam_L}\to\mathbb R\); it is \emph{boundary-local} if it depends only on the spins at maximum-norm distance at most \(R\) from \(\Lam_L^c\). For a boundary term \(W\) and a field \(h\in\mathbb R\) put
+\[
+\rho^W_{L,h}(\omega)=\frac{1}{Z^W_L(h)}\exp\bigl(-\beta H^0_L(\omega)-W(\omega)+hS_L(\omega)\bigr),
+\]
+and write
+\[
+\overline M^W_L(h)=\frac{\rho^W_{L,h}(S_L)}{L^2},\qquad
+\chi^W_L(h)=\frac{\operatorname{Var}_{\rho^W_{L,h}}(S_L)}{L^2}
+\]
+for the mean order parameter and the susceptibility of the sample.
+Write \(\beta\Psi-hM\) for the interaction \(\beta\Psi\) with the one-site terms \(-hM_x\) added, taken at inverse temperature one. The function \(F(h)=\log Z^W_L(h)\) is convex, with \(F'=L^2\overline M^W_L\) and \(F''=L^2\chi^W_L\); in particular \(h\mapsto\overline M^W_L(h)\) is nondecreasing. Three boundary terms are boundary-local and satisfy \(0\le W\le\beta b_L\):
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for an exterior configuration \(\tau\), \(W_\tau(\omega)\) is \(\beta\) times the sum of the terms meeting \(\Lam_L\) and its complement, evaluated on \(\omega\tau\); then \(\rho^{W_\tau}_{L,h}\) is the specification of \(\beta\Psi-hM\) on \(\Lam_L\) with exterior \(\tau\);
+\item the free boundary term \(W=0\);
+\item for \(L>2R\), the periodic term \(W_{\rm per}\), \(\beta\) times the sum of the terms of \(\Psi\) on the torus \((\Z/L\Z)^2\) whose support wraps around it; then \(\rho^{\rm per}_{L,h}=\rho^{W_{\rm per}}_{L,h}\) is the Gibbs state of \(\beta\Psi-hM\) on the torus. The anchors of wrapping terms lie within distance \(R\) of \(\Lam_L^c\), and each point of a wrapping support lies within distance \(R\) of \(\Lam_L^c\).
+\end{enumerate}
+Let \(\mathcal W_L\) be the set of boundary-local terms \(W\) with oscillation \(\osc W=\max W-\min W\le16\beta TRL\). By \eqref{eq:bL} it contains the three examples for \(L\ge2R+1\).
+
+\subsection{The pressure}\label{sec:pressure}
+
+\begin{proposition}[Calorimetric blindness]\label{prop:pressure}
+For every \(\beta>0\),
+\[
+\lim_{L\to\infty}\frac1{L^2}\log\sum_{\omega\in\mathcal B^{\Lam_L}}e^{-\beta H^0_L(\omega)}
+=2T\log\bigl(1+(N-1)e^{-\beta}\bigr)+\log2 ,
+\]
+and the same limit holds for the torus partition function \(\sum_\omega e^{-\beta H^0_L(\omega)-W_{\rm per}(\omega)}\). In free boundary conditions the mean energy per site converges to \(2T(N-1)e^{-\beta}/(1+(N-1)e^{-\beta})\). The same computation gives the free energy \(\log(1+(N-1)e^{-\beta})\) per site for the space--time interaction of every cellular automaton under uniform replacement.
+\end{proposition}
+
+\begin{proof}
+Consider \(\Phi\) on a box \(V=[0,a)\times[0,b)\) of \(\Z^2\) with \(a\ge2r_0\) and \(b\ge1\), and let \(Z_V=\sum_{\omega\in\A^V}\exp(-\beta\sum_{v:S_v\subset V}\Phi_v(\omega))\). The sites of the top row of \(V\) are parents of no site of \(V\). Summing over the spin of a top-row site \(v\) with \(S_v\subset V\), with its parents fixed, gives the factor \(\sum_{a\in\A}e^{-\beta\mathbf 1\{a\ne f(\omega_{U(v)})\}}=1+(N-1)e^{-\beta}\), whatever the parents are; a top-row site with \(S_v\not\subset V\) carries no term as a child and gives the factor \(N\). Removing the top row and repeating,
+\[
+\log Z_V=(a-2r_0)(b-1)\log\bigl(1+(N-1)e^{-\beta}\bigr)+\bigl[ab-(a-2r_0)(b-1)\bigr]\log N .
+\]
+A term of \(\Psi\) with fine counterpart \(\Phi_v\) has its support in \(\Lam_L\) exactly when \(S_v\) lies in the union \([0,L)\times[0,TL)\) of the blocks of \(\Lam_L\). Hence, by the term-by-term correspondence of Lemma~\ref{lem:blocking}(i) and Lemma~\ref{lem:doubling}(i), the free partition function of \(\Psi\) on \(\Lam_L\) is \(Z_{[0,L)\times[0,TL)}^2\,2^{L^2}\). Dividing its logarithm by \(L^2\) and letting \(L\to\infty\) gives the formula, since \(L\cdot TL-(L-2r_0)(TL-1)=O(L)\); the derivative in \(\beta\) of the exact finite-\(L\) expression converges as well, which gives the energy. By \eqref{eq:bL}, \(0\le W_{\rm per}\le16\beta TRL\), so the torus partition function differs from the free one by a factor between \(e^{-16\beta TRL}\) and \(1\). The last sentence is the computation for \(Z_V\) with an arbitrary rule \(f\).
+\end{proof}
+
+\subsection{Nonhalting windows}\label{sec:field-nonhalting}
+
+\begin{proposition}[Field response on nonhalting windows]\label{prop:field-nonhalting}
+Let \(\beta\in J_n\) with \(U(n)\) running forever, let \(L\ge2R\), let \(W\) be any boundary term, and put \(c_L(W)=\osc W+16\beta TRL\). Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\overline M^W_L(h)\ge\frac14-c_L(W)/(hL^2)\) and \(\overline M^W_L(-h)\le-\frac14+c_L(W)/(hL^2)\) for every \(h>0\);
+\item \(\rho^W_{L,0}(S_L\ge L^2/8)\ge\frac12e^{-5c_L(W)}\), and the same holds for \(S_L\le-L^2/8\);
+\item with \(h_L=8c_L(W)/L^2\), \(\max_{|s|\le h_L}\chi^W_L(s)\ge L^2/(64c_L(W))\).
+\end{enumerate}
+Every Gibbs measure \(\mu'\) of \(\beta\Psi-hM\) with \(h>0\), translation invariant or not, satisfies \(\mu'(S_L)/L^2\ge\frac14-32\beta TR/(hL)\) for \(L\ge2R\).
+\end{proposition}
+
+\begin{proof}
+(i) By convexity of \(F=\log Z^W_L\), for \(h>0\),
+\begin{equation}\label{eq:convexity}
+L^2\overline M^W_L(h)=F'(h)\ge\frac{F(h)-F(0)}h=\frac1h\log\rho^W_{L,0}\bigl(e^{hS_L}\bigr).
+\end{equation}
+For an exterior \(\tau\) and a nonnegative function \(G\), bounding the numerator and the denominator separately,
+\[
+\rho^W_{L,0}(G)=\frac{\rho^{W_\tau}_{L,0}\bigl(Ge^{-(W-W_\tau)}\bigr)}{\rho^{W_\tau}_{L,0}\bigl(e^{-(W-W_\tau)}\bigr)}\ge e^{-\osc(W-W_\tau)}\rho^{W_\tau}_{L,0}(G),
+\]
+and \(\osc(W-W_\tau)\le\osc W+\beta b_L\le c_L(W)\) by \eqref{eq:bL}. With Jensen's inequality, for every exterior \(\tau\),
+\[
+\log\rho^W_{L,0}\bigl(e^{hS_L}\bigr)\ge h\,\rho^{W_\tau}_{L,0}(S_L)-c_L(W).
+\]
+Let \(\mu^+\) be the translation-invariant DLR measure of \(\Psi\) at \(\beta\) with \(\mu^+(M_0)\ge1/4\) given by Theorem~B. The left side does not depend on \(\tau\). Integrating over \(\tau\) against \(\mu^+\), the DLR equation and translation invariance give \(\int\rho^{W_\tau}_{L,0}(S_L)\,\mu^+(d\tau)=\mu^+(S_L)\ge L^2/4\). Hence
+\begin{equation}\label{eq:exp-moment}
+\log\rho^W_{L,0}\bigl(e^{hS_L}\bigr)\ge\frac{hL^2}4-c_L(W),
+\end{equation}
+and \eqref{eq:convexity} gives the first bound. The second follows in the same way from \(\mu^-=\mu^+\circ\sigma^{-1}\), with \(-S_L\) in place of \(S_L\).
+
+(ii) Put \(c=c_L(W)\) and \(h=16c/L^2\). By \eqref{eq:exp-moment}, \(\rho^W_{L,0}(e^{hS_L})\ge e^{3c}\). With \(P=\rho^W_{L,0}(S_L\ge L^2/8)\) and \(S_L\le L^2/2\),
+\[
+\rho^W_{L,0}\bigl(e^{hS_L}\bigr)\le e^{hL^2/8}+Pe^{hL^2/2}=e^{2c}+Pe^{8c}.
+\]
+So \(P\ge e^{-5c}(1-e^{-c})\ge e^{-5c}/2\), because \(c\ge16\beta TRL\ge\log2\), since \(\beta>\log N\ge\log2\) on \(J_n\), \(T\ge2\) and \(L\ge2R\). The lower tail is symmetric.
+
+(iii) By (i), \(\overline M^W_L(h_L)-\overline M^W_L(-h_L)\ge\frac12-2c_L(W)/(h_LL^2)=\frac14\). The left side is \(\int_{-h_L}^{h_L}\chi^W_L(s)\,ds\le2h_L\max_{|s|\le h_L}\chi^W_L(s)\).
+
+For the last assertion, \(\mu'(S_L)=\int L^2\,\overline M^{W_\tau}_L(h)\,\mu'(d\tau)\) by the DLR equation, and \(\osc W_\tau\le\beta b_L\le16\beta TRL\).
+\end{proof}
+
+\subsection{Halting windows}\label{sec:field-halting}
+
+\begin{lemma}[A certificate that survives a weak field]\label{lem:weak-field}
+Let \(\beta\in J_n\) with \(U(n)\) halting. There are \(h_0>0\) and \(C,c>0\) such that, for every \(|h|\le h_0\), the specification of \(\beta\Psi-hM\) satisfies \eqref{eq:wsm} with constants \(C,c\).
+\end{lemma}
+
+\begin{proof}
+By Theorem~B, \(\Psi\) has arbitrary-volume EWM at \(\beta\), so by Lemma~\ref{lem:block-complete} some square \(B\) has \(C_B<N_B\); here \(R\) is as above. Let \(C_B(h)\) be the certificate \eqref{eq:block-certificate} of \(\beta\Psi-hM\). The field term has range zero, so \(J_B\) and \(R\) are unchanged, and all weights stay positive. For an exterior \(\tau\) on \(J_B\), the block law \(\gamma^\tau_{B,h}\) satisfies \(\partial_h\gamma^\tau_{B,h}(\omega)=\gamma^\tau_{B,h}(\omega)[S_B(\omega)-\gamma^\tau_{B,h}(S_B)]\), where \(S_B\) is the sum of \(M\) over \(B\); since \(\osc S_B\le N_B\), \(\dtv(\gamma^\tau_{B,h},\gamma^\tau_{B,h'})\le N_B|h-h'|/2\). The transport inequality in the proof of Lemma~\ref{lem:block-effective} then gives \(|C_B(h)-C_B(0)|\le|J_B|N_B^2|h|\). Choose \(h_0>0\) with \(|J_B|N_B^2h_0\le(N_B-C_B(0))/2\). Then \(C_B(h)\le\bar C:=(C_B(0)+N_B)/2<N_B\) for \(|h|\le h_0\).
+
+The proof of Lemma~\ref{lem:block-sufficient} uses the numbers \(c_j\) only through the bound \(e^{\kappa D_B}\sum_{j\in J_B}c_j\le e^{\kappa D_B}C_B\), in the step where the cost of changing a source site is summed over all affected translates. Run that proof with \(\bar C\) in place of \(C_B\) in the definitions of its constants \(\kappa\), \(\sqrt{N_B\bar C}\), \(N_B-\sqrt{N_B\bar C}\), \(m\), \(r\), \(K\) and \(C\). Since \(C_B(h)\le\bar C\), every inequality of the proof remains valid, and it gives the maximum-norm form of \eqref{eq:wsm} for \(\beta\Psi-hM\) with constants that depend only on \(\bar C\), the side of \(B\) and \(R\). As \(\dist\le2\dist_\infty\), halving the exponent gives \eqref{eq:wsm} with constants common to \(|h|\le h_0\).
+\end{proof}
+
+\begin{proposition}[Field response on halting windows]\label{prop:field-halting}
+Let \(\beta\in J_n\) with \(U(n)\) halting, and let \(h_0,C,c\) be as in Lemma~\ref{lem:weak-field}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(|h|\le h_0\), \(\beta\Psi-hM\) has exactly one Gibbs measure \(\mu_h\). It is translation invariant, and \(h\mapsto\mu_h(M_0)\) is continuous and odd on \([-h_0,h_0]\); in particular \(\mu_0(M_0)=0\).
+\item For every \(L\), every boundary-local \(W\) and every \(|h|\le h_0\),
+\[
+\bigl|\overline M^W_L(h)-\mu_h(M_0)\bigr|\le\frac4L\Bigl(\frac{C}{e^c-1}+R\Bigr).
+\]
+\item There are \(a>0\) and \(L_0\) such that \(\rho^W_{L,0}(|S_L|\ge L^2/8)\le2e^{-aL^2}\) for every \(L\ge L_0\) and every boundary-local \(W\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Estimate \eqref{eq:wsm} allows at most one Gibbs measure, by letting a surrounding box grow in the DLR equation, and compactness gives one. It is translation invariant, as the interaction is. Since \(\Psi\) is \(\sigma\)-invariant and \(M\circ\sigma=-M\), the image of \(\mu_h\) under \(\sigma\) is the Gibbs measure at \(-h\), so \(\mu_{-h}(M_0)=-\mu_h(M_0)\). If \(h_k\to h\), the finite-volume kernels converge uniformly on local functions, so the DLR identities pass to every weak limit point of \(\mu_{h_k}\); by uniqueness the limit is \(\mu_h\). Hence \(h\mapsto\mu_h(M_0)\) is continuous.
+
+(ii) Let \(\Delta=\{y\in\Lam_L:\dist_\infty(y,\Lam_L^c)>R\}\). Every term meeting \(\Delta\) has its support in \(\Lam_L\), and \(W\) does not read the spins of \(\Delta\). Hence under \(\rho^W_{L,h}\) the conditional law of the spins in \(\Delta\) given the others is the specification \(\gamma^\omega_{\Delta,h}\) of \(\beta\Psi-hM\). For \(x\in\Delta\) let \(d_x=\dist_\infty(x,\Lam_L^c)\); then the graph distance from \(x\) to \(\Delta^c\) is at least \(d_x-R\). Since \(\mu_h=\int\gamma^\tau_{\Delta,h}\,\mu_h(d\tau)\), \(\mu_h(M_x)=\mu_h(M_0)\) and \(\osc M=1\), Lemma~\ref{lem:weak-field} gives \(|\rho^W_{L,h}(M_x)-\mu_h(M_0)|\le Ce^{-c(d_x-R)}\). For \(x\notin\Delta\) use the bound \(1\). At most \(4L\) sites of \(\Lam_L\) have a given value of \(d_x\), so
+\[
+L^2\bigl|\overline M^W_L(h)-\mu_h(M_0)\bigr|\le4RL+4L\sum_{k\ge1}Ce^{-ck}.
+\]
+
+(iii) By (i) choose \(h_1\in(0,h_0]\) with \(|\mu_s(M_0)|\le1/32\) for \(|s|\le h_1\), and choose \(L_0\) with \((4/L_0)(C/(e^c-1)+R)\le1/32\). By (ii), \(|\overline M^W_L(s)|\le1/16\) for \(|s|\le h_1\), \(L\ge L_0\) and boundary-local \(W\). Then
+\[
+\log\rho^W_{L,0}\bigl(e^{h_1S_L}\bigr)=L^2\int_0^{h_1}\overline M^W_L(s)\,ds\le\frac{h_1L^2}{16},
+\]
+and Markov's inequality gives \(\rho^W_{L,0}(S_L\ge L^2/8)\le e^{-h_1L^2/8+h_1L^2/16}\). The lower tail is the same with \(-h_1\). Take \(a=h_1/16\).
+\end{proof}
+
+\subsection{Periodic samples}\label{sec:periodic-samples}
+
+For \(L>2R+2\) write \(\rho^{\rm per}_{L,s}\) for the Gibbs state of \(\beta\Psi-sM\) on the torus \((\Z/L\Z)^2\), \(|x|_{\mathbb T}\) for the maximum-norm torus distance of \(x\) from the origin, and \(\chi^{\rm per}_L(s)=L^{-2}\operatorname{Var}_{\rho^{\rm per}_{L,s}}(S_L)=\sum_{x}\Cov_{\rho^{\rm per}_{L,s}}(M_0,M_x)\), the second identity by translation invariance on the torus.
+
+\begin{proposition}[Susceptibility of periodic samples]\label{prop:periodic}
+Let \(\beta\in J_n\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(U(n)\) runs forever, then for every \(L>2R+2\) some field \(|s|\le256\beta TR/L\) has \(\chi^{\rm per}_L(s)\ge L/(2048\beta TR)\).
+\item If \(U(n)\) halts, there are \(s_0,C',c>0\) such that \(|\Cov_{\rho^{\rm per}_{L,s}}(M_0,M_x)|\le C'e^{-c|x|_{\mathbb T}}\) for all \(L>2R+2\), \(|s|\le s_0\) and \(x\). Consequently \(\chi^{\rm per}_L(s)\le C'\sum_{x\in\Z^2}e^{-c|x|_\infty}\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Apply Proposition~\ref{prop:field-nonhalting}(iii) to \(W_{\rm per}\), for which \(c_L(W_{\rm per})\le32\beta TRL\). Then \(h_L\le256\beta TR/L\) and \(L^2/(64c_L)\ge L/(2048\beta TR)\).
+
+(ii) Take \(s_0=h_0\) and \(C,c\) from Lemma~\ref{lem:weak-field}. Fix \(x\) and put \(r'=\min\{|x|_{\mathbb T},\lfloor L/2\rfloor-R-1\}\). If \(r'\le0\), use \(|\Cov|\le1/4\). Otherwise let \(\Lam=\{v:|v|_{\mathbb T}<r'\}\). This set and its \(R\)-collar have diameter at most \(2\lfloor L/2\rfloor-4<L\), so they embed in the plane, and under \(\rho^{\rm per}_{L,s}\) the conditional law of the spins in \(\Lam\) given the others is the planar specification \(\gamma^\omega_{\Lam,s}\). The site \(x\) lies outside \(\Lam\), and the origin has graph distance at least \(r'\) from \(\Lam^c\). The proof of Lemma~\ref{lem:clustering} uses only this conditional property and \eqref{eq:wsm}; with \(E=\{0\}\), \(F=\{x\}\) and \(\|M\|_\infty=1/2\) it gives \(|\Cov(M_0,M_x)|\le(C/2)e^{-cr'}\). Since \(|x|_{\mathbb T}\le\lfloor L/2\rfloor\), \(r'\ge|x|_{\mathbb T}-R-1\). Both cases are covered by \(C'=\max\{C/2,1/4\}e^{c(R+1)}\). Summing over \(x\), whose torus distances are those of distinct points of \(\Z^2\), gives the bound on \(\chi^{\rm per}_L\).
+\end{proof}
+
+\begin{lemma}[The zero-field large-deviation rate]\label{lem:ld-rate}
+For every \(\beta>0\) the limit
+\[
+r(\beta)=\lim_{L\to\infty}-\frac1{L^2}\log\rho^{\rm per}_{L,0}\bigl(|S_L|\ge L^2/8\bigr)
+\]
+exists. For \(\beta\in J_n\), \(r(\beta)=0\) if \(U(n)\) runs forever, and \(r(\beta)\ge a>0\) if \(U(n)\) halts, with \(a\) from Proposition~\ref{prop:field-halting}.
+\end{lemma}
+
+\begin{proof}
+Let \(Z^+_L=\sum_{\omega:S_L(\omega)\ge L^2/8}e^{-\beta H^0_L(\omega)}\). Fix a letter \(b_*\) with \(M(b_*)=1/2\); one exists because \(\A_0\) is nonempty, since the clock event \(E_0\) has probability at least \(3/4\) on nonhalting windows (Lemma~\ref{lem:clock-witness}), and its complement contains the symbols live with age \(1\), which exist for the same reason. The constant configuration \(b_*\) has \(S_L=L^2/2\) and energy at most \(2TL^2\), so \(e^{-2\beta TL^2}\le Z^+_L\le|\mathcal B|^{L^2}\).
+
+Let \(\ell\ge2R\), \(L\ge\ell\) and \(k=\lfloor L/\ell\rfloor\). Tile \([0,k\ell)^2\) by \(k^2\) disjoint \(\ell\)-squares; the remaining sites of \(\Lam_L\) number at most \(2\ell L\). Restrict the sum defining \(Z^+_L\) to configurations that satisfy the constraint \(S\ge\ell^2/8\) on every tile and equal \(b_*\) at every remaining site. Each of them has \(S_L\ge k^2\ell^2/8+(L^2-k^2\ell^2)/2\ge L^2/8\). Its energy is the sum of the tile energies plus the terms with support in \(\Lam_L\) that lie in no single tile. Such a term either meets a tile and its complement, at most \(b_\ell\le16TR\ell\) per tile, or is anchored at a remaining site, at most \(2T\) per site. Each term is at most \(1\), so
+\[
+\log Z^+_L\ge k^2\log Z^+_\ell-\beta\bigl(16TR\ell k^2+4T\ell L\bigr).
+\]
+Dividing by \(L^2\) and letting \(L\to\infty\) at fixed \(\ell\) gives \(\liminf_LL^{-2}\log Z^+_L\ge\ell^{-2}\log Z^+_\ell-16\beta TR/\ell\). Letting \(\ell\to\infty\) along a sequence that realizes \(\limsup_\ell\ell^{-2}\log Z^+_\ell\) shows that \(p^+(\beta)=\lim_LL^{-2}\log Z^+_L\) exists and is finite.
+
+On the torus, the constrained and unconstrained partition functions change by factors between \(e^{-16\beta TRL}\) and \(1\) (Proposition~\ref{prop:pressure}), so their normalized logarithms converge to \(p^+(\beta)\) and to the pressure \(p(\beta)\). The involution \(\sigma\) permutes the terms of \(\Psi\) on the torus and changes the sign of \(S_L\), so \(\rho^{\rm per}_{L,0}(S_L\le-L^2/8)=\rho^{\rm per}_{L,0}(S_L\ge L^2/8)\), and these two events are disjoint. Hence \(\rho^{\rm per}_{L,0}(|S_L|\ge L^2/8)\) is \(2\) times the ratio of the constrained to the unconstrained torus partition function, and \(r(\beta)=p(\beta)-p^+(\beta)\).
+
+If \(U(n)\) runs forever, Proposition~\ref{prop:field-nonhalting}(ii) with \(c_L(W_{\rm per})\le32\beta TRL\) gives
+\[
+-\frac1{L^2}\log\rho^{\rm per}_{L,0}\bigl(|S_L|\ge L^2/8\bigr)\le\frac{160\beta TRL+\log2}{L^2}\to0 .
+\] If \(U(n)\) halts, Proposition~\ref{prop:field-halting}(iii) applies to the boundary-local term \(W_{\rm per}\) and gives \(r(\beta)\ge a\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:field}}\label{sec:proof-field}
+
+Part (i) is Proposition~\ref{prop:pressure}; the pressure is a composition of real-analytic functions on \((0,\infty)\).
+
+For part (ii), the function \(h\mapsto\liminf_L\inf_{W\in\mathcal W_L}\overline M^W_L(h)\) is nondecreasing, because every \(\overline M^W_L\) is, so the limit defining \(M_{\rm sp}(\beta)\) exists. If \(U(n)\) runs forever, every \(W\in\mathcal W_L\) has \(c_L(W)\le32\beta TRL\), and Proposition~\ref{prop:field-nonhalting}(i) gives \(\inf_{W\in\mathcal W_L}\overline M^W_L(h)\ge\frac14-32\beta TR/(hL)\) for every \(h>0\); hence \(M_{\rm sp}(\beta)\ge1/4\). If \(U(n)\) halts and \(0<h\le h_0\), every \(W\in\mathcal W_L\) is boundary-local, and Proposition~\ref{prop:field-halting}(ii) gives \(\lim_L\sup_{W\in\mathcal W_L}|\overline M^W_L(h)-\mu_h(M_0)|=0\). As \(\mu_h(M_0)\to0\) when \(h\to0\), \(M_{\rm sp}(\beta)=0\), and \(\limsup_L\sup_{W\in\mathcal W_L}|\overline M^W_L(h)|\to0\).
+
+Part (iii) is Lemma~\ref{lem:ld-rate} and part (iv) is Proposition~\ref{prop:periodic}.
+
+For the consequences, let \(\beta_n\in J_n\) be rationals computed from \(n\). An algorithm returning a number within less than \(1/8\) of \(M_{\rm sp}(\beta_n)\) would separate the values \(0\) and at least \(1/4\), and an algorithm deciding \(r(\beta_n)>0\) would decide halting directly. Say that the periodic thermal states \emph{cluster robustly} at \(\beta\) if there are \(s_0,C',c>0\) with \(|\Cov_{\rho^{\rm per}_{L,s}}(M_0,M_x)|\le C'e^{-c|x|_{\mathbb T}}\) for all \(L>2R+2\), \(|s|\le s_0\) and \(x\). This holds on halting windows by Proposition~\ref{prop:periodic}(ii). On a nonhalting window it fails: it would bound \(\chi^{\rm per}_L(s)\) uniformly for \(|s|\le s_0\), while Proposition~\ref{prop:periodic}(i) produces, once \(256\beta TR/L\le s_0\), fields in that range with \(\chi^{\rm per}_L\ge L/(2048\beta TR)\). Each of the three properties therefore separates the halting windows from the others. This completes the proof.
+
+The finite-size bounds take effect only for \(L\) much larger than \(\beta TR\), and on halting windows the constants \(h_0\), \(L_0\) and \(a\) depend on the window, including through the halting time. The quantifier over a neighborhood of zero field in part (iv) is essential to the proof: nothing is asserted about the periodic states at exactly zero field beyond part (iii), and in particular we do not show that a periodic or free-boundary limit at zero field fails to cluster on nonhalting windows.

@@ -18,6 +18,8 @@
 \renewcommand{\thetheoremA}{A}
 \newtheorem{theoremB}{Theorem}
 \renewcommand{\thetheoremB}{B}
+\newtheorem{theoremBp}{Theorem}
+\renewcommand{\thetheoremBp}{B\('\)}
 \newtheorem{theoremC}{Theorem}
 \renewcommand{\thetheoremC}{C}
 \newtheorem{theoremD}{Theorem}
@@ -40,6 +42,7 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \DeclareMathOperator{\popcount}{popcount}
+\DeclareMathOperator{\osc}{osc}
 \DeclareMathOperator{\age}{age}
 \newcommand{\Dead}{\mathsf D}
 \newcommand{\live}{\mathrm{live}}
@@ -86,21 +89,21 @@
 \makeatother
 \ExplSyntaxOff
 
-\newcommand{\releasemonth}{November}
-\title{\vspace{-1.2cm}\LARGE Undecidable phases at positive noise and positive temperature\\[0.4em]\Large One noisy cellular automaton on the line and one finite-energy lattice model on the square lattice}
+\newcommand{\releasemonth}{December}
+\title{\vspace{-1.2cm}\LARGE Undecidable phases at positive noise and positive temperature\\[0.4em]\Large One finite-range, finite-energy interaction on the square lattice,\\ with temperature as its only input}
 \author{Seth Douglas \and Nidhal Mghirbi}
-\date{\small Version 5.0.0, \releasemonth{} 2026}
+\date{\small Version 6.0.0, \releasemonth{} 2026}
 
 \begin{document}
 \maketitle
 \begin{center}
-\small Claude Opus 5.5, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim.
+\small Claude Opus 5.5, Claude Fable 5.2, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim.
 \end{center}
 \begin{center}
 \small Archive: \href{https://doi.org/10.5281/zenodo.24147268}{doi:10.5281/zenodo.24147268}
 \end{center}
 \begin{abstract}
-Can the phase of one fixed classical system be undecidable at positive temperature or positive noise? We construct one finite-range lattice model on the square lattice, with finite energies and an exact two-fold symmetry, and a computable sequence of disjoint windows of temperatures, one for each program of a universal machine. In the window of a program that halts, the model has exactly one Gibbs state, and its specification has exponential weak spatial mixing in every finite volume; in the window of a program that runs forever, it has two translation-invariant ordered states exchanged by the symmetry. So no algorithm, given a rational temperature in the windows, decides the phase, and none decides whether every Gibbs state has exponentially decaying correlations. This answers, for one interaction with only its temperature varied, a question listed as open in a recent review; earlier finite-range constructions used families of interactions, hard constraints or at least four dimensions. The model is built from the space-time picture of one noisy cellular automaton on the line that reads its program from the noise rate: it forgets its initial state exponentially fast on every finite set of sites in the windows of halting programs, while in the others an internal clock keeps running, and the two ordered states differ in its phase. For this spatial mixing property, the undecidability reaches the computably enumerable ceiling: classical finite-size certificates enumerate exactly the rational temperatures with that property. The windows recede to zero noise and zero temperature, the local rule contains a fault-tolerant computer, and for finite range these dimensions are the smallest possible. We also determine exactly which finite unions of intervals with rational endpoints are the sets of noise rates at which one automaton on the square lattice forgets its initial state.
+Can the phase of one fixed classical system be undecidable at positive temperature, or under disorder? A recent review lists both questions as open. Earlier answers to versions of the temperature question needed families of interactions, hard constraints, long-range couplings or at least four dimensions. We construct one translation-invariant interaction on the square lattice, with finite range and finite energies, that works as a noisy computer whose input is the temperature. Engineered and astronomically large, it has an exact symmetry and computable disjoint temperature windows, one per program of a universal machine, which recede to zero temperature. In a halting program's window it has exactly one Gibbs state, and boundary influence decays exponentially with distance, uniformly in the volume; in the others, ordered states exchanged by the symmetry coexist. So deciding the phase, given a rational temperature in the windows, is equivalent to the halting problem. The dichotomy also holds for a second model whose interaction terms sit on nearest-neighbor bonds and take the values 0 and 1. If the first model's couplings are independent, identically distributed and take finitely many positive rational values, uniqueness versus order holds for its translation-covariant quenched Gibbs states. Heat cannot see the first model's phase: its Boltzmann factors are, up to constants, transition probabilities of a noisy cellular automaton, and its pressure is an explicit analytic function of temperature. A field coupled to the order parameter can: the spontaneous order parameter is zero in halting windows and at least 1/4 in the others.
 \end{abstract}
 {\small\tableofcontents}
 
@@ -113,6 +116,9 @@ Can the phase of one fixed classical system be undecidable at positive temperatu
 \input{closed-windows}
 \input{gibbs}
 \input{decay}
+\input{pair}
+\input{field}
+\input{disorder}
 \input{effective-openness}
 \input{sequential-realization}
 \input{algebraic-diagrams}
