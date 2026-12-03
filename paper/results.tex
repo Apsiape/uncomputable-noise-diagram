@@ -1,0 +1,199 @@
+\section{The results}\label{sec:results}
+
+This section states the headline theorems and names their hypotheses. Section~\ref{sec:results-setting} fixes the model, Theorems~A, B and~S follow, Section~\ref{sec:results-earlier} states the forms of the dichotomy that need fewer assumptions, and Section~\ref{sec:status} gives the status and main dependencies of the headline results and the listed auxiliary results, with the proof map.
+
+\subsection{Setting}\label{sec:results-setting}
+
+\emph{Automata and noise.} A cellular automaton on \(\Z\) applies one finite local map at every site simultaneously. Under uniform replacement at rate \(\varepsilon\), each updated symbol is replaced, independently and with probability \(\varepsilon\), by a uniformly random symbol. The resulting probabilistic cellular automaton is uniformly exponentially ergodic if its laws converge to one stationary law exponentially fast, uniformly in the initial configuration \eqref{eq:uee}. Fix a universal machine \(U\) with inputs \(n\in\N=\{0,1,\ldots\}\), given in unary (Section~\ref{sec:parameter}); a universal machine with binary inputs becomes one of this kind by a fixed front end that converts the input, and the set of \(n\) on which it halts does not change. Throughout the paper, ``two'' Gibbs states, quenched states or stationary laws means at least two: we do not count the extremal ones.
+
+\emph{Interactions.} An interaction on \(\Z^2\) is a sum of \emph{anchored terms}: finitely many at each site, each a function of the spins at that site and at nearby sites, and translates of one another from site to site. For a rule \(g\) of radius \(r\) on an alphabet \(\mathcal S\), an \emph{energy table} \(H\) on the stencil of \(g\) gives the site \(v=(x,t)\) the anchored term \(H(\omega_v,\omega_{U(v)})\), where \(U(v)=(x+[-r,r])\times\{t-1\}\) is its parent row. The table has \emph{equal spectra} if its rows \(H(\cdot,\xi)\), for all parent words \(\xi\), are permutations of one common finite multiset of real numbers, and its \emph{minimum at} \(g\) if \(H(g(\xi),\xi)<H(c,\xi)\) for every \(c\ne g(\xi)\). The \emph{mismatch interaction} \(\Phi_g\) is the table \(\mathbf 1_{\{c\ne g(\xi)\}}\), one term of energy \(0\) or \(1\) per site. For such a table write
+\[
+u_H(\beta)=1-\frac{e^{-\beta H(g(\xi),\xi)}}{\sum_{c\in\mathcal S}e^{-\beta H(c,\xi)}},
+\]
+which does not depend on \(\xi\). The specification of \(\beta H\) is that of the space--time picture of the probabilistic cellular automaton whose transition probabilities are proportional to \(e^{-\beta H(c,\xi)}\) (Section~\ref{sec:model}); it keeps \(g(\xi)\) with probability \(1-u_H(\beta)\).
+
+\emph{The wrapped rule.} The model of Theorem~A is built from one rule \(G\) on \(\Z\), the wrapped rule of Section~\ref{sec:wrapped}, with alphabet \(\A_G\) of \(N_G\) symbols and radius \(r_G\). Each symbol of \(\A_G\) is a bundle of \(2k+1\) copies of a core letter, and a core letter carries the public fields of the construction of Section~\ref{sec:construction}, a private file, an enable bit and a binary spin in \(\{-1,1\}\). The rule decodes the core letters by a vote over the copies held by nearby sites, applies the rule of the construction to the decoded letters, and writes at each site the window of intended core letters around it. The involution \(R\) of \(\A_G\) negates the binary spin of every copy and every odd private token and fixes all other fields; \(G\) commutes with \(R\) by \ref{claim:private-reversal}. The \emph{on-site spin} \(d:\A_G\to\{-1,1\}\) is the binary spin of the central copy, so \(d\circ R=-d\). A table \(H\) is \emph{\(R\)-invariant} if \(H(Rc,R\xi)=H(c,\xi)\); the mismatch interaction \(\Phi_G\) is \(R\)-invariant. Write \(A_n=8^{n+n_0}\), with the offset \(n_0\) of Section~\ref{sec:receiver}.
+
+\subsection{One model, an on-site spin, and the halting problem}\label{sec:thmA}
+
+\begin{theoremA}[One hierarchy, wrapped reader and stored sign]\label{thm:main}
+\emph{Hypotheses.} The construction of Section~\ref{sec:construction} with the implementation lemmas \ref{claim:evaluator}--\ref{claim:alphabets}; the deterministic results of Sections~\ref{sec:organization} and~\ref{sec:dynamics} (Proposition~\ref{prop:organization} with the four carrier, in-home work, transport and retention facts of its ballot proof, Lemma~\ref{lem:two-period}, and Lemmas~\ref{lem:locking}, \ref{lem:cap-cut}, \ref{lem:ascent}, \ref{lem:past}, \ref{lem:clock-witness} and~\ref{lem:window-uniform}), with the estimates of Section~\ref{sec:estimates} in the probe-and-mark form of Lemma~\ref{lem:probe-mark}, and the rider lemma, Lemma~\ref{lem:rider}, relative to its geometric facts G1--G4. The private implementation lemmas \ref{claim:private-tick}--\ref{claim:private-reversal} are proved for the listed tuple (Section~\ref{sec:claims}). Fix the wrapped rule \(G\) with \(w=10^{10}\), \(n_0=10^6\), \(k=64{,}016{,}881{,}052\) (generally \(k\ge D=M_l+10(b_h+5)+2\) and \(4k<D_{\rm lane}\)) and margins \(2/3<\theta_-\le1\le\theta_+<5/4\). There is \(n_1\), depending only on the construction, \(k\) and the margins, such that for every \(n\ge n_1\) the following holds.
+
+Let \(H\) be a translation-invariant finite real table on the alphabet and stencil of \(G\) whose rows are permutations of one common multiset and have their unique minimum at \(G(\xi)\), and let \(\beta\) satisfy \(\theta_-A_n\le\log_2(1/u_H(\beta))\le\theta_+A_n+1\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(U(n)\) halts, \(\beta H\) has exactly one Gibbs state, and its specification has exponential weak spatial mixing in arbitrary finite volumes. If \(H(Rc,R\xi)=H(c,\xi)\) \textup{(}or \(H\) is DLR-equivalent to such a table\textup{)}, the spin \(d\) has mean zero.
+\item If \(U(n)\) does not halt, \(\beta H\) has two Gibbs states, each invariant under both unit translations, in which \(d\) has mean at least \(1/2\), respectively at most \(-1/2\). If \(H\) is \(R\)-invariant as in \textup{(i)}, the two can be chosen exchanged by \(R\), with equal marginals on every public field.
+\item The tables of the theorem form a relatively open subset of the equal-spectrum tables containing the mismatch interaction \(\Phi_G\). If all gaps above the ground lie in \([1-\eta,1+\eta]\) with \(\eta<1/4\), then, with margins rechosen for this comparison as \(2/3<\theta_-<1-\eta\) and \(1+\eta<\theta_+<5/4\) and for \(n\) beyond the corresponding tail, the alternatives hold at every \(\beta\) of the mismatch model's window \(\log_2(1/u_{\Phi_G}(\beta))\in[A_n,A_n+1]\). Exactness of the exchange in \textup{(ii)} cannot be extended to any neighbourhood of \(\Phi_G\) in the equal-spectrum tables: arbitrarily close to \(\Phi_G\) there are such tables for which no Gibbs state has a reflected partner.
+\item \emph{Dynamics} \textup{(}all strictly positive product PCA tables with ground probability \(1-p\) in every row, same windows\textup{)}. On halting windows an all-start coupling by finite-range functions of i.i.d.\ site innovations coalesces on the whole physical bundle, with single-site nonconstancy at most \(C_ne^{-c_nt}\); on nonhalting windows, for each \(b=+1,-1\) there is an initial law under which at every site and date \(t\ge0\) the central copy is live, has age \(t\bmod\clk\) and has enabled sign \(b\) with probability greater than \(3/4\).
+\end{enumerate}
+\end{theoremA}
+
+\emph{Status.} Clauses \textup{(i)}--\textup{(iv)} are proved relative to the hypotheses. The proofs are in Section~\ref{sec:signproof}, and Figure~\ref{fig:proofmap} shows the dependencies.
+
+The mismatch interaction \(\Phi_G\) is the model of the introduction. Its windows can be taken with rational endpoints:
+
+\begin{corollary}[Deciding the phase is the halting problem]\label{cor:main-undecidable}
+There is a computable sequence of disjoint nonempty rational open intervals \(W_n\subset(0,\infty)\) such that, for every \(n\ge n_1\) and every \(\beta\in W_n\), the conclusions \textup{(i)} and \textup{(ii)} of Theorem~A hold for \(\beta\Phi_G\), including the exchange by \(R\) and the zero mean. For rational \(\beta\) promised to lie in \(W_n\) for some \(n\ge n_1\), uniqueness of the Gibbs state of \(\beta\Phi_G\) is Turing equivalent to the halting problem.
+\end{corollary}
+
+\begin{proof}
+For \(\Phi_G\), \(u(\beta)=(N_G-1)/(e^\beta+N_G-1)\), so the condition of Theorem~A with \(\theta_-=\theta_+=1\) is \(\beta\in[\log((N_G-1)(2^{A_n}-1)),\log((N_G-1)(2^{A_n+1}-1))]\), an interval of length \(\log(2+1/(2^{A_n}-1))>\log2\) whose endpoints are computable reals uniformly in \(n\). Let \(W_n=(l_n,r_n)\) be a strict rational open subinterval of it, found uniformly in \(n\) by shrinking rational enclosures of the endpoints; the intervals are disjoint, and consecutive ones far apart, because \(A_{n+1}=8A_n\). By Theorem~A, for \(n\ge n_1\) a halting program gives one Gibbs state and a nonhalting one gives two. To compute the phase with a halting oracle, scan the rational windows on the promise, identify the unique \(n\), and query whether \(U(n)\) halts. In the other direction, for \(n\ge n_1\) query the phase oracle at \((l_n+r_n)/2\), which satisfies the promise exactly for these \(n\), and for the finitely many \(n<n_1\) use a fixed finite table of their halting answers; this table concerns program indices and classifies none of the rational temperatures in the early windows. Equivalently, the promise can be taken over the computable tail indexed from \(n_1\).
+\end{proof}
+
+In units of one disagreement, \(W_n\) lies at \(\beta=A_n\log2+\log(N_G-1)+O(1)\). The tables of Theorem~A with computable gaps have computable rational windows in the same way; for arbitrary real gaps the windows are computable relative to the table.
+
+\subsection{Running time and sample size}\label{sec:thmB}
+
+Let \(P=5\cdot2^w\) be the width, in physical sites, of a site of rank one, and \(b_h\) the helper constant of Section~\ref{sec:stripes}. For a halting program \(n\) let \(\tau(n)\) be the number of steps after which \(U(n)\) is in its halting state, input handling included, and put \(K=n+1+\tau(n)\): the program is locked at rank \(n+1\) and advances one step of \(U\) per rank above it, so \(K\) is the first halted rank (Lemma~\ref{lem:locking}).
+
+\begin{theoremB}[Forgetting time and crossover radius for the model of Theorem~A]\label{thm:time}
+\emph{Hypotheses:} the implementation lemmas \ref{claim:evaluator}--\ref{claim:private-reversal}; the organization induction, Proposition~\ref{prop:organization}, with its geometric facts G1--G4; Lemmas~\ref{lem:two-period}, \ref{lem:locking}, \ref{lem:cap-cut} and~\ref{lem:ascent} and the finite initialized comparison of Lemma~\ref{lem:past}; the joined probe-and-mark estimates of Lemma~\ref{lem:probe-mark}; the signed rider and endpoint lemmas (Lemmas~\ref{lem:rider} and~\ref{lem:rider-two-period}, Corollary~\ref{cor:rider-uniform}); and the all-start coupling of Section~\ref{sec:signproof} with its isolated reset and uniform finite-cap cover. Fix the wrapped rule \(G\) of Theorem~A, with stencil radius \(r_G\) and bundle half-width \(k\), and margins \(2/3<\theta_-\le1\le\theta_+<5/4\). Put
+\[
+\jth=\left\lceil\frac{(b_h+6)(\theta_+A_n+1)}{\log_2P}\right\rceil,
+\]
+the thermal rank. There are \(n_1\) and \(C\) depending only on the fixed construction, \(k\) and these margins. For every \(n\ge n_1\) on which \(U(n)\) halts after \(\tau(n)\) steps, write \(K=n+1+\tau(n)\). The following bounds hold for every \(0<\theta\le1/2\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Forgetting time.} Let \(Q\) be any strictly positive translation-invariant product table on the alphabet and stencil of \(G\), with \(Q(G(\xi)\mid\xi)=1-p\) for every parent word \(\xi\) and \(\theta_-A_n\le\log_2(1/p)\le\theta_+A_n+1\). Let \(\tau_\theta\) be the least time at which the laws of the bundle at one site from any two starts are within \(\theta\) in total variation, and \(t^q_\theta\) the corresponding first passage for the probability that the one-site map of the coupling of Section~\ref{sec:signproof} is nonconstant. Then
+\[
+\sqrt{\frac{1-\theta}{2r_Gp}}\ \le\ \tau_\theta\ \le\ t^q_\theta\ \le\ C\clk^{\max(K,\jth)}\ln(2/\theta).
+\]
+If \(\tau(n)\ge3\), the worst-start total-variation distance for the binary spin of the central copy exceeds \(1/2\) at every integer \(0\le t<\clk^{K-2}/4-2\); in particular \(\tau_\theta\ge\clk^{K-2}/4-2\). When \(K\ge\jth\),
+\[
+K-2-\log_\clk8\ \le\ \log_\clk\tau_\theta\ \le\ \log_\clk t^q_\theta\ \le\ K+\log_\clk\bigl(C\ln(2/\theta)\bigr).
+\]
+\item \emph{Crossover radius.} Let \(H\) be a translation-invariant finite energy table on that alphabet and stencil whose rows have one common multiset of energies and unique minima at \(G(\xi)\), and let \(p=u_H(\beta)\) lie in the same window. In the unblocked space--time specification of \(\beta H\), let \(L^*_\theta\) be the least integer square radius for which every pair of exteriors gives laws of the bundle at the centre within \(\theta\) in total variation. If \(\tau(n)\ge3\), then \(L^*_\theta\ge\clk^{K-2}/4-4\), already for the binary spin of the central copy. Assume in addition the narrow-cell prefix and cut bound (Lemma~\ref{lem:narrow-cell}), the anisotropic marked-cluster bound with the index assignment of Lemma~\ref{lem:anisotropic}, the trimmed-cylinder bound and the slab count with the sequential reveal of product rows. Then, when \(K\ge\jth\),
+\[
+\clk^{K-2}/4-4\ \le\ L^*_\theta\ \le\ C_H(\clk P)^K\ln(2/\theta),
+\]
+and therefore \(K-2-\log_\clk8\le\log_\clk L^*_\theta\le(1+\log_\clk P)K+\log_\clk(C_H\ln(2/\theta))\), with \(1+\log_\clk P<1.631\). Here \(C_H\) depends only on the fixed rule, \(k\), the margins and the ratio of the largest to the smallest positive gap of \(H\).
+\end{enumerate}
+One common \(n_1\) suffices, independently of \(H\), \(Q\), \(p\), \(\theta\), \(n\) and the running time.
+\end{theoremB}
+
+The square is a square of the unblocked lattice model \(\beta H\), the model of Theorem~A; the spin \(d\) carries no clock, so no blocking is needed. The constant \(C\) is common to all windows and all tables \(Q\), and \(C_H\) is common to all windows and all tables \(H\) of a given gap ratio. Above the thermal rank the forgetting time determines \(K\) within an additive constant at fixed tolerance. Since \(\tau(n)\) is bounded by no computable function of \(n\), the lower bounds show that no total computable function of the rational inverse temperature bounds \(\tau_\theta\) or \(L^*_\theta\) on the promised halting windows. The radius \(L^*_\theta\) is a crossover radius at a fixed tolerance, a first passage over arbitrary boundaries, not a correlation length. Whether the spatial upper bound can be reduced to \(C_{H,\theta}\clk^K\) is open. The same implication holds for another fixed tuple that satisfies the stated implementation, geometry and strict admission estimates, including the spatial inputs for the upper bound. Theorem~\ref{thm:time-unsigned} gives the corresponding bounds for the construction without the stored sign, for \(0<\theta<1/2\) and with the radius in blocked coordinates.
+
+\emph{Status.} Proved relative to the hypotheses; the proof is in Section~\ref{sec:finitelab}. No numerical cutoff is supplied, and the constants are not computed.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\def\yscale{1.05}
+\draw[-{Stealth[length=2mm]},thick,cInk] (0,0) -- (86,0) node[right,black,font=\footnotesize,align=left] {program\\ index \(n\)};
+\draw[-{Stealth[length=2mm]},thick,cInk] (0,0) -- (0,58) node[above right,black,font=\footnotesize] {\(\log_\clk\) of time or radius};
+\foreach \y in {10,20,30,40,50} {\draw[black!40] (-1,\y*\yscale) -- (1,\y*\yscale); \node[anchor=east,font=\footnotesize] at (-1.5,\y*\yscale) {\(\y\)};}
+% halting programs: n, K
+\foreach \n/\K in {0/5, 1/11, 3/8, 4/25, 6/14, 8/31} {
+  \pgfmathsetmacro{\xx}{7+9*\n}
+  \pgfmathsetmacro{\lo}{(\K-2)*\yscale}
+  \pgfmathsetmacro{\hi}{min(1.631*\K,52)*\yscale}
+  \fill[cOne!60] (\xx-1.6,\lo) rectangle (\xx+1.6,\hi);
+  \draw[cInk] (\xx-1.6,\lo) rectangle (\xx+1.6,\hi);
+  \fill[cTwo] (\xx,\K*\yscale) circle (1.1);
+  \node[anchor=north,font=\footnotesize] at (\xx,-1) {\(\n\)};
+}
+% nonhalting programs
+\foreach \n in {2,5,7} {
+  \pgfmathsetmacro{\xx}{7+9*\n}
+  \draw[-{Stealth[length=2mm]},thick,black!70] (\xx,2) -- (\xx,55);
+  \node[font=\footnotesize] at (\xx,57.5) {\(\infty\)};
+  \node[anchor=north,font=\footnotesize] at (\xx,-1) {\(\n\)};
+}
+% legend
+\fill[cTwo] (98,46) circle (1.1); \node[anchor=west,font=\footnotesize,align=left] at (100,46) {forgetting time:\\ exponent \(n+1+\tau(n)+O(1)\)};
+\fill[cOne!60] (96.4,32) rectangle (99.6,38); \draw[cInk] (96.4,32) rectangle (99.6,38);
+\node[anchor=west,font=\footnotesize,align=left] at (100,35) {crossover radius: exponent\\ about \(K-2\) to \(1.631K\)};
+\draw[-{Stealth[length=2mm]},thick,black!70] (98,16) -- (98,26);
+\node[anchor=west,font=\footnotesize,align=left] at (100,21) {program runs forever:\\ no finite time or radius};
+\end{tikzpicture}
+\caption{The running-time law of Theorem~B, at a fixed tolerance \(0<\theta\le1/2\). For each halting program index \(n\ge n_1\), the exponent, to base \(\clk\), of the forgetting time (dots) equals \(K=n+1+\tau(n)\) up to a bounded error, and that of the crossover radius lies in the shaded range, from \(K-2\) up to bounded errors to \(1.631K\); the upper bounds need \(K\ge\jth\), the thermal rank, the radius upper bound the spatial hypotheses of Theorem~B\textup{(ii)}, and the running-time lower bounds need \(\tau(n)\ge3\). For programs \(n\ge n_1\) that run forever both are infinite, at every \(\theta\le1/2\): the time by the strict bound \(3/4\) of the witness of Theorem~A\textup{(iv)}, and the radius because the two Gibbs states of Theorem~A\textup{(ii)}, whose finite-collar mixing distributions have full support, give the event \(d_0=1\) probabilities that differ by at least \(1/2\), so that the worst-boundary difference exceeds \(1/2\) strictly. Schematic: the running times are illustrative, and no computable function of \(n\) bounds the heights.}\label{fig:timelaw}
+\end{figure}
+
+\subsection{Stability and fragility}\label{sec:thmS}
+
+For a finite-range translation-invariant interaction \(V\) put \(\kappa(V)=\sum_A|A|\osc V_A\), the sum running over the anchored term types \(A\), and \(\|V\|=\sum_{A\ni0}\|V_A\|_\infty\); \(\kappa\) is extended to all finite-range interactions, with no weight on range. ``Invariant'' means invariant under both unit translations. Let \(\iota\) toggle the enable bit of the central entry of a bundle; let \(b_j(\xi)\) be the spin of entry \(j\) of \(G(\xi)\), and \(y_x(\xi)\) the proposed bit of one public reference channel for owner \(x\), a function of the parent word on \([x-2k,x+d_L+2k]\), where \(d_L=D_{\rm lane}\) is the lane stride of Section~\ref{sec:embedding}.
+
+\begin{theoremS}[Symmetric perturbations]\label{thm:S}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Any background.} Let \(\Phi\) be a finite-range translation-invariant interaction on a finite alphabet with an \(R\)-invariant specification, \(R\) an on-site involution and \(d\) odd under \(R\). For a coordinate direction \(e\) let \(B_\Phi(e)=\sum_A\osc(\Phi_A)\cdot\operatorname{span}_e(A)\). For \(\lambda>0\) and an integer \(L\ge1\), at every \(\beta>0\) every invariant Gibbs state \(\mu\) of \(\beta(\Phi+\lambda\,d_0d_{Le})\) has \(\mu(d_0)^2\le B_\Phi(e)/(2\lambda L)\), and every Gibbs state has, almost surely, \(\limsup_{m\to\infty}\) of the absolute empirical magnetization on squares of side \(2mL\) at most \((B_\Phi(e)/(2\lambda L))^{1/2}\). For \(\Phi_G\) and \(e\) the time direction \(B_\Phi=1\), and \(\kappa(\lambda d_0d_{Le})=4\lambda\). Hence in \(\kappa\) or \(\|\cdot\|\) with unrestricted range no \(\epsilon_0>0\) preserves the signed clause of Theorem~A.
+\item \emph{Fixed stencil, any equivariant automaton, low temperature.} For every rule that commutes with an on-site involution \(R\) of its alphabet \(\mathcal S\), with an odd spin \(d\) taking values in \(\{-1,1\}\) and a stencil that contains the parent sites \((x,t-1)\) and \((x+1,t-1)\) of \((x,t)\), and every nonnegative causal energy table on that stencil vanishing on correct children, adding, for each \(\eta>0\), to the anchored term at \((x,t)\) the term \(\eta\,\mathbf 1_{\{d_{(x,t-1)}=d_{(x+1,t-1)}\}}\) on its parent row gives \(|\mu(d_0)|\le\log|\mathcal S|/(\beta\eta)\) for every invariant Gibbs state \(\mu\).
+\item \emph{Fixed stencil, one wrong child, correct energies zero, every temperature.} Let \(F(\xi)=\mathbf 1\{|\sum_{j=1}^{10^{10}}b_j(\xi)|\le10^6\}\) and \(V(c,\xi)=-F(\xi)\mathbf 1\{c=\iota(G(\xi))\}\). \(V\) is \(R\)-invariant, lives on the stencil of \(\Phi_G\) and vanishes on correct children. There is \(\eta_*>0\) such that for \(0<\eta\le\eta_*\) and every \(\beta>0\) every invariant Gibbs state \(\mu\) of \(\beta(\Phi_G+\eta V)\) has \(|\mu(d_0)|<10^{-3}\). At each fixed \(\beta\) this holds for all \(0<\eta\le\min(1/2,10^{-8}/\beta)\), so arbitrarily small changes of the reduced interaction suffice.
+\item \emph{Fixed stencil, one wrong child, correct energies zero, low temperature.} Let \(V'(c,\xi)=-\mathbf 1\{y_0(\xi)\ne y_1(\xi),\ c=\iota(G(\xi))\}\). For every \(0<\eta<1\) there is \(\beta_1(\eta)<\infty\) such that for \(\beta\ge\beta_1\), \(\beta(\Phi_G+\eta V')\) has at least two Gibbs states, unit horizontal translates of each other with opposite staggered order in that channel. No uniqueness clause holds on windows beyond \(\beta_1\).
+\item \emph{A positive family.} Adjoin one colour in \(\{1,\ldots,k_c\}\) per site, routed by a local permutation read from public bits, with energy \(E(c,\xi)\) for the correct colour and \(v_{ij}>0\) for a wrong colour, \(E\) in the chart of Theorem~A with common ground energy zero. For every choice of the \(k_c(k_c-1)\) prices, with the effective fault probability \(p(\beta)\) of \eqref{eq:stab-p} and \(n\ge n_1\), on \(A_n<\log_2(1/p(\beta))<A_n+1\): if \(U(n)\) halts there is exactly one Gibbs state; if not, there are two invariant Gibbs states with central-spin means \(\ge1/2\) and \(\le-1/2\), exchanged by \(R\) when \(E\) is \(R\)-invariant. For \(k_c=3\), \(E=\Phi_G\) and path prices \(1-\zeta\) on \(1\)--\(2\) and \(2\)--\(3\) in both directions and \(1\) on \(1\)--\(3\) and \(3\)--\(1\), \(0<\zeta<1\), the interaction is not DLR-equivalent to any temperature-independent equal-spectrum table on the enlarged alphabet.
+\end{enumerate}
+\end{theoremS}
+
+In no norm does an \(\epsilon_0\) exist: on the fixed stencil by \textup{(3)}, and by \textup{(2)} on windows tending to zero temperature, and in every size that puts no weight on range by \textup{(1)}. In the space of all interactions, completed in a norm that puts no weight on range, uniqueness of the invariant equilibrium state is generic at each temperature \cite{gallavottiMiracle,mazur,israel79}; it is the version on a fixed stencil that \textup{(2)}--\textup{(4)} address. Clause \textup{(1)} is the finite-range form of the mechanism of van Enter \cite{vanEnter81} and of Biskup, Chayes and Kivelson \cite{bck07}; a weight on range with finite first moment would protect the Ising ferromagnet, and the coefficient \(1/2\) is sharp, as the switch to stripes at the multiphase point of the ANNNI model shows \cite{fisherSelke}.
+
+\emph{Status.} Clause \textup{(1)} is classical in substance \cite{vanEnter81,bck07}; its finite-range form is proved here by two arguments. Clause \textup{(2)} is elementary. Clauses \textup{(3)} and \textup{(4)} rest on the same implementation lemmas as Theorem~A, in particular \ref{claim:private-reversal}, and on the lane-local reads, the gate geometry and the reference recurrence of Sections~\ref{sec:embedding}, \ref{sec:receiver} and~\ref{sec:stripes}. Clause \textup{(5)} is conditional on Theorem~A, uses Perron's theorem, and does not transfer its mixing estimate. The halting side at a fixed temperature is Proposition~\ref{prop:rob-open}, classical in substance. The proofs are in Section~\ref{sec:stability}.
+
+\subsection{Forms that need fewer assumptions}\label{sec:results-earlier}
+
+The construction without the stored sign gives the dichotomy for a noisy automaton on the line and, after blocking and doubling, for a lattice model; these are the main results of the earlier versions. They use only the implementation lemmas \ref{claim:evaluator}--\ref{claim:alphabets} and the interface of Theorem~\ref{thm:interface}.
+
+\begin{headtheorem}[The automaton]\label{thm:A}
+There exist one finite-alphabet, translation-invariant, finite-range cellular automaton on \(\Z\) and a computable sequence of disjoint nonempty rational open intervals \(I_n\subset(0,1)\). At every uniform replacement rate \(\varepsilon\in I_n\), the resulting probabilistic cellular automaton is uniformly exponentially ergodic if \(U(n)\) halts. If \(U(n)\) runs forever, its laws starting from some initial law fail to converge weakly.
+\end{headtheorem}
+
+Here uniform exponential ergodicity refers to the whole symbol at each site, not to a projection of it, and failure of convergence means failure of weak convergence from at least one initial law. Whether this automaton forgets its initial state, given a rational rate in the windows as input, is therefore undecidable. Theorem~\ref{thm:A} by itself does not decide whether the stationary row law is unique. Conversely, a halting oracle decides on the windows whether the automaton forgets its initial state, since \(n\) is computable from any rational in \(I_n\). Theorem~\ref{thm:A} is an existence statement; ``the automaton of Theorem~\ref{thm:A}'' always means the automaton \(F\) fixed in Theorem~\ref{thm:interface}.
+
+\begin{corollary}[The blocked and doubled form]\label{thm:B}
+There exist one translation-invariant, finite-range interaction \(\Psi\) on \(\Z^2\) with a finite alphabet \(\mathcal B\), whose anchored terms take values in \(\{0,1\}\), a fixed-point-free involution \(\sigma\) of \(\mathcal B\) that leaves \(\Psi\) invariant, a one-site observable \(M\) with \(M\circ\sigma=-M\), and a computable sequence of disjoint nonempty rational open intervals \(J_n\subset(0,\infty)\) of inverse temperature. Let \(\beta\in J_n\). If \(U(n)\) halts, \(\Psi\) has exactly one DLR measure, and its specification has exponential weak spatial mixing in arbitrary volumes. If \(U(n)\) runs forever, \(\Psi\) has two translation-invariant DLR measures, exchanged by \(\sigma\), under which \(M\) has expectation at least \(1/4\) and at most \(-1/4\), respectively. No assertion is made at inverse temperatures outside the union of the \(J_n\).
+\end{corollary}
+
+So whether \(\Psi\) has a unique, exponentially mixing Gibbs state, given a rational inverse temperature in the windows as input, is undecidable, and a halting oracle decides it on the windows. The observable \(M\) takes values in \(\{-\tfrac12,0,\tfrac12\}\) and compares the clock phases of the two copies (Section~\ref{sec:gibbs}). The interaction \(\Psi\) is the space--time interaction of the automaton of Theorem~\ref{thm:A}, blocked by its clock period and doubled; it follows from Theorem~\ref{thm:interface} and the transfer theorem, Theorem~\ref{thm:transfer}. Part~IV states the further results built on it (Section~\ref{sec:further}).
+
+The running-time law also holds for this construction. Here the thermal rank is \(\jth\) with \(\theta_+=1\), that is \(\lceil(b_h+6)(A_n+1)/\log_2P\rceil\), and the radius is measured in the blocked model, whose coarse sites are blocks of \(\clk\) time steps.
+
+\begin{headtheorem}[Running time and sample size without the stored sign]\label{thm:time-unsigned}
+Let \(F\), \(\clk\), \(A_n\) and \(I_n\) be as in Theorem~\ref{thm:interface}, and let \(\jth\) be the thermal rank with \(\theta_+=1\). Fix \(0<\theta<1/2\) and a rate \(\varepsilon\in I_n\), with the corresponding inverse temperature \eqref{eq:rate-temperature}. Let \(\tau_\theta\) be the first time at which any two starting rows give laws of the symbol at one site of \(F\) within \(\theta\) in total variation, and let \(L^*_\theta\) be the least \(L\ge0\) such that any two exteriors of the coarse square \([-L,L]^2\) give laws of its centre coarse spin within \(\theta\) in total variation, for the blocked interaction \(\Phi^{[\clk]}\) of Section~\ref{sec:blocking} or the doubled interaction \(\Psi\) of Corollary~\ref{thm:B}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Forgetting time.} If \(U(n)\) halts after \(\tau(n)\ge3\) steps and \(K=n+1+\tau(n)\), then \(\tau_\theta\ge\clk^{K-2}/4-3\). If moreover \(K\ge\jth\), then \(\log_\clk\tau_\theta=K+O_\theta(1)\), uniformly in \(n\) and in the rate in \(I_n\). For \(K<\jth\) the estimates place \(\tau_\theta\) between two bounds exponential in the inverse temperature.
+\item \emph{Crossover radius.} Under the hypotheses of \textup{(a)}, \(L^*_\theta\ge\clk^{K-3}/4-2\). If moreover \(K\ge\jth\), then \(L^*_\theta\le C_\theta(\clk P)^K\), where \(C_\theta\) depends only on the rule and \(\theta\), not on \(n\), \(\tau(n)\) or the rate; the same upper bound holds for the unblocked interaction \(\Phi\). In particular \(K-3-\log_\clk4-o(1)\le\log_\clk L^*_\theta\le(1+\log_\clk P)K+O_\theta(1)\).
+\item \emph{No computable bound.} \(L^*_\theta\) is finite exactly when \(U(n)\) halts. At rational rates or positive rational inverse temperatures and rational \(\theta\), whether \(L^*_\theta\le l\) is decidable for each \(l\), but no computable function of \(n\) bounds \(L^*_\theta\), or \(\tau_\theta\), on the halting windows.
+\end{enumerate}
+\end{headtheorem}
+
+\emph{Status.} Clause \textup{(a)} and the lower bound in \textup{(b)} are proved using \ref{claim:evaluator}--\ref{claim:alphabets}, the finite-rank form of the organization and descent lemmas, and a uniform estimate for the helper layer (Lemma~\ref{lem:helper-uniform}); the upper bound in \textup{(b)} is proved through an anisotropic form of the marked-cluster estimate of Lemma~\ref{lem:joint}; clause \textup{(c)} is proved, at rational inverse temperatures with the Hermite--Lindemann theorem. The proofs are assembled in Section~\ref{sec:finitelab}.
+
+\subsection{What is proved, and from what}\label{sec:status}
+
+Every proof is written out in this paper or, for the finite machines, in its supplement. Figure~\ref{fig:proofmap} shows on which results the proofs of Theorems~A, B and~S rest. Table~\ref{tab:status} gives the status and main dependencies of the headline results and the listed auxiliary results. A result in the first row has only the hypotheses of its own statement; ``using \textup{(I1)--(I5)}'' means that the proof uses the implementation lemmas of Section~\ref{sec:claims}, which the finite-machine supplement proves.
+
+\input{fig-proofmap}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\caption{Logical status of the headline results and the listed auxiliary results.}\label{tab:status}\\
+\toprule
+Status & Results \\
+\midrule
+\endfirsthead
+\toprule
+Status & Results \\
+\midrule
+\endhead
+Proved here from the stated hypotheses; no construction, no import & Theorem~D and Lemmas~\ref{lem:block-sufficient}--\ref{lem:block-effective}; the first assertion of Corollary~\ref{cor:ceiling}; Theorem~\ref{thm:transfer} and Lemmas~\ref{lem:trajectory-dlr}--\ref{lem:doubling}; Lemmas~\ref{lem:clustering}, \ref{lem:nondecay} and~\ref{lem:register}; Lemmas~\ref{lem:quenched-dlr}, \ref{lem:defect} and~\ref{lem:lifting}, Proposition~\ref{prop:covariant-trajectory}, Theorems~\ref{thm:correspondence} and~\ref{thm:annealed}; clauses \textup{(1)} and \textup{(2)} of Theorem~S; the facts (F1), (F2) and (F4) of Section~\ref{sec:rob-setting}; Lemma~\ref{lem:rob-semidecidable}, Theorem~\ref{thm:rob-quiescent-field}, Lemma~\ref{lem:rob-boundary}; Lemma~\ref{lem:rob-null}, Propositions~\ref{prop:rob-rigid}, \ref{prop:rob-tangent}\textup{(i)} and~\ref{prop:rob-additive}. The pressure formula of a uniform-replacement table and of its fixed recodings is of this kind. \\
+\addlinespace
+Proved here, using Perron's theorem for a matrix with positive entries \cite{perron07}; no construction & Proposition~\ref{prop:rob-chart}, and through it Proposition~\ref{prop:rob-tangent}\textup{(ii)} \\
+\addlinespace
+Proved here, using \textup{(I1)--(I8)} and the inputs named in its statement & Theorem~A and Corollary~\ref{cor:main-undecidable}; Theorem~B; clauses \textup{(3)} and \textup{(4)} of Theorem~S; clause \textup{(5)} of Theorem~S, conditional on Theorem~A and using Perron's theorem \cite{perron07} \\
+\addlinespace
+Proved here, using \textup{(I1)--(I5)} & Theorem~\ref{thm:interface}; Theorem~\ref{thm:A}, Corollary~\ref{thm:B} and Theorem~\ref{thm:Bprime}; Theorem~\ref{thm:time-unsigned}, whose clause \textup{(c)} at rational inverse temperatures also uses the Hermite--Lindemann theorem \cite{baker75}; Corollary~\ref{cor:decay}, Theorems~\ref{thm:field}, \ref{thm:disorder} and~\ref{thm:doubled}, and the assertion on \(\Psi\) in Corollary~\ref{cor:ceiling}; the steps of the construction, Lemma~\ref{lem:clean}, Definition~\ref{def:sparse} to Lemma~\ref{lem:joint}, Definition~\ref{def:observations} to Lemma~\ref{lem:two-period} and Lemmas~\ref{lem:locking}--\ref{lem:window-uniform}, as parts of the proof of Theorem~\ref{thm:interface}; Proposition~\ref{prop:open-margin}; Lemma~\ref{lem:shear}, Propositions~\ref{prop:theta0} and~\ref{prop:unblocked}; Propositions~\ref{prop:pressure}--\ref{prop:periodic} and Lemmas~\ref{lem:weak-field} and~\ref{lem:ld-rate}; Lemma~\ref{lem:quenched-forgetting}, Theorems~\ref{thm:quenched-detailed} and~\ref{thm:frozen}, Proposition~\ref{prop:annealed-B}; Proposition~\ref{prop:rob-open}; Lemma~\ref{lem:rob-tilt} \\
+\addlinespace
+Proved here, using \textup{(I1)--(I5)} and reading the construction beyond Theorem~\ref{thm:interface} & Lemmas~\ref{lem:rob-quiescent-letter} and~\ref{lem:rob-low}; through the first, Corollary~\ref{cor:rob-accumulate}, Theorem~\ref{thm:rob-sym-field}, Corollary~\ref{cor:rob-sym-accumulate} and Theorem~\ref{thm:rob-sym-open}; Proposition~\ref{prop:rob-sym-states}, through the measures of the proof of Corollary~\ref{thm:B} \\
+\addlinespace
+Proved here, using \textup{(I1)--(I3)} and the finite native alphabet part of \textup{(I5)} & Theorem~C \\
+\addlinespace
+Conditional on a named import: the variational principle (F3) for translation-invariant Gibbs measures \cite{fv} & Lemma~\ref{lem:rob-comparison}, Theorem~\ref{thm:rob-radius}, Corollary~\ref{cor:rob-design} and Proposition~\ref{prop:rob-tangent}\textup{(iii)}, with no construction; Corollary~\ref{cor:rob-flagship}, Theorem~\ref{thm:rob-third} and Propositions~\ref{prop:rob-symmetric} and~\ref{prop:rob-sym-live}, which also use \textup{(I1)--(I5)}, Theorem~\ref{thm:rob-third} and Proposition~\ref{prop:rob-sym-live} through Lemma~\ref{lem:rob-low} \\
+\addlinespace
+Conditional on a named import: the Tarski--Seidenberg theorem \cite[Section~2.2]{bcr} & Proposition~\ref{prop:rob-arrangement}, with no construction; it also uses Perron's theorem \cite{perron07}, through Proposition~\ref{prop:rob-chart} \\
+\addlinespace
+Conditional on named imports: the planar Ising transition \cite{onsager} and the Aizenman--Higuchi theorem as stated in \cite[Corollary~1.1]{coquilleVelenik} & Theorem~\ref{thm:rob-sym-ising}, which also uses \textup{(I1)--(I5)} \\
+\addlinespace
+Conditional on a named import whose hypotheses are not matched here: \cite[Theorem~1.1]{mos} & Only the remark after Lemma~\ref{lem:block-complete} on the hypothesis \eqref{eq:wm-import}; no numbered result uses it \\
+\addlinespace
+Not a numbered result; proved in the supplement & The private implementation lemmas \ref{claim:private-tick}--\ref{claim:private-reversal} of the stored-sign rule (Section~\ref{sec:claims}), proved for the tuple that Theorems~A and~B fix; they are implementation inputs of Theorems~A and~B, and Theorem~B lists them among its hypotheses \\
+\addlinespace
+Not a numbered result; conditional & The explicit numerical admission of the tuple of the supplement: conditional on the prefactors of its constants ledger and on the completeness of the stencil inventory of Appendix~\ref{sec:case-tables}. This is separate from the asymptotic estimates, which Theorems~A and~B use on their tail \(n\ge n_1\), and from the functional correctness of the listed machines, which is \textup{(I1)--(I8)} \\
+\bottomrule
+\end{longtable}}

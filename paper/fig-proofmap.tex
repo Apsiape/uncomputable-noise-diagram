@@ -1,0 +1,56 @@
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+  pr/.style={draw=cInk,very thick,rounded corners=1mm,fill=white,align=center,inner sep=1.2mm,text width=#1},
+  pr/.default=28mm,
+  res/.style={draw=black,very thick,rounded corners=1mm,fill=cOne!25,align=center,inner sep=1.2mm,text width=#1},
+  res/.default=28mm,
+  dep/.style={-{Stealth[length=1.8mm]},thick,black!65},
+  cnd/.style={-{Stealth[length=1.8mm]},thick,black!65,dashed}]
+% bottom row: implementation lemmas
+\node[pr=36mm] (I15) at (19,0) {Implementation lemmas \textup{(I1)--(I5)}\\ (supplement, Section~\ref{sec:claims})};
+\node[pr=36mm] (I68) at (95,0) {Private lemmas \textup{(I6)--(I8)}\\ (supplement, Section~\ref{sec:claims})};
+% layer 3
+\node[pr=28mm] (est) at (0,24) {Estimates\\ (Section~\ref{sec:estimates})};
+\node[pr=28mm] (org) at (38,24) {Organization induction\\ (Section~\ref{sec:organization})};
+\node[pr=28mm] (dyn) at (76,24) {Dynamical lemmas\\ (Section~\ref{sec:dynamics})};
+\node[pr=26mm] (rid) at (113,24) {Rider lemma,\\ Lemma~\ref{lem:rider} (G1--G4)};
+% middle
+\node[pr=28mm] (pm) at (0,48) {Probe-and-mark estimate, Lemma~\ref{lem:probe-mark}};
+\node[pr=28mm] (int) at (38,48) {Interface,\\ Theorem~\ref{thm:interface}};
+\node[pr=28mm] (tr) at (76,48) {Transfer to Gibbs states, Theorem~\ref{thm:transfer}};
+% upper middle
+\node[res=26mm] (old) at (0,74) {Theorem~\ref{thm:A}, Corollary~\ref{thm:B}};
+\node[pr=28mm] (lab) at (38,74) {Finite-rank clock, helper estimate, anisotropic clusters (Section~\ref{sec:finitelab})};
+\node[pr=28mm] (labG) at (76,74) {Signed finite-rank witness, coalescence rate (Section~\ref{sec:finitelab})};
+\node[pr=26mm] (sign) at (113,74) {Signed coupling, whole-bundle coalescence, transfer (Section~\ref{sec:signproof})};
+% results
+\node[res=26mm] (U) at (0,100) {Theorem~\ref{thm:time-unsigned}};
+\node[res=22mm] (B) at (76,100) {\textbf{Theorem~B}};
+\node[res=22mm] (A) at (113,100) {\textbf{Theorem~A}};
+\node[res=28mm] (S12) at (38,124) {\textbf{Theorem~S}\\ clauses (1)--(2)};
+\node[res=28mm] (S) at (113,124) {\textbf{Theorem~S}\\ clauses (3)--(5)};
+% edges
+\draw[dep] (I15) -- (est); \draw[dep] (I15) -- (org); \draw[dep] (I15) -- (dyn);
+\draw[dep] (est) -- (int); \draw[dep] (org) -- (int); \draw[dep] (dyn) -- (int);
+\draw[dep] (est) -- (pm);
+\draw[dep] (org) to[out=-15,in=205] (rid); \draw[dep] (I68) -- (rid);
+\draw[dep] (int) -- (old); \draw[dep] (tr) -- (old);
+\draw[dep] (int) -- (lab); \draw[dep] (old) -- (lab);
+\draw[dep] (lab) -- (U);
+\draw[dep] (lab) -- (labG);
+\draw[dep] (sign) -- (labG);
+\draw[dep] (labG) -- (B);
+\draw[dep] (pm) to[out=70,in=150] (sign.north west);
+\draw[dep] (rid) -- (sign); \draw[dep] (dyn) -- (sign); \draw[dep] (tr) -- (sign);
+\draw[dep] (sign) -- (A);
+\draw[cnd] (A) -- node[right,font=\scriptsize]{clause (5)} (S);
+\draw[dep] (I68.east) -- ++(14,0) |- (S.east);
+% legend
+\node[pr=22mm,anchor=north west] (l1) at (-16,-12) {lemmas, sections};
+\node[anchor=west,text width=38mm] at ($(l1.east)+(1,0)$) {results and sections that the proofs use};
+\node[res=22mm,anchor=north west] (l5) at (-16,-25) {main results};
+\node[anchor=west,text width=38mm] at ($(l5.east)+(1,0)$) {solid arrow: the proof uses the source; dashed: conditional on it};
+\end{tikzpicture}
+\caption{The proof map: which statement rests on which. Nodes are results and the sections that prove them; an arrow points from a result to a result whose proof uses it, and the dashed arrow marks the clause of Theorem~S that is conditional on Theorem~A. Shaded nodes are the main results. Schematic: Table~\ref{tab:status} and the status paragraphs after Theorems~A, B and~S give the details.}\label{fig:proofmap}
+\end{figure}

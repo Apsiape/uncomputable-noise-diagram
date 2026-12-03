@@ -1,0 +1,48 @@
+holds: Appendix A imposed width
+holds: Main idle instructions
+holds: Exception and decoding
+holds: Core size
+holds: Common span
+holds: Collars
+holds: 24-site run
+holds: Verifier run
+holds: Verifier old and new certification counts
+holds: Local response times
+holds: Long survivor thresholds
+holds: Sterile band and two-sided attempt
+holds: Common seed nonfull allowance
+holds: Transport margins
+holds: Source deficit bound
+holds: Remote reach
+holds: Inheritance and competitor lower bounds
+holds: Rear-wall cone
+holds: End searches and support
+holds: Directed advance reserves
+holds: Stage-zero spare calls
+holds: Overlap date reserve
+Native arithmetic evaluated at w = 10000000000
+holds: Clock envelope: fixed polynomial fits a fifth
+holds: Clock envelope: non-stage-zero Main-cycle bound
+holds: Clock envelope: stage-zero fraction above 17/20
+holds: Clock envelope: T < 2**(2*w)
+holds: Clock envelope: service-to-first-read separation
+holds: Clock envelope: final no-birth verifier interval
+holds: Clock envelope: verifier intervals separated by more than 3*w**6
+holds: Helper envelope: short admission exponents
+holds: Helper envelope: long admission exponents
+holds: Helper envelope: short-event exponent slack
+holds: Helper envelope: long-event exponent slack
+holds: Helper envelope: odd counts and base word
+holds: Helper envelope: lane roles and radius
+holds: Helper envelope: H_n <= p**(-eta) for D0=2**(4*w)
+holds: Early contender travel
+holds: Whole stage-zero seed search and spare calls
+holds: All windows satisfy x >= 2**100 and x >= 100*w
+holds: Reader prefactors
+holds: Uniform receiver reset coefficient
+holds: Short and long prefactor slack
+holds: Reader envelope logarithm at threshold
+holds: Cover and rank radius margins
+holds: Admission spacing
+holds: Nested test, ball-chain and count slack
+46 integer inequalities hold. Groups 2 and 3 are numerical reservations. Functional correctness, the receiver job-time premise and the explicit probability prefactors have the status given in Section 6.7 and Appendix A.1.

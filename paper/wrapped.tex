@@ -1,0 +1,118 @@
+\section{The wrapped rule with a stored sign}\label{sec:wrapped}
+
+\sectionrole{This section defines the rule \(G\) of Theorems~A, B and~S: the construction of Sections~\ref{sec:construction} and~\ref{sec:estimates}, run on core letters that carry a private file and a binary spin, inside a repetition code of \(2k+1\) copies. It proves three deterministic properties of \(G\): the decoding identity (Lemma~\ref{lem:decode}), the equivariance under the flip \(R\) (Lemma~\ref{lem:equivariance}) and the immunity of the helper gates to a single raw one (Lemma~\ref{lem:singleton}). It uses the native rule, the helper layer and its physical embedding (Sections~\ref{sec:construction}, \ref{sec:receiver} and~\ref{sec:stripes}) and the private program of \ref{claim:private-tick}--\ref{claim:private-reversal}; it feeds Sections~\ref{sec:signproof} and~\ref{sec:finitelab} and clauses \textup{(3)}--\textup{(5)} of Theorem~S.}
+
+In outline: a \emph{core letter} consists of the public fields of the physical rule of Section~\ref{sec:embedding} except its raw bit, a private file of fixed width, an enable bit \(e\) and a binary spin \(d\in\{-1,1\}\). A physical symbol of \(G\) is a bundle of \(2k+1\) core letters, the copy of index \(j\) at site \(x\) being the letter intended for site \(x+j\). The rule decodes each target by a vote over the \(2k+1\) copies held for it, uses as raw bit of a site the \emph{syndrome}, which says whether the site's own bundle disagrees with the decoded row, applies the signed native rule to the decoded letters, and writes at each site the window of intended letters around it. The private file is computed by a second program and never enters the public computation. Subsections~\ref{sec:wrapped-file}--\ref{sec:wrapped-program} define the core rule, Subsection~\ref{sec:wrapped-outer} the code and \(G\), and Subsection~\ref{sec:wrapped-fit} records the fit at the listed tuple.
+
+\subsection{Core letters and the private file}\label{sec:wrapped-file}
+
+Write \(\A=\{0,1\}\times C_0\) for the physical alphabet of Section~\ref{sec:embedding}, the first factor being the raw bit, and \(F_0\) for the public update with its raw coordinate, whose proposal is identically zero, omitted. The public computer is the completion of Section~\ref{sec:construction} listed in the finite-machine supplement, at the tuple \(w=10^{10}\), \(n_0=10^6\), \((b_h,v_h,s_h,m_h)=(1000100,1000100,4000101,1280137602001)\), with \(59\) replicas per receiver register and \(\ell_0=m_h+4\). All public predicates, patches and reads use old values, and comparisons of public states are comparisons of complete values.
+
+Let \(Z_3=\{-1,0,1\}\). A field with values in \(Z_3\) is \emph{odd}; all other fields (bits, words, bounded scalars) are \emph{even}. A \emph{message} is a triple \((h,b,t)\in Z_3\times\{0,1\}\times Z_3\), with header \(h\) and body letter \((b,t)\); the blank message is \((0,0,0)\), and a missing message has that value. The private file has the following fields, in this order, which is also the order of serialization:
+\begin{itemize}
+\item twelve messages \(X\), \(I_0,I_1,I_2\), \(O_0,O_1,O_2\), \(M_L,M_R\), \(V_0,V_1\), \(Y\): the retained message, the three receive banks, the three repetition banks, the mail lanes for negative and positive displacements, the vote, the gather lane and the formed result; the \emph{stored sign} is \(m=X.h\);
+\item three messages \(J_0,J_1,J_2\) latched at INIT;
+\item three triples \((\mathrm{tag}_i,\mathrm{nz}_i,\mathrm{bad}_i)\), \(i=0,1,2\), of a \(3\)-bit public letter tag, a nonzero-word bit and a gathered invalid bit (tag codes \(6\) and \(7\) can occur on forged states);
+\item a broadcast token \(\mathrm{seed}\), an output bit \(\mathrm{out}.b\) and an output token \(\mathrm{out}.t\);
+\item a \(W\)-bit work word \(\mathrm{mem}\) with a token \(\mathrm{mem}.t\), and a \(24\)-bit head mark \(\mathrm{pc}\);
+\item three moving registers \(a,b,c\), each a \(W\)-bit unsigned word with a token; these exist also on headless forged cells.
+\end{itemize}
+The private word width is \(W=2^{36}\) bits at every rank; the public word width doubles with the rank. All defaults are zero. The \emph{effective file} therefore has \(2^{55+4W}3^{36}\) values: \(36\) odd tokens, \(55\) bits and four words. At rank zero the header \(X.h\) is replaced by an enable bit \(e\in\{0,1\}\) and a spin \(d\in\{-1,1\}\), read as \(m=ed\); the \emph{physical file} \(S_*\) has \(4\cdot2^{55+4W}3^{35}\) values. The \emph{core alphabet} is \(\mathcal C=C_0\times S_*\). Every combination is legal, including an arbitrary file beside a public \(\Dead\). A read of a public vacancy supplies the default effective file; only the physical port of Subsection~\ref{sec:wrapped-tick} reads the old \(d\), also at a vacancy.
+
+\subsection{Encoding and observation at higher ranks}\label{sec:wrapped-encoding}
+
+At ranks \(j\ge1\) the file is the effective file. A live aligned letter at position \(a=cP_0+o\) of a home has exactly the public encoding of Section~\ref{sec:packets}, the header \(X.h\) equal to the parent's \(m\) at \emph{every} offset \(o\), and \(X.b,X.t\) equal to the private body letter at \(o\); its other private fields are default. The body lists all fields except \(X.h\) in the order above: each even field contributes its bits, least significant first, one per offset with zero body token, and each odd field one body token with zero body bit. Thus \(L=4W+90\) offsets are used, starting at \(\lfloor(P_0-L)/2\rfloor\) within each fifth, and the other body letters are \((0,0)\). An encoded vacancy is an empty block with default effective file. Public neutral packets, live output pads and empty outputs keep their public meanings.
+
+Observations are computed after the public nominal and served observations of Definition~\ref{def:observations}. At rank zero the private observation is the effective file, subject to the vacancy gate. At a rank \(j\ge1\), for a live nominal observation \(x_j\), take the three matching served homologue reads in fifths \(1,2,3\), with blank at each missing or publicly nonmatching position; vote each used body offset componentwise, and vote \(X.h\) from the three child headers at the fixed offset \(o=\lfloor P_0/2\rfloor\). Every vote is
+\[
+V(a,b,c)=\begin{cases}b,&b=c,\\ a,&\text{otherwise},\end{cases}
+\]
+which returns a repeated value whenever one exists and the first input in a three-distinct tie. Every decoded bitstring is a legal file: there is no private rejection of a splice. A dead nominal or dead served observation has the default file, and a served live observation takes the nominal file. A private value never changes a public match, validity, properness or service decision.
+
+\subsection{One signed native tick}\label{sec:wrapped-tick}
+
+The genuine public proposal is computed in parallel and unchanged. A dead public result masks the whole tentative file to the default; a birth writes the default file; a surviving ballot clears the file and then sets \(X\) to the componentwise vote \(V(O_0,O_1,O_2)\) of the three old repetition banks, at every live survivor, including one whose public ballot installed the filler. A surviving incumbent holds every unaddressed private field, including \(X\), on every other instruction.
+
+The private transport follows the public three-repetition instruction stream. An input route from supplier \(j\in\{-1,0,1\}\) and source fifth \(h\in\{1,2,3\}\) goes to destination fifth \(2+j\), with displacement \(2+j-h-5j\) fifth widths, into bank \(I_{h-1}\); routes are enumerated by \(j\), then \(h\), increasing. The gather routes take \(V_0\) from fifths \(1\) and \(3\) into fifth \(2\) on \(V_1\), and the output routes take \(Y\) from fifth \(2\) to each fifth \(0,\ldots,4\), into the bank of the current repetition. A route of nonzero displacement \(k_{\rm route}\) consists of one injection, \(|k_{\rm route}|P_0\) old-row shifts and one addressed overwrite. A shift copies over exactly the positive old public bond over which the public mail moves and otherwise writes blank; injections use \(X\) on input, \(V_0\) on gather and \(Y\) on output and clear the lane elsewhere; a zero-displacement route writes directly. Missing transfers write blank, idle intervals retain the lane, and births start with empty mail. At the start of a repetition its \(O\) bank is cleared; at the public vote in fifths \(1\) to \(3\), \(V_0\) becomes the componentwise vote of the \(I\) banks.
+
+INIT overwrites \(J_0,J_1,J_2\), all tag, nonzero and invalid bits, the seed, the output fields, \(\mathrm{mem}\), the mark and all moving registers, and clears \(Y\). A cell of the central fifth captures its old \(I_0,V_0,I_2\) into \(J_0,J_1,J_2\), the tags and nonzero-word bits of the three already voted and gathered public letters (old \(\mathrm{inputs}[0]\), \(\mathrm{validationLetter}[0]\), \(\mathrm{inputs}[2]\); a missing letter gives tag zero), and the three old flags invalid, \(\mathrm{validationBit}[0]\), \(\mathrm{validationBit}[1]\); elsewhere these tracks are zero. INIT places mark \(2\) at the ordinary address \(u=\lfloor P/2\rfloor\) only. These latches capture after the public vote and gather, so no private instruction compares two nonzero public words. EVAL performs the single private tape step of Subsection~\ref{sec:wrapped-program}. During the \(P_0\) result-flag Main instructions the central fifth keeps its seed at \(u\); a site below \(u\) copies the old seed of its right neighbor and a site above \(u\) that of its left neighbor, over a strict in-fifth link, with zero at a break; other fifths hold theirs. At formation \(Y\) is cleared except in the central fifth at sites whose old public result-live bit is set, where \(Y.h=\mathrm{seed}\) and \(Y.b,Y.t\) are the output fields at used offsets, zero elsewhere. So a dead computed result emits zero headers, and the routes and the ballot install one voted header per site.
+
+At rank zero, after the tick, the \emph{port} is set from the proposed token \(m'\) and the old row:
+\begin{equation}\label{eq:port}
+(e',d')=\begin{cases}(1,m'),&m'\ne0,\\ \bigl(0,(-1)^{s}d_{\rm old}\bigr),&m'=0,\end{cases}
+\end{equation}
+where \(d_{\rm old}\) is the old spin of the site and \(s\) its old raw probe, which for \(G\) is its syndrome (Subsection~\ref{sec:wrapped-outer}). The same zero rule applies at deaths and births. This presentation lies outside every represented tape; ranks \(j\ge1\) use the token \(m\).
+
+\subsection{The private program}\label{sec:wrapped-program}
+
+The private program \(p\) is an immutable ROM of \(23{,}169\) sixteen-octet rows, including two reserved rows, with a pool of \(639\) literal expressions, executed on a separate typed word tape by a fixed interpreter of the kind of Section~\ref{sec:packets}. A register is a pair (unsigned \(W\)-bit word, token); the word ring is modulo \(2^W\). The opcodes are \(\mathrm{lit}\), \(\mathrm{lda}\), \(\mathrm{ldb}\), \(\mathrm{ldc}\), \(\mathrm{sta}\), \(\mathrm{read}\), \(\mathrm{emit}\), \(\mathrm{rom}\), \(\mathrm{alu}\), \(\mathrm{jz}\), \(\mathrm{jump}\), \(\mathrm{stop}\), and the word operations are addition, AND, OR, XOR, complement, the two unit shifts, unsigned equality and less-than, token equality, multiplexing, the token vote \((0,V(a.t,b.t,c.t))\) and the join \((a.\mathrm{word},b.\mathrm{token})\). At EVAL an old head acts only in the ordinary central fifth: away from its target it moves one site toward it without writing, and at its target it executes one row. A moving request is accepted only over a strict old ordinary link into the central fifth, in the priority stay, from the left, from the right; a head outside the central fifth is deleted. Hence an arbitrary forged row with several heads has a unique next row. No instruction writes a nonzero token constant, and tokens enter even scratch only through equality and zero tests.
+
+The program reads the three public records from their INIT tracks (tags, nonzero-word bits and invalid flags), which suffice to distinguish live records from vacancies by the compact grammar of \ref{claim:serializer}; reads the three private bodies and the anchor headers, with a non-live public record contributing the default file; computes the tentative private successor of the represented old triple, including legal forged heads and registers; and publishes \(X.h\) at \(u\) and the rest of the body at its centered slots. The actual public result-live gate of the surrounding repetition masks a dead represented result. What the program computes is the content of \ref{claim:private-tick}--\ref{claim:private-reversal}.
+
+\subsection{The repetition code and the rule \texorpdfstring{\(G\)}{G}}\label{sec:wrapped-outer}
+
+Let \(F\) be the signed rule of Subsections~\ref{sec:wrapped-file}--\ref{sec:wrapped-program} without its raw coordinate: for a row \(s\) of raw bits and a row \(c\) of core letters, \(F(s,c)(y)\in\mathcal C\) has public part \(F_0\) applied to \((s,c)\) on \(y+[-r_0,r_0]\), private part the signed native tick at the logical site \(y\), which reads the public fields and the effective files at \(y-D_{\rm lane},y,y+D_{\rm lane}\), and port \eqref{eq:port} with probe \(s(y)\) and old spin that of \(c(y)\). Its public part does not read any private field. A bundle is an element of \(\mathcal C^{[-k,k]}\). For a row \(\eta\) of bundles define the \emph{decoded row} and the \emph{syndrome}
+\[
+\operatorname{dec}_\eta(y)=\operatorname*{plurality}_{|j|\le k}\ \eta(y-j)_j,\qquad
+\operatorname{syn}_\eta(x)=\mathbf 1_{\{\eta(x)_j\ne\operatorname{dec}_\eta(x+j)\text{ for some }|j|\le k\}},
+\]
+where the plurality compares complete core letters, including every disabled spin and forged field, and among maximizers takes the value appearing at the least signed \(j\). The \emph{wrapped rule} is
+\[
+G(\eta)(x)_j=F(\operatorname{syn}_\eta,\operatorname{dec}_\eta)(x+j),\qquad |j|\le k,
+\]
+and the \emph{mismatch interaction} is \(\Phi_G(c,\xi)=\mathbf 1_{\{c\ne G(\xi)\}}\), one anchored term per site \((x,t)\), with child there and parents \((x+i,t-1)\), \(|i|\le r_G\). A target \(y\) is held at distance at most \(k\), its core update has radius \(r_0\), and its syndromes look up a further \(2k\); so \(r_G=r_0+3k\) is a sufficient radius. The alphabet has \(N_G=|\mathcal C|^{2k+1}=(|\A|\,|S_*|/2)^{2k+1}\) symbols. Every row of bundles is allowed. For a row \(c\) of core letters write \(\operatorname{enc}(c)(x)_j=c(x+j)\).
+
+\begin{lemma}[Decoding identity]\label{lem:decode}
+\textup{(i)} For every row \(\eta\), \(G(\eta)=\operatorname{enc}(\bar c)\) with \(\bar c(y)=F(\operatorname{syn}_\eta,\operatorname{dec}_\eta)(y)\): every proposed bundle is a window of one intended row, also when the old bundles conflict.
+\textup{(ii)} Let \(c\) be a row of core letters and \(\eta'\) a row of bundles that agrees with \(\operatorname{enc}(c)\) outside a set \(\Phi\) and differs from it at every site of \(\Phi\). If \(O\supseteq\Phi\) and \(|O\cap[z-2k,z+2k]|\le k\), then \(\operatorname{dec}_{\eta'}(z+j)=c(z+j)\) for \(|j|\le k\), and \(\operatorname{syn}_{\eta'}(z)=\mathbf 1_{\{z\in\Phi\}}\).
+\end{lemma}
+
+\begin{proof}
+\textup{(i)} is the definition. \textup{(ii)} For \(|j|\le k\) put \(y=z+j\). The copies about \(y\) are held at the \(2k+1\) sites of \([y-k,y+k]\subset[z-2k,z+2k]\); at most \(k\) of them lie in \(\Phi\), so at least \(k+1\) carry \(c(y)\), a strict majority, and \(\operatorname{dec}_{\eta'}(y)=c(y)\) whatever the tie rule. Then \(\operatorname{syn}_{\eta'}(z)=1\) if and only if \(\eta'(z)_j\ne c(z+j)=\operatorname{enc}(c)(z)_j\) for some \(j\), that is, if and only if \(z\in\Phi\). No assumption is made on which components of a letter a fault changes.
+\end{proof}
+
+The involution \(R\) of \(\mathcal C\) fixes every public coordinate and the enable bit and negates the spin \(d\) and every odd token of the file; on bundles it acts entrywise. It has no fixed point, since \(d\ne0\). The on-site spin \(d:\mathcal C^{[-k,k]}\to\{-1,1\}\) is the spin of the central entry, so \(d\circ R=-d\) on every bundle.
+
+\begin{lemma}[Equivariance]\label{lem:equivariance}
+For every row \(\eta\) of bundles, \(\operatorname{dec}_{R\eta}=R\operatorname{dec}_\eta\), \(\operatorname{syn}_{R\eta}=\operatorname{syn}_\eta\) and \(G(R\eta)=RG(\eta)\). In particular \(\Phi_G(Rc,R\xi)=\Phi_G(c,\xi)\).
+\end{lemma}
+
+\begin{proof}
+\(R\) is a bijection of complete core letters, so equality of letters and the counts of a plurality are preserved, and the tie rule uses positions only; this gives the first two identities. The public part of \(F\) reads no private field and \(R\) fixes all public fields, so it commutes with \(R\). The private tick commutes with \(R\) on every old triple, forged executing states included, by \ref{claim:private-reversal}. The port \eqref{eq:port} commutes with \(R\): for \(m'\ne0\) the new spin is \(m'\), which reverses with the token, and for \(m'=0\) the factor \((-1)^s\) uses the invariant syndrome. Hence \(F(\operatorname{syn}_{R\eta},\operatorname{dec}_{R\eta})=RF(\operatorname{syn}_\eta,\operatorname{dec}_\eta)\), and the definition of \(G\) gives the third identity.
+\end{proof}
+
+The raw bits of a site are read only by the helper gates of Sections~\ref{sec:receiver} and~\ref{sec:stripes}, and each gate acts only when several distinct probes show a one. In \(G\) the probe at \(y\) is \(\operatorname{syn}(y)\).
+
+\begin{lemma}[Singleton immunity of the helper gates]\label{lem:singleton}
+Assume \(b_h\ge1\), \(k\ge1\) and \(R_*\ge2r_0+2k\). Let \(\eta'\) be as in Lemma~\textup{\ref{lem:decode}(ii)}, with its faults in a set \(O\), and let \(x\in O\) have no other point of \(O\) within distance \(R_*\). Then \(\operatorname{syn}_{\eta'}(y)=0\) for every \(y\ne x\) with \(|y-x|\le2r_0\), and changing the probe at \(x\) to any bit leaves every helper proposal, every public data proposal and every effective private proposal unchanged at every site. Changes at several such points of \(O\) can be made simultaneously. The physical port at \(x\) uses its actual syndrome.
+\end{lemma}
+
+\begin{proof}
+For \(0<|y-x|\le2r_0\) the window \([y-2k,y+2k]\) lies in \([x-R_*,x+R_*]\), so it contains at most one point of \(O\), fewer than \(k+1\); by Lemma~\ref{lem:decode}(ii) \(\operatorname{syn}_{\eta'}(y)=\mathbf 1_{\{y\in\Phi\}}=0\), since \(y\notin O\).
+
+The data update reads native lane data and the exported work replicas, and no probe. The private tick reads the old data triple and the effective files, and no probe. The raw-dependent gates form the following complete list, read off the public constructor of the supplement (\texttt{physical-rule.mjs}, whose proposal reads raw bits only for the \(b_h+2\) reference probes of each channel and the \(13\) wall and \(5\) mode probes of each private receiver; the gates are \texttt{proposeReference} in \texttt{receiver-replicas.mjs} and the wall and mode lines of \texttt{proposeReceiver} in \texttt{receiver-machine.mjs}).
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{.12\linewidth}p{.78\linewidth}@{}}
+\toprule
+Gate & Raw condition and effect \\
+\midrule
+Reference & the first \(b_h\) distinct probes are all one and the next two differ; then the first of that pair is taken; otherwise the old reference plurality is kept. Acting needs at least \(b_h+1\) ones. \\
+Wall & the first twelve distinct probes are all one; then probe thirteen is used; otherwise the decoded old wall is kept. \\
+Mode & the first three distinct probes are all one; then the last two are used; otherwise the decoded old mode is kept. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The work update reads the resulting wall and mode and the stored registers. The probes of one gate lie in the old physical stencil of its output, so any other probe \(y\) of a gate that reads \(x\) has \(|y-x|\le2r_0\), and its probe is zero by the first paragraph. Distinct probe ordinals of a gate are distinct sites. The gate therefore sees at most one one, before or after the change at \(x\), while every gate needs at least two ones to act: \(b_h+1\ge2\) for the reference gate (with \(b_h=0\) a single one in the differing pair would fire it), \(12\) for the wall and \(3\) for the mode. So its output is unchanged. Gates that meet different isolated points of \(O\) are distinct gates with these properties, so the changes can be made together.
+\end{proof}
+
+\emph{Erasing the private fields does not intertwine the two wrapped updates.} Let \(g_k\), the unsigned wrapped rule, be the same code applied to the public core \(C_0\): \(g_k(\eta)(x)_j=F_0(\operatorname{syn}_\eta,\operatorname{dec}_\eta)(x+j)\) on \(C_0^{[-k,k]}\). Erasing the private fields after the plurality of complete letters need not give the plurality of the erased letters, so the alternatives of the wrapped reader are not inherited from \(g_k\) through this erasure. They are derived in Section~\ref{sec:signproof} from the probe-and-mark estimate (Lemma~\ref{lem:probe-mark}). For a single history the independent fault flags give the admissible public projection of Lemma~\ref{lem:syndrome}, since the public part of \(F\) is exactly \(F_0\) on every triple. In the all-start coupling of Section~\ref{sec:allstart} the estimate is applied to surrogate public rows, with the actual decoded public core and the baseline probe at isolated offers; the physical port uses the actual syndrome.
+
+\subsection{Fit and costs at the listed tuple}\label{sec:wrapped-fit}
+
+The listed rule has \(D=M_l+10(b_h+5)+2=64{,}016{,}881{,}052\) with \(M_l=64{,}006{,}880{,}000\), and \(k=D\). The bundle has \(2k+1=128{,}033{,}762{,}105\) entries; the lane stride is \(D_{\rm lane}=1{,}002{,}373{,}339{,}998{,}272{,}611{,}998\), so \(4k=256{,}067{,}524{,}208<D_{\rm lane}\); and \(r_G=r_0+3k=2{,}004{,}746{,}680{,}188{,}595{,}867{,}151\). The private body uses \(L=4W+90=274{,}877{,}907{,}034\) offsets. On an initialized execution every bit scan takes at most \(W\) iterations, every inner shift at most \(W-1\), and division is restoring binary division over \(W\) numerator bits whose remainder is bounded by the prefix already read; the \(300\) backward loops nest to depth at most two; the scratch, public body, private body and seed addresses lie in a span of at most \(J+L+2\cdot605+16<2^{40}\) sites, inside the central fifth. Hence
+\[
+2\cdot23169\,(W+1)^2(J+L+1226)\le66{,}714{,}913{,}840{,}219{,}431{,}739{,}942{,}895{,}821{,}238{,}288{,}658<2^{126}
+\]
+Main instructions suffice for a clean execution, against \(w^{64}\), a number of \(2{,}127\) bits, available for EVAL. Also \(2w+10<W\) and \(\log_2\clk<2w\), so all geometry, absolute seek addresses and bounded arithmetic fit the private word. The private execution runs on its own tracks during the public EVAL instructions, and the broadcast uses the existing \(P_0\) result-flag instructions: there is no extra tick, owner query or footprint, and the clock period \(\clk\), the data spacing and the windows in the rate are those of Section~\ref{sec:construction}.
+
+The costs of the stored sign are the factor \(|S_*|\) in the core alphabet, the \((2k+1)\)-fold product and the increase of the radius by \(3k\). The port \eqref{eq:port} needs one old raw read and a sign flip, and no added symbol or clock step. The isolation radius \(R_*=4r_0+8k+8\), the inspection depth of order \(p^{-2}\) and the longer burn-in of Section~\ref{sec:signproof} are costs of the proofs only.

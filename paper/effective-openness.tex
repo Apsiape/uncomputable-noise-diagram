@@ -1,11 +1,13 @@
 \section{Effective openness of planar mixing sets}\label{sec:effective}
 
-We prove Theorem~\ref{thm:D} for every translation-invariant finite-range rational interaction with finite energies; the symmetry and observable play no role in this direction. Distances in the three sections on mixing sets are maximum-norm distances. Since
+\sectionrole{This section proves Theorem~\ref{thm:D}, for every finite rational interaction and with no construction, and Corollary~\ref{cor:ceiling}, whose second assertion uses the statement of Corollary~\ref{thm:B}. Its certificate lemmas feed Section~\ref{sec:field} and Proposition~\ref{prop:rob-open} of Appendix~\ref{sec:robustness}.}
+
+This section proves Theorem~\ref{thm:D} and Corollary~\ref{cor:ceiling}; no symmetry or observable enters. Distances in this section are maximum-norm distances. Since
 \(\dist_\infty\le\dist_1\le2\dist_\infty\), changing between this convention and \eqref{eq:wsm} changes only the exponential rate.
 
-\subsection{The external weak-to-strong mixing implication}
+\subsection{The weak-to-strong mixing theorem, and what is taken from it}
 
-The one external implication needed for the upper bound is the following; it is also used, through the equivalence below, to state Theorem~\ref{thm:F} in the convention \eqref{eq:wsm}. Suppose a finite-alphabet, translation-invariant, finite-range, finite real-valued interaction on \(\Z^2\), with no hard constraints, satisfies
+No outside mixing theorem is a step of a proof in this section: Lemma~\ref{lem:block-complete} derives a square certificate directly from the weak-mixing estimate \eqref{eq:wsm}. We state the classical theorem behind that lemma for attribution; through the equivalence noted after Lemma~\ref{lem:block-complete}, the companion paper \cite{dmCompanion} also uses it to state its realization theorem for explicit diagrams in the convention \eqref{eq:wsm}. Suppose a finite-alphabet, translation-invariant, finite-range, finite real-valued interaction on \(\Z^2\), with no hard constraints, satisfies
 \begin{equation}\label{eq:wm-import}
 \dtv\bigl((\gamma_\Lambda^\tau)_D,(\gamma_\Lambda^{\tau'})_D\bigr)
 \le C_w|D|e^{-m_w\dist_\infty(D,\Lambda^c)}
@@ -15,9 +17,11 @@ for all finite \(\Lambda\), \(D\subset\Lambda\), and all exteriors, with \(C_w,m
 \dtv\bigl((\gamma_B^\tau)_D,(\gamma_B^{\tau'})_D\bigr)
 \le C_s|D|e^{-m_s\dist_\infty(D,j)}.
 \end{equation}
-This is the two-dimensional theorem of Martinelli, Olivieri and Schonmann \cite[Theorem~1.1]{mos}, in the cardinality-times-distance formulation recorded by Spinka \cite[equations~(2)--(3), Section~1.2]{spinka}; his Remark~2 gives the finite-range extension. The original displayed weak-mixing convention in \cite{mos} is a sum over pairs, so we use Spinka's explicit formulation bridge. The conclusion here is restricted to sufficiently large squares; both sources state it for the centered boxes \([-n,n]^2\cap\Z^2\), hence, by translation invariance, for squares of odd side. It asserts neither strong mixing on arbitrary volumes nor effectivity of \(L_0,C_s,m_s\). Multi-site potentials are allowed; ferromagnetism and pair interactions are not hypotheses.
+This is the two-dimensional theorem of Martinelli, Olivieri and Schonmann \cite[Theorem~1.1]{mos}, in the cardinality-times-distance formulation recorded by Spinka \cite[equations~(2)--(3), Section~1.2]{spinka}; his Remark~2 gives the finite-range extension. The original displayed weak-mixing convention in \cite{mos} is a sum over pairs, so we use Spinka's explicit formulation bridge. The conclusion here is restricted to sufficiently large squares; both sources state it for the centered boxes \([-n,n]^2\cap\Z^2\), hence, by translation invariance, for squares of odd side. It asserts neither strong mixing on arbitrary volumes nor effectivity of \(L_0,C_s,m_s\). Multi-site potentials are allowed; ferromagnetism and pair interactions are not hypotheses. Ott gives an independent proof on large squares \cite[Theorem~3.1]{ott}.
 
-Finite energies give full support. EWM gives uniqueness by letting a surrounding box grow in the DLR equation, and the unique state is translation invariant. Thus the field formulation in \cite{spinka} applies to our specification. Estimate \eqref{eq:wsm} implies \eqref{eq:wm-import}. All remaining steps are finite-volume arguments proved below.
+Finite energies give full support. EWM gives uniqueness by letting a surrounding box grow in the DLR equation, and the unique state is translation invariant. Thus the field formulation in \cite{spinka} applies to our specification. Estimate \eqref{eq:wsm} implies \eqref{eq:wm-import}.
+
+These theorems give exponential strong mixing on squares, which is more than a certificate needs. Lemma~\ref{lem:block-complete} takes from Martinelli, Olivieri and Schonmann the idea of their planar argument \cite[Section~2]{mos}: a shell that separates a changed boundary site from the rest of a square comes near the boundary of the square in a bounded number of sites, so weak mixing in arbitrary volumes, with finite energy at those sites, makes two copies agree on the shell with probability bounded below, and many shells are tried in turn. It takes no statement from their paper: neither \eqref{eq:ssm-import} nor the equivalences of \cite[Section~3]{mos} is used in a proof here, and the hypothesis of Lemma~\ref{lem:block-complete} is \eqref{eq:wsm}, a sum over sites, which is the form our applications have. All steps are finite-volume arguments proved below.
 
 \subsection{A finite block certificate}
 
@@ -32,7 +36,7 @@ c_j(\beta)=\max_{\substack{\tau,\tau'\text{ on }J_B\\
 W_H(\gamma_{B,\beta}^\tau,\gamma_{B,\beta}^{\tau'}),
 \qquad C_B(\beta)=\sum_{j\in J_B}c_j(\beta).
 \end{equation}
-The certificate is \(C_B(\beta)<N_B\). It is the Dobrushin--Shlosman finite-size uniqueness condition with the Hamming metric \cite{dsConstructive}, in the form stated by Martinelli, Olivieri and Schonmann \cite[Section~3]{mos} and the block-coupling form developed by Weitz \cite{weitz}. Dobrushin and Shlosman showed that it implies weak mixing in all finite volumes, and Martinelli, Olivieri and Schonmann showed that in two dimensions it holds on some finite set exactly when weak mixing holds in all finite volumes \cite[Theorems~3.1 and~3.2]{mos}; the same chain is used for space--time specifications in \cite[Theorem~12.1]{dmSpaceTime}. The two lemmas below prove both directions in the conventions and with the constants used here. What Theorem~\ref{thm:D} adds is the computable modulus and the uniform enumeration in the inverse temperature. For the zero-field nearest-neighbor ferromagnetic Ising model on \(\Z^d\), Shlosman proved \(\sup_V\beta_V(d)=\beta_{cr}(d)\), where the finite-volume Dobrushin--Shlosman condition on \(V\) holds for \(\beta<\beta_V(d)\) \cite[Theorem~4]{shlosmanDS}.
+The certificate is \(C_B(\beta)<N_B\). It is the Dobrushin--Shlosman finite-size uniqueness condition with the Hamming metric \cite{dsConstructive}, in the form stated by Martinelli, Olivieri and Schonmann \cite[Section~3]{mos} and the block-coupling form developed by Weitz \cite{weitz}. Dobrushin and Shlosman showed that it implies weak mixing in all finite volumes, and Martinelli, Olivieri and Schonmann showed that in two dimensions it holds on some finite set exactly when weak mixing holds in all finite volumes \cite[Theorems~3.1 and~3.2]{mos}; the same chain is used for space--time specifications in \cite[Theorem~12.1]{dmSpaceTime}. The two lemmas below prove both directions in the conventions used here: a strict certificate on one square gives \eqref{eq:wsm} by a block heat-bath argument, and \eqref{eq:wsm} gives a strict certificate on every large square by a coupling along separating shells. What Theorem~\ref{thm:D} adds is the computable modulus and the uniform enumeration in the inverse temperature. For the zero-field nearest-neighbor ferromagnetic Ising model on \(\Z^d\), Shlosman proved \(\sup_V\beta_V(d)=\beta_{cr}(d)\), where the finite-volume Dobrushin--Shlosman condition on \(V\) holds for \(\beta<\beta_V(d)\) \cite[Theorem~4]{shlosmanDS}.
 
 \begin{lemma}[Sufficiency of a block certificate]\label{lem:block-sufficient}
 If \(C_B<N_B\), the specification has arbitrary-volume EWM. More precisely, put \(D_B=L+2R+1\). If \(C_B>0\), set
@@ -70,22 +74,70 @@ For \(d_v<L\), use \(q_v\le1\). The same invariant coupling works for every \(v\
 \end{proof}
 
 \begin{lemma}[Completeness of square certificates]\label{lem:block-complete}
-If the specification has EWM, or already just \eqref{eq:wm-import}, some square has \(C_B<N_B\). With the constants of \eqref{eq:ssm-import}, it suffices to choose an odd integer
-\[
-L\ge\max\{1,L_0\},\quad L>H_B^2,\qquad
-H_B=4R(1+R)(6400/m_s^2+18+C_s).
-\]
+If the specification has EWM, that is, satisfies \eqref{eq:wsm} with some constants, written \(C\) and \(m\) in this lemma, then there is \(L_1\) such that every square \(B=\{0,\ldots,L-1\}^2\) with \(L\ge L_1\) has \(C_B<N_B\). More precisely, \(c_j\le25\sqrt L+1\) for every \(j\in J_B\) when \(L\ge L_1\).
 \end{lemma}
 
 \begin{proof}
-For one changed exterior site \(j\), put \(s_L=\lceil5\log(L+1)/m_s\rceil\) and \(F=\{x\in B:|x-j|_\infty>s_L\}\). By \eqref{eq:ssm-import} its two marginal laws have TV distance at most \(C_sL^2(L+1)^{-5}\). Maximally couple those laws and then complete the conditional distributions on \(B\setminus F\). The expected Hamming cost is at most
+Write \(|\cdot|_\infty\) for the maximum norm. Since \(\dist_\infty\le\dist\), estimate \eqref{eq:wsm} gives, for all finite \(\Lambda\), \(E\subset\Lambda\) and exteriors \(\tau,\tau'\),
+\begin{equation*}
+\dtv\bigl((\gamma_\Lambda^\tau)_E,(\gamma_\Lambda^{\tau'})_E\bigr)\le C\sum_{x\in E}e^{-m\,\dist_\infty(x,\Lambda^c)}. \tag{\(*\)}
+\end{equation*}
+
+\emph{Constants.} Let \(\alpha\) be the least value of the one-site kernel \(\gamma_{\{0\}}^\tau(s)\) over letters \(s\) and exteriors \(\tau\). The kernel depends on finitely many exterior spins and the energies are finite, so \(\alpha>0\); by translation invariance \(\alpha\) bounds from below the one-site kernel at every site. Fix an integer \(\theta\ge1\) with \(8RC\,e^{-m\theta}/(1-e^{-m})\le1/4\), and put \(\delta=\alpha^{8R\theta}/2\). For a side \(L\) put \(k=\lceil L^{1/8}\rceil\) and \(n=\lfloor L^{1/8}\rfloor\). Choose \(L_1\) such that every \(L\ge L_1\) satisfies
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(k\ge3(\theta+R)\);
+\item \(8RC(2nk+1)e^{-m(k/3-R)}\le1/4\);
+\item \(n\ge5\) and \(L^2(1-\delta)^{n-4}\le1\);
+\item \((4RL+4R^2)(25\sqrt L+1)<L^2\).
+\end{enumerate}
+Each condition holds for all large \(L\), because \(k\) and \(n\) grow like \(L^{1/8}\) while \(\theta\), \(\delta\), \(R\), \(C\) and \(m\) are fixed.
+
+Fix \(L\ge L_1\), a site of \(J_B\), written \(y\) in this proof, and exteriors \(\tau,\tau'\) on \(J_B\) that agree off \(y\). For \(x\in\Z^2\) put \(d(x)=|x-y|_\infty\), and for \(t\ge0\) put
 \[
-(2s_L+1)^2+C_sL^4/(L+1)^5\le(2s_L+1)^2+C_s.
+V_t=\{x\in B:d(x)\le t\},\qquad U_t=B\setminus V_t,\qquad S_t=\{x\in B:t-R<d(x)\le t\}.
 \]
-Since \(|J_B|=4RL+4R^2\), this bounds \(C_B\) by \((4RL+4R^2)[(2s_L+1)^2+C_s]\). Using \(\log(L+1)\le4(L+1)^{1/4}\) gives \(C_B\le H_BL^{3/2}<L^2\).
+Thus \(V_0=\emptyset\) and \(U_0=B\). For \(x\in B\) the depth is \(b(x)=\dist_\infty(x,B^c)=1+\min_{i,a}|x_i-a|\), the minimum over the coordinates \(i\in\{1,2\}\) and the two values \(a\in\{0,L-1\}\).
+
+\emph{Step 1: a shell separates.} Let \(t\ge R\). An interaction term that meets \(U_t\) has a site with \(d>t\), and its support has diameter at most \(R\), so each of its sites has \(d>t-R\). Such a site lies in \(U_t\), in \(S_t\) or outside \(B\), and it is not \(y\), where \(d=0\). Hence the Hamiltonian of \(U_t\) reads its exterior only on \(S_t\) and on \(J_B\setminus\{y\}\). Consequently, if two configurations \(\xi,\xi'\) on \(V_t\) agree on \(S_t\), then \(\gamma_{U_t}^{\xi\tau}=\gamma_{U_t}^{\xi'\tau'}\), where \(\xi\tau\) denotes the exterior equal to \(\xi\) on \(V_t\) and to \(\tau\) outside \(B\).
+
+\emph{Step 2: good radii.} The radii are \(k,2k,\ldots,nk\). Call a radius \(t\) bad if \(\bigl|t-|y_i-a|\bigr|\le k/3\) for one of the four pairs \((i,a)\), and good otherwise. Two distinct radii differ by at least \(k\), so each pair \((i,a)\) makes at most one radius bad, and at least \(n-4\) radii are good.
+
+Let \(t\) be a good radius and \(x\in S_t\), and put \(u_i=|x_i-y_i|\), so that \(\max(u_1,u_2)=d(x)\in(t-R,t]\). If \(u_i\in(t-R,t]\), then for both values of \(a\) the reverse triangle inequality gives
+\begin{equation*}
+|x_i-a|\ge\bigl|u_i-|y_i-a|\bigr|\ge\bigl|t-|y_i-a|\bigr|-|t-u_i|>k/3-R\ge\theta. \tag{\(**\)}
+\end{equation*}
+Here the strict inequality uses the definition of a good radius and \(0\le t-u_i<R\), and the last inequality is (a). Put \(A_t=\{x\in S_t:b(x)\le\theta\}\) and \(E_t=S_t\setminus A_t\).
+
+\emph{\(|A_t|\le8R\theta\).} Let \(x\in A_t\), and let \((i,a)\) be a pair with \(|x_i-a|\le\theta-1\). By \((**)\), \(u_i\notin(t-R,t]\), so the other coordinate \(i'\) has \(u_{i'}\in(t-R,t]\). For a given pair \((i,a)\) there are at most \(\theta\) values of \(x_i\) in \(\{0,\ldots,L-1\}\) with \(|x_i-a|\le\theta-1\), and at most \(2R\) values of \(x_{i'}\) with \(|x_{i'}-y_{i'}|\in(t-R,t]\). Summing over the four pairs gives the bound.
+
+\emph{The depth sum.} We claim
+\[
+\sum_{x\in E_t}e^{-m\,b(x)}\le\frac{8R\,e^{-m\theta}}{1-e^{-m}}+|S_t|\,e^{-m(k/3-R)},\qquad|S_t|\le4R(2nk+1).
+\]
+Let \(x\in E_t\), so that \(b(x)\ge\theta+1\), and let \((i,a)\) attain the minimum in \(b(x)\), so that \(|x_i-a|=b(x)-1\). If \(u_i\in(t-R,t]\), then \(b(x)>k/3-R\) by \((**)\); there are at most \(|S_t|\) such \(x\). Otherwise \(u_{i'}\in(t-R,t]\) for the other coordinate; for a given pair \((i,a)\) and a given value \(\theta'\ge\theta+1\) of \(b(x)\), the coordinate \(x_i\in\{0,\ldots,L-1\}\) is determined and \(x_{i'}\) takes at most \(2R\) values, so these \(x\) contribute at most \(4\cdot2R\sum_{\theta'\ge\theta+1}e^{-m\theta'}\). Finally \(S_t\) lies in the set \(\{t-R<d\le t\}\), which has \((2t+1)^2-(2t-2R+1)^2\le4R(2t+1)\) sites, and \(t\le nk\).
+
+\emph{Step 3: one attempt.} Let \(t\) be a good radius and let \(s\) be \(0\) or a radius with \(s<t\), so that \(t-s\ge k\). Let \(\eta,\eta'\) be configurations on \(V_s\), and put \(\mu=\gamma_{U_s}^{\eta\tau}\) and \(\mu'=\gamma_{U_s}^{\eta'\tau'}\). Since \(t-R\ge s\), the shell \(S_t\) lies in \(U_s\). The complement of \(U_s\) is contained in \(B^c\cup\{z:d(z)\le s\}\), and the maximum-norm distance from \(x\) to the second set is \(d(x)-s\); for \(x\in S_t\) this is at least \(k-R+1\). So \(\dist_\infty(x,U_s^c)\ge\min\{b(x),k-R+1\}\) for \(x\in E_t\), and \((*)\), the depth sum, the choice of \(\theta\) and (b) give
+\[
+\dtv\bigl(\mu_{E_t},\mu'_{E_t}\bigr)\le C\sum_{x\in E_t}\bigl(e^{-m\,b(x)}+e^{-m(k-R)}\bigr)
+\le\frac{8RC\,e^{-m\theta}}{1-e^{-m}}+2C|S_t|\,e^{-m(k/3-R)}\le\frac12 .
+\]
+Fix a configuration \(\zeta_0\) on \(A_t\). For every configuration \(e\) on \(E_t\), the conditional probability under \(\mu\) that the spins on \(A_t\) equal \(\zeta_0\), given that those on \(E_t\) equal \(e\), is at least \(\alpha^{|A_t|}\): order the sites of \(A_t\) and apply the chain rule; each factor is the conditional probability of one spin value given \(e\) and the earlier values, which is an average, over the spins of \(U_s\) not yet fixed, of the one-site kernel at that site, and the kernel is at least \(\alpha\). The same holds for \(\mu'\). Therefore
+\[
+1-\dtv\bigl(\mu_{S_t},\mu'_{S_t}\bigr)=\sum_\zeta\min\{\mu_{S_t}(\zeta),\mu'_{S_t}(\zeta)\}
+\ge\alpha^{|A_t|}\sum_e\min\{\mu_{E_t}(e),\mu'_{E_t}(e)\}\ge\alpha^{8R\theta}\cdot\frac12=\delta,
+\]
+where the first inequality keeps only the configurations \(\zeta=(e,\zeta_0)\). So a maximal coupling of \(\mu_{S_t}\) and \(\mu'_{S_t}\) agrees on all of \(S_t\) with probability at least \(\delta\), whatever \(\eta\) and \(\eta'\) are.
+
+\emph{Step 4: the coupling.} Let \(t_1<\cdots<t_r\) be the good radii, \(r\ge n-4\), and \(t_0=0\). We construct configurations \(X,X'\) on \(B\) by revealing them on \(V_{t_1}\subset V_{t_2}\subset\cdots\). At stage \(q=1,\ldots,r\), given the values \(\eta,\eta'\) of \(X,X'\) on \(V_{t_{q-1}}\), let \(\mu,\mu'\) be as in Step~3 with \(s=t_{q-1}\) and \(t=t_q\). Draw the pair \((X,X')\) on \(S_{t_q}\) from a maximal coupling of \(\mu_{S_{t_q}}\) and \(\mu'_{S_{t_q}}\); then draw \(X\) on the rest of \(V_{t_q}\setminus V_{t_{q-1}}\) from its conditional law under \(\mu\) given its values on \(S_{t_q}\), and \(X'\) likewise under \(\mu'\), independently. If \(X=X'\) on \(S_{t_q}\), stop: since \(t_q\ge k\ge R\), Step~1 shows that the conditional laws of the two configurations on \(U_{t_q}\), given their values on \(V_{t_q}\), are one and the same kernel, and we draw \(X=X'\) on \(U_{t_q}\) from it. Otherwise go to the next stage. If no stage stops, draw \(X\) and \(X'\) on \(U_{t_r}\) independently from their conditional laws.
+
+The finite-volume Gibbs laws are consistent: under \(\gamma_B^\tau\), the conditional law of the spins in \(U_s\) given the configuration \(\eta\) on \(V_s\) is \(\gamma_{U_s}^{\eta\tau}\). So every stage draws the next part of \(X\) from its conditional law under \(\gamma_B^\tau\) given the part of \(X\) already revealed, whatever \(X'\) is; hence \(X\) has law \(\gamma_B^\tau\), and in the same way \(X'\) has law \(\gamma_B^{\tau'}\). By Step~3 each stage stops with conditional probability at least \(\delta\) given the earlier stages, so the probability that no stage stops is at most \((1-\delta)^{n-4}\). If stage \(q\) stops, \(X\) and \(X'\) differ only inside \(V_{t_q}\), a set of at most \((2nk+1)^2\) sites. The expected number of sites where they differ is therefore at most
+\[
+(2nk+1)^2+L^2(1-\delta)^{n-4}\le25\sqrt L+1,
+\]
+by \(nk\le L^{1/4}+L^{1/8}\le2L^{1/4}\) and (c). This bounds \(c_y\) uniformly in \(y\), \(\tau\) and \(\tau'\). Since \(|J_B|=4RL+4R^2\), (d) gives \(C_B<L^2=N_B\).
 \end{proof}
 
-In particular, \eqref{eq:wm-import} and \eqref{eq:wsm} are equivalent for these planar finite-energy specifications (compare \cite[Theorem~3.2]{mos}): the first gives a square certificate and Lemma~\ref{lem:block-sufficient} gives the sum-over-sites estimate. We will use this equivalence for the transfer-matrix construction below.
+The proof uses the estimate \eqref{eq:wsm} in the volumes \(U_s\), which are not squares, and it uses the plane: in higher dimensions a separating shell meets the neighbourhood of the boundary in an unbounded number of sites. It gives no rate of strong mixing and is not effective, since \(L_1\) depends on \(C\) and \(m\). The following remark is separate from that proof and is not used anywhere. Granted the theorem of Martinelli, Olivieri and Schonmann in the form \eqref{eq:wm-import}--\eqref{eq:ssm-import}, that is, granted the identification of its weak- and strong-mixing hypotheses with these two displays, the weaker hypothesis \eqref{eq:wm-import} also gives a square certificate: for one changed exterior site \(j\) and an odd side \(L\ge L_0\), put \(s_L=\lceil5\log(L+1)/m_s\rceil\) and \(F=\{x\in B:|x-j|_\infty>s_L\}\); by \eqref{eq:ssm-import} the two marginal laws on \(F\) have total variation distance at most \(C_sL^2(L+1)^{-5}\), and a maximal coupling of them, completed on \(B\setminus F\), has expected Hamming cost at most \((2s_L+1)^2+C_s\), which gives \(C_B<N_B\) for large \(L\). Then \eqref{eq:wm-import} and \eqref{eq:wsm} are equivalent for these planar finite-energy specifications (compare \cite[Theorem~3.2]{mos}). This equivalence rests on the cited theorem and on that identification of hypotheses; we have reproduced neither its proof nor the matching of its hypotheses, and the remark is outside every proof chain of this paper: Theorem~\ref{thm:D} and the two other applications of Lemma~\ref{lem:block-complete} do not require it.
 
 \subsection{Effective continuity and enumeration}
 
@@ -112,13 +164,13 @@ Dovetail over \(L\ge1\), rational \(\beta_0>0\), rational \(0<\rho<\beta_0\), an
 \[
 u_n(\beta_0)+K_B\rho<N_B.
 \]
-Every enumerated closed interval satisfies the certificate, hence has EWM by Lemma~\ref{lem:block-sufficient}. Conversely, an EWM point has a strict square certificate by Lemma~\ref{lem:block-complete}. Continuity, rational density and sufficiently accurate upper bounds supply an enumerated interval containing it. This remains true when \(K_B=0\). Intersect the union with \([a,b]\); a mixing endpoint is covered by an ordinary neighborhood before restriction. The enumeration uses only the finite table and range, never the external mixing constants.
+Every point of an enumerated open interval satisfies the certificate, hence has EWM by Lemma~\ref{lem:block-sufficient}. Conversely, an EWM point has a strict square certificate by Lemma~\ref{lem:block-complete}, which is proved above from the estimate \eqref{eq:wsm} itself; so both directions of the ``exactly when'' of the theorem are proved in this section. Continuity, rational density and sufficiently accurate upper bounds supply an enumerated interval containing it. This remains true when \(K_B=0\). Intersect the union with \([a,b]\); a mixing endpoint is covered by an ordinary neighborhood before restriction. The enumeration uses only the finite table and range, never the external mixing constants.
 \end{proof}
 
 \subsection{The ceiling is attained}
 
 \begin{proof}[Proof of Corollary~\ref{cor:ceiling}]
-As stated at the beginning of this section, the proof of Theorem~D applies to every translation-invariant finite-range interaction with a finite alphabet and rational energies; the involution and the observable are not used. Put \(a_n=\beta_n/2\) and \(b_n=2\beta_n\). Uniformly in \(n\), that proof gives an enumeration of rational open intervals \(O_{n,k}\) with \(\mathcal M_\Phi\cap[a_n,b_n]=[a_n,b_n]\cap\bigcup_kO_{n,k}\). Since \(\beta_n\in[a_n,b_n]\), the interaction has EWM at \(\beta_n\) exactly when \(\beta_n\in O_{n,k}\) for some \(k\), and each such membership is decided by comparing rationals. Dovetailing over \(n\) and \(k\) lists the set of \(n\) with EWM at \(\beta_n\), which is therefore computably enumerable.
+Put \(a_n=\beta_n/2\) and \(b_n=2\beta_n\). Uniformly in \(n\), the proof of Theorem~D gives an enumeration of rational open intervals \(O_{n,k}\) with \(\mathcal M_\Phi\cap[a_n,b_n]=[a_n,b_n]\cap\bigcup_kO_{n,k}\). Since \(\beta_n\in[a_n,b_n]\), the interaction has EWM at \(\beta_n\) exactly when \(\beta_n\in O_{n,k}\) for some \(k\), and each such membership is decided by comparing rationals. Dovetailing over \(n\) and \(k\) lists the set of \(n\) with EWM at \(\beta_n\), which is therefore computably enumerable.
 
-For \(\Psi\) and \(\beta_n\in J_n\), Theorem~B gives EWM at \(\beta_n\) when \(U(n)\) halts. When \(U(n)\) runs forever it gives two DLR measures at \(\beta_n\), and EWM would force uniqueness, by letting a surrounding box grow in the DLR equations as in Section~\ref{sec:proofB}. So the set is \(\{n:U(n)\text{ halts}\}\). Its complement is not computably enumerable, so by the first assertion it is not the EWM index set of any interaction and computable sequence of the kind considered.
+For \(\Psi\) and \(\beta_n\in J_n\), Corollary~\ref{thm:B} gives EWM at \(\beta_n\) when \(U(n)\) halts. When \(U(n)\) runs forever it gives two DLR measures at \(\beta_n\), and EWM would force uniqueness, by letting a surrounding box grow in the DLR equations as in Section~\ref{sec:proofB}. So the set is \(\{n:U(n)\text{ halts}\}\). Its complement is not computably enumerable, so by the first assertion it is not the EWM index set of any interaction and computable sequence of the kind considered.
 \end{proof}

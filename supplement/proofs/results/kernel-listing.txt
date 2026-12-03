@@ -1,0 +1,475 @@
+   3..4     literal.zero = SET 0
+   5..6     literal.one = SET 1
+   7..8     literal.two = SET 2
+   9..10    literal.four = SET 4
+  11..26    literal.normalizeAt = SUB geometry.s0 literal.one
+  27..42    literal.lastClock = SUB geometry.T literal.one
+  43..58    literal.lastOrdinaryAddress = SUB geometry.ordinaryEnd literal.one
+  59..64    literal.endKills = ADD geometry.q geometry.q
+  65..70    literal.endRetires = ADD geometry.B geometry.B
+  71..76    literal.handlesMain = ADD geometry.A geometry.A
+  77..82    literal.handlesMain = ADD literal.handlesMain literal.two
+  83..88    literal.handlesMain = ADD literal.handlesMain literal.one
+  89..94    literal.maxShrink1 = ADD geometry.A geometry.A
+  95..100   literal.maxShrink1 = ADD literal.maxShrink1 geometry.A
+ 101..106   literal.maxShrink2 = ADD literal.maxShrink1 literal.maxShrink1
+ 107..112   literal.epoch = ADD geometry.M literal.one
+ 113..118   literal.firstRepeatEnd = ADD geometry.firstRepeat geometry.C
+ 119..124   literal.secondRepeat = ADD literal.firstRepeatEnd geometry.P
+ 125..130   literal.secondRepeatEnd = ADD literal.secondRepeat geometry.C
+ 131..136   literal.thirdRepeat = ADD literal.secondRepeatEnd geometry.P
+ 137..142   literal.thirdRepeatEnd = ADD literal.thirdRepeat geometry.C
+ 143..144   out.kind = SET 0
+ 145..146   out.tau = SET 0
+ 147..148   out.address = SET 0
+ 149..150   out.cn = SET 0
+ 151..152   out.temp = SET 0
+ 153..154   out.active = SET 0
+ 155..156   out.leftLane = SET 0
+ 157..158   out.rightLane = SET 0
+ 159..160   out.fromLeft = SET 0
+ 161..162   out.fromRight = SET 0
+ 163..164   out.liveOutputs = SET 0
+ 165..166   out.gradeLeft = SET 0
+ 167..168   out.gradeRight = SET 0
+ 169..170   out.op = SET 0
+ 171..172   out.shrink = SET 0
+ 173..174   out.repeat = SET 0
+ 175..176   out.repeatOffset = SET 0
+ 177..178   out.verify = SET 0
+ 179..180   BR center.live 1351 181
+ 181..182   BR left.live 183 761
+ 183..188   temporary.a = EQ left.tau right.tau
+ 189..192   temporary.b = ZERO right.live
+ 193..198   temporary.flag = OR temporary.a temporary.b
+ 199..200   BR temporary.flag 201 761
+ 201..202   decode.op = SET 0
+ 203..204   decode.depth = SET 0
+ 205..206   decode.index = SET 0
+ 207..208   decode.offset = SET 0
+ 209..214   decode.grow = LT left.tau geometry.s0
+ 215..301   -,decode.slotAge = DIVMOD left.tau geometry.H0
+ 302..307   decode.test = EQ decode.slotAge literal.zero
+ 308..309   BR decode.test 310 313
+ 310..311   decode.op = SET 1
+ 312..312   GO 657
+ 313..318   decode.test = LT geometry.q decode.slotAge
+ 319..320   BR decode.test 324 321
+ 321..322   decode.op = SET 2
+ 323..323   GO 657
+ 324..329   decode.test = LT literal.endKills decode.slotAge
+ 330..331   BR decode.test 335 332
+ 332..333   decode.op = SET 3
+ 334..334   GO 657
+ 335..425   decode.mainCycle,decode.mainRemainder = DIVMOD left.tau geometry.d0
+ 426..512   decode.handle,- = DIVMOD decode.mainRemainder geometry.H0
+ 513..518   decode.test = EQ decode.handle literal.zero
+ 519..520   BR decode.test 521 524
+ 521..522   decode.op = SET 4
+ 523..523   GO 657
+ 524..529   decode.test = LT geometry.B decode.handle
+ 530..531   BR decode.test 535 532
+ 532..533   decode.op = SET 5
+ 534..534   GO 657
+ 535..540   decode.test = LT literal.endRetires decode.handle
+ 541..542   BR decode.test 546 543
+ 543..544   decode.op = SET 6
+ 545..545   GO 657
+ 546..551   decode.test = EQ decode.handle literal.handlesMain
+ 552..553   BR decode.test 554 657
+ 554..555   BR decode.grow 556 657
+ 556..642   -,decode.offset = DIVMOD decode.mainCycle geometry.growStride
+ 643..648   decode.test = LT decode.offset geometry.growAttackEnd
+ 649..650   BR decode.test 651 654
+ 651..652   decode.op = SET 7
+ 653..653   GO 656
+ 654..655   decode.op = SET 8
+ 656..656   GO 657
+ 657..662   temporary.normalized = ADD left.address literal.one
+ 663..668   temporary.flag = LT temporary.normalized geometry.addrEnd
+ 669..670   BR temporary.flag 671 761
+ 671..676   temporary.a = LT temporary.normalized geometry.bias
+ 677..682   temporary.b = LT temporary.normalized geometry.ordinaryEnd
+ 683..686   temporary.b = ZERO temporary.b
+ 687..692   temporary.c = OR temporary.a temporary.b
+ 693..694   temporary.d = SET 5
+ 695..700   temporary.flag = EQ decode.op temporary.d
+ 701..702   BR temporary.flag 703 718
+ 703..706   temporary.flag = ZERO temporary.c
+ 707..712   temporary.flag = OR temporary.flag decode.grow
+ 713..714   BR temporary.flag 715 761
+ 715..716   out.temp = SET 1
+ 717..717   GO 734
+ 718..719   temporary.d = SET 7
+ 720..725   temporary.flag = EQ decode.op temporary.d
+ 726..731   temporary.flag = AND temporary.flag temporary.c
+ 732..733   BR temporary.flag 734 761
+ 734..737   out.address = COPY temporary.normalized
+ 738..739   out.kind = SET 2
+ 740..745   temporary.agePlus = ADD left.tau literal.one
+ 746..751   temporary.flag = EQ temporary.agePlus geometry.T
+ 752..753   BR temporary.flag 754 756
+ 754..755   temporary.agePlus = SET 0
+ 756..759   out.tau = COPY temporary.agePlus
+ 760..760   GO 3330
+ 761..762   BR right.live 763 3330
+ 763..768   temporary.a = EQ right.tau left.tau
+ 769..772   temporary.b = ZERO left.live
+ 773..778   temporary.flag = OR temporary.a temporary.b
+ 779..780   BR temporary.flag 781 3330
+ 781..782   decode.op = SET 0
+ 783..784   decode.depth = SET 0
+ 785..786   decode.index = SET 0
+ 787..788   decode.offset = SET 0
+ 789..794   decode.grow = LT right.tau geometry.s0
+ 795..881   -,decode.slotAge = DIVMOD right.tau geometry.H0
+ 882..887   decode.test = EQ decode.slotAge literal.zero
+ 888..889   BR decode.test 890 893
+ 890..891   decode.op = SET 1
+ 892..892   GO 1237
+ 893..898   decode.test = LT geometry.q decode.slotAge
+ 899..900   BR decode.test 904 901
+ 901..902   decode.op = SET 2
+ 903..903   GO 1237
+ 904..909   decode.test = LT literal.endKills decode.slotAge
+ 910..911   BR decode.test 915 912
+ 912..913   decode.op = SET 3
+ 914..914   GO 1237
+ 915..1005  decode.mainCycle,decode.mainRemainder = DIVMOD right.tau geometry.d0
+1006..1092  decode.handle,- = DIVMOD decode.mainRemainder geometry.H0
+1093..1098  decode.test = EQ decode.handle literal.zero
+1099..1100  BR decode.test 1101 1104
+1101..1102  decode.op = SET 4
+1103..1103  GO 1237
+1104..1109  decode.test = LT geometry.B decode.handle
+1110..1111  BR decode.test 1115 1112
+1112..1113  decode.op = SET 5
+1114..1114  GO 1237
+1115..1120  decode.test = LT literal.endRetires decode.handle
+1121..1122  BR decode.test 1126 1123
+1123..1124  decode.op = SET 6
+1125..1125  GO 1237
+1126..1131  decode.test = EQ decode.handle literal.handlesMain
+1132..1133  BR decode.test 1134 1237
+1134..1135  BR decode.grow 1136 1237
+1136..1222  -,decode.offset = DIVMOD decode.mainCycle geometry.growStride
+1223..1228  decode.test = LT decode.offset geometry.growAttackEnd
+1229..1230  BR decode.test 1231 1234
+1231..1232  decode.op = SET 7
+1233..1233  GO 1236
+1234..1235  decode.op = SET 8
+1236..1236  GO 1237
+1237..1252  temporary.normalized = SUB right.address literal.one
+1253..1258  temporary.flag = LT temporary.normalized geometry.addrEnd
+1259..1260  BR temporary.flag 1261 3330
+1261..1266  temporary.a = LT temporary.normalized geometry.bias
+1267..1272  temporary.b = LT temporary.normalized geometry.ordinaryEnd
+1273..1276  temporary.b = ZERO temporary.b
+1277..1282  temporary.c = OR temporary.a temporary.b
+1283..1284  temporary.d = SET 5
+1285..1290  temporary.flag = EQ decode.op temporary.d
+1291..1292  BR temporary.flag 1293 1308
+1293..1296  temporary.flag = ZERO temporary.c
+1297..1302  temporary.flag = OR temporary.flag decode.grow
+1303..1304  BR temporary.flag 1305 3330
+1305..1306  out.temp = SET 1
+1307..1307  GO 1324
+1308..1309  temporary.d = SET 7
+1310..1315  temporary.flag = EQ decode.op temporary.d
+1316..1321  temporary.flag = AND temporary.flag temporary.c
+1322..1323  BR temporary.flag 1324 3330
+1324..1327  out.address = COPY temporary.normalized
+1328..1329  out.kind = SET 3
+1330..1335  temporary.agePlus = ADD right.tau literal.one
+1336..1341  temporary.flag = EQ temporary.agePlus geometry.T
+1342..1343  BR temporary.flag 1344 1346
+1344..1345  temporary.agePlus = SET 0
+1346..1349  out.tau = COPY temporary.agePlus
+1350..1350  GO 3330
+1351..1356  residues.number = ADD left.address geometry.residueShift
+1357..1443  -,residues.left = DIVMOD residues.number geometry.P
+1444..1449  residues.number = ADD center.address geometry.residueShift
+1450..1536  -,residues.center = DIVMOD residues.number geometry.P
+1537..1542  residues.number = ADD right.address geometry.residueShift
+1543..1629  -,residues.right = DIVMOD residues.number geometry.P
+1630..1631  out.gradeLeft = SET 0
+1632..1633  bond.strictLeft = SET 0
+1634..1639  bond.a = AND left.live center.live
+1640..1645  bond.b = EQ left.tau center.tau
+1646..1651  bond.test = AND bond.a bond.b
+1652..1653  BR bond.test 1654 1735
+1654..1659  bond.a = ADD left.address literal.one
+1660..1665  bond.exact = EQ bond.a center.address
+1666..1667  BR bond.exact 1668 1693
+1668..1669  out.gradeLeft = SET 2
+1670..1675  bond.a = LT left.address geometry.bias
+1676..1681  bond.b = LT center.address geometry.ordinaryEnd
+1682..1685  bond.a = ZERO bond.a
+1686..1691  bond.strictLeft = AND bond.a bond.b
+1692..1692  GO 1735
+1693..1698  bond.a = LT geometry.wrapMiddle left.address
+1699..1704  bond.b = LT center.address geometry.wrapMiddle
+1705..1710  bond.test = AND bond.a bond.b
+1711..1712  BR bond.test 1713 1735
+1713..1718  bond.successor = ADD residues.left literal.one
+1719..1724  bond.test = EQ bond.successor geometry.P
+1725..1726  BR bond.test 1727 1729
+1727..1728  bond.successor = SET 0
+1729..1734  out.gradeLeft = EQ residues.center bond.successor
+1735..1736  out.gradeRight = SET 0
+1737..1738  bond.strictRight = SET 0
+1739..1744  bond.a = AND center.live right.live
+1745..1750  bond.b = EQ center.tau right.tau
+1751..1756  bond.test = AND bond.a bond.b
+1757..1758  BR bond.test 1759 1840
+1759..1764  bond.a = ADD center.address literal.one
+1765..1770  bond.exact = EQ bond.a right.address
+1771..1772  BR bond.exact 1773 1798
+1773..1774  out.gradeRight = SET 2
+1775..1780  bond.a = LT center.address geometry.bias
+1781..1786  bond.b = LT right.address geometry.ordinaryEnd
+1787..1790  bond.a = ZERO bond.a
+1791..1796  bond.strictRight = AND bond.a bond.b
+1797..1797  GO 1840
+1798..1803  bond.a = LT geometry.wrapMiddle center.address
+1804..1809  bond.b = LT right.address geometry.wrapMiddle
+1810..1815  bond.test = AND bond.a bond.b
+1816..1817  BR bond.test 1818 1840
+1818..1823  bond.successor = ADD residues.center literal.one
+1824..1829  bond.test = EQ bond.successor geometry.P
+1830..1831  BR bond.test 1832 1834
+1832..1833  bond.successor = SET 0
+1834..1839  out.gradeRight = EQ residues.right bond.successor
+1840..1841  decode.op = SET 0
+1842..1843  decode.depth = SET 0
+1844..1845  decode.index = SET 0
+1846..1847  decode.offset = SET 0
+1848..1853  decode.grow = LT center.tau geometry.s0
+1854..1940  -,decode.slotAge = DIVMOD center.tau geometry.H0
+1941..1946  decode.test = EQ decode.slotAge literal.zero
+1947..1948  BR decode.test 1949 1952
+1949..1950  decode.op = SET 1
+1951..1951  GO 2654
+1952..1957  decode.test = LT geometry.q decode.slotAge
+1958..1959  BR decode.test 1963 1960
+1960..1961  decode.op = SET 2
+1962..1962  GO 2654
+1963..1968  decode.test = LT literal.endKills decode.slotAge
+1969..1970  BR decode.test 1974 1971
+1971..1972  decode.op = SET 3
+1973..1973  GO 2654
+1974..2064  decode.mainCycle,decode.mainRemainder = DIVMOD center.tau geometry.d0
+2065..2151  decode.handle,- = DIVMOD decode.mainRemainder geometry.H0
+2152..2157  decode.test = EQ decode.handle literal.zero
+2158..2159  BR decode.test 2160 2163
+2160..2161  decode.op = SET 4
+2162..2162  GO 2654
+2163..2168  decode.test = LT geometry.B decode.handle
+2169..2170  BR decode.test 2174 2171
+2171..2172  decode.op = SET 5
+2173..2173  GO 2654
+2174..2179  decode.test = LT literal.endRetires decode.handle
+2180..2181  BR decode.test 2185 2182
+2182..2183  decode.op = SET 6
+2184..2184  GO 2654
+2185..2190  decode.test = EQ decode.handle literal.handlesMain
+2191..2192  BR decode.test 2193 2654
+2193..2194  BR decode.grow 2195 2296
+2195..2281  -,decode.offset = DIVMOD decode.mainCycle geometry.growStride
+2282..2287  decode.test = LT decode.offset geometry.growAttackEnd
+2288..2289  BR decode.test 2290 2293
+2290..2291  decode.op = SET 7
+2292..2292  GO 2295
+2293..2294  decode.op = SET 8
+2295..2295  GO 2654
+2296..2301  decode.test = LT center.tau geometry.sc
+2302..2303  BR decode.test 2304 2532
+2304..2390  decode.other,- = DIVMOD geometry.s0 geometry.d0
+2391..2406  decode.other = SUB decode.mainCycle decode.other
+2407..2493  -,decode.offset = DIVMOD decode.other geometry.q
+2494..2499  decode.offset = ADD decode.offset literal.one
+2500..2505  decode.test = EQ decode.offset geometry.q
+2506..2507  BR decode.test 2508 2654
+2508..2509  decode.op = SET 9
+2510..2515  decode.test = LT center.tau geometry.endShrink0
+2516..2517  BR decode.test 2654 2518
+2518..2523  decode.test = LT center.tau geometry.endShrink1
+2524..2525  BR decode.test 2526 2529
+2526..2527  decode.depth = SET 1
+2528..2528  GO 2531
+2529..2530  decode.depth = SET 2
+2531..2531  GO 2654
+2532..2537  decode.test = EQ center.tau literal.lastClock
+2538..2539  BR decode.test 2540 2543
+2540..2541  decode.op = SET 10
+2542..2542  GO 2654
+2543..2548  decode.test = LT decode.mainCycle geometry.firstRepeat
+2549..2550  BR decode.test 2654 2551
+2551..2556  decode.test = LT decode.mainCycle literal.firstRepeatEnd
+2557..2558  BR decode.test 2559 2580
+2559..2560  decode.op = SET 11
+2561..2562  decode.index = SET 0
+2563..2578  decode.offset = SUB decode.mainCycle geometry.firstRepeat
+2579..2579  GO 2654
+2580..2585  decode.test = LT decode.mainCycle literal.secondRepeat
+2586..2587  BR decode.test 2654 2588
+2588..2593  decode.test = LT decode.mainCycle literal.secondRepeatEnd
+2594..2595  BR decode.test 2596 2617
+2596..2597  decode.op = SET 11
+2598..2599  decode.index = SET 1
+2600..2615  decode.offset = SUB decode.mainCycle literal.secondRepeat
+2616..2616  GO 2654
+2617..2622  decode.test = LT decode.mainCycle literal.thirdRepeat
+2623..2624  BR decode.test 2654 2625
+2625..2630  decode.test = LT decode.mainCycle literal.thirdRepeatEnd
+2631..2632  BR decode.test 2633 2654
+2633..2634  decode.op = SET 11
+2635..2636  decode.index = SET 2
+2637..2652  decode.offset = SUB decode.mainCycle literal.thirdRepeat
+2653..2653  GO 2654
+2654..2657  out.op = COPY decode.op
+2658..2661  out.shrink = COPY decode.depth
+2662..2665  out.repeat = COPY decode.index
+2666..2669  out.repeatOffset = COPY decode.offset
+2670..2673  out.cn = COPY center.cn
+2674..2677  out.temp = COPY center.temp
+2678..2681  out.liveOutputs = COPY center.liveOutputs
+2682..2683  temporary.d = SET 1
+2684..2689  temporary.flag = EQ decode.op temporary.d
+2690..2691  BR temporary.flag 2692 2694
+2692..2693  out.cn = SET 1
+2694..2695  temporary.d = SET 2
+2696..2701  temporary.flag = EQ decode.op temporary.d
+2702..2703  BR temporary.flag 2704 2724
+2704..2709  temporary.a = LT out.gradeLeft literal.two
+2710..2713  temporary.b = ZERO left.cn
+2714..2719  temporary.flag = OR temporary.a temporary.b
+2720..2721  BR temporary.flag 2722 2724
+2722..2723  out.cn = SET 0
+2724..2725  temporary.d = SET 3
+2726..2731  temporary.flag = EQ decode.op temporary.d
+2732..2733  BR temporary.flag 2734 2753
+2734..2737  temporary.a = ZERO center.cn
+2738..2743  temporary.b = LT out.gradeRight literal.two
+2744..2749  temporary.flag = AND temporary.a temporary.b
+2750..2751  BR temporary.flag 2752 2753
+2752..2752  GO 3330
+2753..2754  temporary.d = SET 4
+2755..2760  temporary.flag = EQ decode.op temporary.d
+2761..2762  BR temporary.flag 2763 2765
+2763..2764  out.temp = SET 0
+2765..2766  temporary.d = SET 6
+2767..2772  temporary.flag = EQ decode.op temporary.d
+2773..2774  BR temporary.flag 2775 2830
+2775..2778  temporary.a = ZERO out.gradeLeft
+2779..2784  temporary.b = EQ center.address geometry.bias
+2785..2788  temporary.b = ZERO temporary.b
+2789..2794  temporary.a = AND temporary.a temporary.b
+2795..2798  temporary.b = ZERO out.gradeRight
+2799..2804  temporary.c = EQ center.address literal.lastOrdinaryAddress
+2805..2808  temporary.c = ZERO temporary.c
+2809..2814  temporary.b = AND temporary.b temporary.c
+2815..2820  temporary.flag = OR temporary.a temporary.b
+2821..2826  temporary.flag = AND temporary.flag center.temp
+2827..2828  BR temporary.flag 2829 2830
+2829..2829  GO 3330
+2830..2831  temporary.d = SET 8
+2832..2837  temporary.flag = EQ decode.op temporary.d
+2838..2839  BR temporary.flag 2840 2885
+2840..2843  temporary.a = ZERO out.gradeLeft
+2844..2849  temporary.b = LT center.address geometry.bias
+2850..2855  temporary.a = AND temporary.a temporary.b
+2856..2859  temporary.b = ZERO out.gradeRight
+2860..2865  temporary.c = LT center.address geometry.ordinaryEnd
+2866..2869  temporary.c = ZERO temporary.c
+2870..2875  temporary.b = AND temporary.b temporary.c
+2876..2881  temporary.flag = OR temporary.a temporary.b
+2882..2883  BR temporary.flag 2884 2885
+2884..2884  GO 3330
+2885..2886  temporary.d = SET 9
+2887..2892  temporary.flag = EQ decode.op temporary.d
+2893..2894  BR temporary.flag 2895 2974
+2895..2896  temporary.maxDepth = SET 0
+2897..2902  temporary.flag = EQ decode.depth literal.one
+2903..2904  BR temporary.flag 2905 2909
+2905..2908  temporary.maxDepth = COPY literal.maxShrink1
+2909..2914  temporary.flag = EQ decode.depth literal.two
+2915..2916  BR temporary.flag 2917 2921
+2917..2920  temporary.maxDepth = COPY literal.maxShrink2
+2921..2926  temporary.b = ADD temporary.maxDepth geometry.bias
+2927..2932  temporary.b = LT temporary.b center.address
+2933..2936  temporary.a = ZERO out.gradeLeft
+2937..2942  temporary.a = AND temporary.a temporary.b
+2943..2948  temporary.c = ADD center.address temporary.maxDepth
+2949..2954  temporary.c = LT temporary.c literal.lastOrdinaryAddress
+2955..2958  temporary.b = ZERO out.gradeRight
+2959..2964  temporary.b = AND temporary.b temporary.c
+2965..2970  temporary.flag = OR temporary.a temporary.b
+2971..2972  BR temporary.flag 2973 2974
+2973..2973  GO 3330
+2974..2975  temporary.d = SET 10
+2976..2981  temporary.flag = EQ decode.op temporary.d
+2982..2983  BR temporary.flag 2984 2995
+2984..2985  BR center.active 2986 3330
+2986..2987  out.kind = SET 4
+2988..2993  out.address = ADD residues.center geometry.bias
+2994..2994  GO 3330
+2995..2996  out.kind = SET 1
+2997..3002  temporary.agePlus = ADD center.tau literal.one
+3003..3008  temporary.flag = EQ temporary.agePlus geometry.T
+3009..3010  BR temporary.flag 3011 3013
+3011..3012  temporary.agePlus = SET 0
+3013..3016  out.tau = COPY temporary.agePlus
+3017..3022  temporary.flag = LT center.tau literal.normalizeAt
+3023..3028  temporary.flag = AND temporary.flag decode.grow
+3029..3030  BR temporary.flag 3031 3036
+3031..3034  out.address = COPY center.address
+3035..3035  GO 3042
+3036..3041  out.address = ADD residues.center geometry.bias
+3042..3047  temporary.flag = LT center.tau geometry.verifyStart
+3048..3049  BR temporary.flag 3050 3071
+3050..3053  out.active = COPY center.active
+3054..3057  out.leftLane = COPY center.leftLane
+3058..3061  out.rightLane = COPY center.rightLane
+3062..3065  out.fromLeft = COPY center.fromLeft
+3066..3069  out.fromRight = COPY center.fromRight
+3070..3070  GO 3330
+3071..3076  temporary.flag = EQ center.tau geometry.verifyStart
+3077..3078  BR temporary.flag 3079 3088
+3079..3080  out.verify = SET 1
+3081..3086  out.active = LT literal.one center.liveOutputs
+3087..3087  GO 3330
+3088..3103  verifier.delta = SUB center.tau geometry.verifyStart
+3104..3119  verifier.delta = SUB verifier.delta literal.one
+3120..3206  -,verifier.phase = DIVMOD verifier.delta literal.epoch
+3207..3212  temporary.flag = EQ verifier.phase literal.zero
+3213..3214  BR temporary.flag 3215 3230
+3215..3216  out.verify = SET 2
+3217..3220  out.active = COPY center.active
+3221..3224  out.leftLane = COPY center.active
+3225..3228  out.rightLane = COPY center.active
+3229..3229  GO 3330
+3230..3235  verifier.last = EQ verifier.phase geometry.M
+3236..3237  out.verify = SET 3
+3238..3239  BR verifier.last 3240 3242
+3240..3241  out.verify = SET 4
+3242..3247  out.rightLane = AND bond.strictLeft left.rightLane
+3248..3253  out.leftLane = AND bond.strictRight right.leftLane
+3254..3259  verifier.nLeft = ADD center.fromLeft out.rightLane
+3260..3265  verifier.nRight = ADD center.fromRight out.leftLane
+3266..3271  temporary.flag = LT geometry.M verifier.nLeft
+3272..3273  BR temporary.flag 3274 3279
+3274..3277  out.fromLeft = COPY geometry.M
+3278..3278  GO 3283
+3279..3282  out.fromLeft = COPY verifier.nLeft
+3283..3288  temporary.flag = LT geometry.M verifier.nRight
+3289..3290  BR temporary.flag 3291 3296
+3291..3294  out.fromRight = COPY geometry.M
+3295..3295  GO 3300
+3296..3299  out.fromRight = COPY verifier.nRight
+3300..3305  temporary.a = LT geometry.threshold verifier.nLeft
+3306..3311  temporary.b = LT geometry.threshold verifier.nRight
+3312..3317  temporary.a = OR temporary.a temporary.b
+3318..3323  temporary.a = AND temporary.a verifier.last
+3324..3329  out.active = OR center.active temporary.a
+3330..3330  GO 16220

@@ -1,0 +1,27 @@
+Tuple w = 10^10. Exact values of the literals without P0 = 2^w; closed forms for the others.
+log2 d0 + w log2 3 = 15849625175.307966558905...
+q                100000000000000000000
+A                1000000000000000000000000000000
+B                12800000000000000000000
+H0               200000000000000000002
+d0               400000000000000000004000000000800000000000000000008
+M                5120000001024
+threshold        160000000032
+growStride       30000000000000000000000000000000000000000
+growAttackEnd    20000000000000000000000000000000000000000
+headBits         16
+flagsBits        14
+counterBits      43
+Q                44392
+F                10368
+quoteBytes       710240
+w                10000000000
+quoteBlocks      694
+evaluatorSteps   10^640
+addressBits      10000000004 (bitlength of 2^(w+4) - 1)
+clockBits        15849625176
+bodyLength       25849625405 <= 3w+229
+u - start        12924812703 (start = u - ceil(J/2), since P0 is even)
+quoteBase - u    12924812704 (the packet term exceeds 645)
+U_initial, U_halt are indices in U.json; the certificate checks them against the listing.
+[exit code 0]

@@ -1,4 +1,4 @@
-"""Exact checks of the explicit numerical claims printed in the new material of version 5.0.0.
+"""Exact evaluation of the explicit numerical claims of the material new in version 5.0.0.
 Run: python programs/numeric_checks.py   (Python 3 standard library only)."""
 
 from fractions import Fraction as Fr
@@ -136,13 +136,22 @@ for T in (2, 3, 4):
             ok &= sum(ai * ai for ai in a) / T - abar ** 2 == gap
 check('1/(8T) gap', ok)
 
-# 13. Nondecay average: |M|<=1/2 gives |M0 Mz|<=1/4; (2R+1)^2/(4L^2)+1/32 < 1/16 for large L.
-ok = all(Fr((2 * R + 1) ** 2, 4 * L * L) + Fr(1, 32) < Fr(1, 16) for R in (1, 5, 20) for L in [10 * (2 * R + 1)])
+# 13. Nondecay average (Lemma 15.2 as printed): |M|<=1 gives |Cov|<=1, so the average is at most
+#     (2 rho + 1)^2 / L^2 + m^2 / 2, which is < m^2 once L > sqrt(2) (2 rho + 1) / m. Checked at
+#     m = 1/4 (Theorem B) and m = 1/8 (Theorem B'), rho in (1, 5, 20), L = 2 (2 rho + 1) / m and larger,
+#     and the bound fails at L = (2 rho + 1) / m, so the threshold is of the right order.
+ok = True
+for m in (Fr(1, 4), Fr(1, 8)):
+    for rho in (1, 5, 20):
+        for mult in (2, 3, 10):
+            L = mult * (2 * rho + 1) * m.denominator
+            ok &= Fr((2 * rho + 1) ** 2, L * L) + m * m / 2 < m * m
+        L = (2 * rho + 1) * m.denominator
+        ok &= not (Fr((2 * rho + 1) ** 2, L * L) + m * m / 2 < m * m)
 check('nondecay averaging inequality', ok)
 
 for name, ok in results:
-    print(('PASS ' if ok else 'FAIL ') + name)
+    print(('holds: ' if ok else 'does not hold: ') + name)
 n_pass = sum(ok for _, ok in results)
-print(f'{n_pass}/{len(results)} checks passed')
-print('ALL PASS' if results and n_pass == len(results) else 'SOME FAIL')
+print(f'{n_pass} of {len(results)} claims hold')
 raise SystemExit(0 if results and n_pass == len(results) else 1)

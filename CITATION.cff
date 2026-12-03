@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: |-
-  Preprint. Version 6.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
-  Previous version: 5.0.0 (10.5281/zenodo.24665138).
-title: "Undecidable phases at positive noise and positive temperature: one finite-range, finite-energy interaction on the square lattice, with temperature as its only input"
-version: 6.0.0
+  Preprint. Version 7.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+  Previous version: 6.0.0 (10.5281/zenodo.24713523).
+title: "Undecidability of symmetry breaking at low positive temperatures in one classical finite-range lattice model: temperature is the only input"
+version: 7.0.0
 doi: "10.5281/zenodo.24147268"
-date-released: '2026-12-01'
+date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
   - family-names: Douglas
@@ -14,11 +14,11 @@ authors:
   - family-names: Mghirbi
     given-names: Nidhal
     orcid: https://orcid.org/0009-0005-6534-1118
-keywords: ["cellular automata", "probabilistic cellular automata", "noise", "ergodicity", "undecidability", "halting problem", "Gibbs measures", "phase transitions", "decay of correlations", "noise diagram", "phase diagrams", "exponential weak mixing", "effectively open sets", "nearest-neighbor interactions", "order parameter", "quenched disorder", "random couplings"]
-abstract: "Can the phase of one fixed classical system be undecidable at positive temperature, or under disorder? A recent review lists both questions as open. Earlier answers to versions of the temperature question needed families of interactions, hard constraints, long-range couplings or at least four dimensions. We construct one translation-invariant interaction on the square lattice, with finite range and finite energies, that works as a noisy computer whose input is the temperature. Engineered and astronomically large, it has an exact symmetry and computable disjoint temperature windows, one per program of a universal machine, which recede to zero temperature. In a halting program's window it has exactly one Gibbs state, and boundary influence decays exponentially with distance, uniformly in the volume; in the others, ordered states exchanged by the symmetry coexist. So deciding the phase, given a rational temperature in the windows, is equivalent to the halting problem. The dichotomy also holds for a second model whose interaction terms sit on nearest-neighbor bonds and take the values 0 and 1. If the first model's couplings are independent, identically distributed and take finitely many positive rational values, uniqueness versus order holds for its translation-covariant quenched Gibbs states. Heat cannot see the first model's phase: its Boltzmann factors are, up to constants, transition probabilities of a noisy cellular automaton, and its pressure is an explicit analytic function of temperature. A field coupled to the order parameter can: the spontaneous order parameter is zero in halting windows and at least 1/4 in the others."
+keywords: ["cellular automata", "probabilistic cellular automata", "noise", "ergodicity", "undecidability", "halting problem", "Gibbs measures", "phase transitions", "decay of correlations", "noise diagram", "phase diagrams", "exponential weak mixing", "effectively open sets", "nearest-neighbor interactions", "order parameter", "quenched disorder", "random couplings", "symmetry breaking", "spin-flip symmetry", "mixing time", "fault-tolerant computation"]
+abstract: "We construct one classical translation-invariant interaction on the square lattice, with finite alphabet and range and terms of energy 0 or 1, and computable inverse-temperature windows, one per program, accumulating at zero temperature. Under the construction hypotheses of Theorem A, beyond a fixed index, the model has exactly one Gibbs state throughout the window of a halting program and at least two throughout that of a nonhalting one, including a spin-flip pair in which an on-site spin has opposite means of size at least 1/2. For rational inverse temperatures promised in such windows, deciding the phase is Turing equivalent to the halting problem. One lattice direction is the time of a cellular automaton that reads the program from its temperature-dependent noise and runs it in a self-correcting hierarchy after Gács. Fix a total-variation tolerance in (0, 1/2]. For programs halting after at least three steps, worst-start forgetting time and worst-boundary square radius have lower bounds exponential in the running time, and no total computable function of the rational inverse temperature bounds either on the promised halting windows. When the halted rank reaches the thermal rank, the logarithm of the time to the base of the clock period is that rank up to a bounded error; under further spatial hypotheses, that of the radius lies between the rank and 1.631 times it, up to bounded additive errors. The alternative holds on a relatively open set of equal-spectrum energy tables, with the exact spin-flip pair on its symmetric part; arbitrarily small symmetric changes on the same stencil can suppress the signed magnetization gap or create coexistence at all sufficiently low temperatures."
 preferred-citation:
   type: article
-  title: "Undecidable phases at positive noise and positive temperature: one finite-range, finite-energy interaction on the square lattice, with temperature as its only input"
+  title: "Undecidability of symmetry breaking at low positive temperatures in one classical finite-range lattice model: temperature is the only input"
   authors:
     - family-names: Douglas
       given-names: Seth

@@ -8,26 +8,32 @@
 \usepackage{microtype}
 \usepackage{array,booktabs,longtable,enumitem}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,shapes.geometric,calc,fit}
+
+% One palette for every figure (colour-blind safe; the two state colours differ in greyscale lightness).
+\definecolor{cOne}{HTML}{56B4E9}    % one Gibbs state (light)
+\definecolor{cTwo}{HTML}{D55E00}    % two Gibbs states (dark)
+\definecolor{cInk}{HTML}{0072B2}    % structure, arrows
+\definecolor{cMark}{HTML}{E69F00}   % marks, highlights
+\definecolor{cGrey}{HTML}{8C8C8C}   % background, unclaimed
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{plain}
 \newtheorem{theoremA}{Theorem}
 \renewcommand{\thetheoremA}{A}
 \newtheorem{theoremB}{Theorem}
 \renewcommand{\thetheoremB}{B}
-\newtheorem{theoremBp}{Theorem}
-\renewcommand{\thetheoremBp}{B\('\)}
 \newtheorem{theoremC}{Theorem}
 \renewcommand{\thetheoremC}{C}
 \newtheorem{theoremD}{Theorem}
 \renewcommand{\thetheoremD}{D}
-\newtheorem{theoremE}{Theorem}
-\renewcommand{\thetheoremE}{E}
-\newtheorem{theoremF}{Theorem}
-\renewcommand{\thetheoremF}{F}
+\newtheorem{theoremS}{Theorem}
+\renewcommand{\thetheoremS}{S}
 \newtheorem{headtheorem}[theorem]{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{transfer}[theorem]{Theorem}
@@ -48,6 +54,12 @@
 \newcommand{\live}{\mathrm{live}}
 \newcommand{\Iwin}{I_n}
 \newcommand{\QEDsection}{\par\medskip\noindent}
+% The clock period of the automaton. One macro, so that its symbol can be changed in one place.
+\newcommand{\clk}{\Gamma}
+% The thermal rank of Theorem B.
+\newcommand{\jth}{j^{\rm th}_n}
+% Opening paragraph of a section: what it proves, what it uses, what it feeds.
+\newcommand{\sectionrole}[1]{\par\noindent\emph{What this section does.} #1\par\medskip}
 \setlist{nosep}
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{2em}
@@ -90,42 +102,58 @@
 \ExplSyntaxOff
 
 \newcommand{\releasemonth}{December}
-\title{\vspace{-1.2cm}\LARGE Undecidable phases at positive noise and positive temperature\\[0.4em]\Large One finite-range, finite-energy interaction on the square lattice,\\ with temperature as its only input}
+\title{\vspace{-1.2cm}\LARGE Undecidability of symmetry breaking at low positive temperatures in one classical finite-range lattice model\\[0.4em]\Large Temperature is the only input}
 \author{Seth Douglas \and Nidhal Mghirbi}
-\date{\small Version 6.0.0, \releasemonth{} 2026}
+\date{\small Version 7.0.0, \releasemonth{} 2026}
 
 \begin{document}
 \maketitle
 \begin{center}
-\small Claude Opus 5.5, Claude Fable 5.2, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim.
+\small Claude Opus 5.5, Claude Fable 5.2, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim. Sections~\ref{sec:estimates}--\ref{sec:dynamics} (pages~\pageref{sec:estimates}--\pageref{end:dynamics}) give the hierarchy arguments, Section~\ref{sec:signproof} gives the signed arguments, and the supplement gives the finite-machine listings and their implementation arguments; the theorem statements and Table~\ref{tab:status} identify the inputs and their status.
 \end{center}
 \begin{center}
-\small Archive: \href{https://doi.org/10.5281/zenodo.24147268}{doi:10.5281/zenodo.24147268}
+\small Archive, all versions: \href{https://doi.org/10.5281/zenodo.24147268}{doi:10.5281/zenodo.24147268}.
+\end{center}
+\begin{center}
+\small The construction uses five lemmas about listed finite machines (Section~\ref{sec:claims}), and the stored-sign rule three more, \textup{(I6)--(I8)}; the archived supplement contains the finite-machine listings and the written arguments for \textup{(I1)--(I8)}. Section~\ref{sec:status} gives the status and main dependencies of the headline results and the listed auxiliary results.
 \end{center}
 \begin{abstract}
-Can the phase of one fixed classical system be undecidable at positive temperature, or under disorder? A recent review lists both questions as open. Earlier answers to versions of the temperature question needed families of interactions, hard constraints, long-range couplings or at least four dimensions. We construct one translation-invariant interaction on the square lattice, with finite range and finite energies, that works as a noisy computer whose input is the temperature. Engineered and astronomically large, it has an exact symmetry and computable disjoint temperature windows, one per program of a universal machine, which recede to zero temperature. In a halting program's window it has exactly one Gibbs state, and boundary influence decays exponentially with distance, uniformly in the volume; in the others, ordered states exchanged by the symmetry coexist. So deciding the phase, given a rational temperature in the windows, is equivalent to the halting problem. The dichotomy also holds for a second model whose interaction terms sit on nearest-neighbor bonds and take the values 0 and 1. If the first model's couplings are independent, identically distributed and take finitely many positive rational values, uniqueness versus order holds for its translation-covariant quenched Gibbs states. Heat cannot see the first model's phase: its Boltzmann factors are, up to constants, transition probabilities of a noisy cellular automaton, and its pressure is an explicit analytic function of temperature. A field coupled to the order parameter can: the spontaneous order parameter is zero in halting windows and at least 1/4 in the others.
+We construct one classical translation-invariant interaction on the square lattice, with finite alphabet and range and terms of energy 0 or 1, and computable inverse-temperature windows, one per program, accumulating at zero temperature. Under the construction hypotheses of Theorem A, beyond a fixed index, the model has exactly one Gibbs state throughout the window of a halting program and at least two throughout that of a nonhalting one, including a spin-flip pair in which an on-site spin has opposite means of size at least 1/2. For rational inverse temperatures promised in such windows, deciding the phase is Turing equivalent to the halting problem. One lattice direction is the time of a cellular automaton that reads the program from its temperature-dependent noise and runs it in a self-correcting hierarchy after G\'acs. Fix a total-variation tolerance in (0, 1/2]. For programs halting after at least three steps, worst-start forgetting time and worst-boundary square radius have lower bounds exponential in the running time, and no total computable function of the rational inverse temperature bounds either on the promised halting windows. When the halted rank reaches the thermal rank, the logarithm of the time to the base of the clock period is that rank up to a bounded error; under further spatial hypotheses, that of the radius lies between the rank and 1.631 times it, up to bounded additive errors. The alternative holds on a relatively open set of equal-spectrum energy tables, with the exact spin-flip pair on its symmetric part; arbitrarily small symmetric changes on the same stencil can suppress the signed magnetization gap or create coexistence at all sufficiently low temperatures.
 \end{abstract}
 {\small\tableofcontents}
 
-\input{introduction}
+% Part I: the paper a physicist reads.
+\input{intro}
+\input{results}
+\input{howitworks}
+
+\setcounter{part}{1}
+\part{The construction}
+\input{checking}
 \input{model}
 \input{construction}
+\input{wrapped}
+
+\part{The proofs}
 \input{estimates}
 \input{organization}
 \input{dynamics}
-\input{closed-windows}
 \input{gibbs}
+\input{signproof}
+\input{finitelab}
+
+\part{Further results}
+\input{further}
 \input{decay}
 \input{pair}
 \input{field}
 \input{disorder}
+\input{closed-windows}
 \input{effective-openness}
-\input{sequential-realization}
-\input{algebraic-diagrams}
-\input{finite-rational}
-\input{finite-algebraic}
+\input{stability}
 \input{discussion}
 \appendix
 \input{appendices}
+\input{robustness}
 \input{references}
 \end{document}

@@ -1,0 +1,225 @@
+\section{How the construction works}\label{sec:howitworks}
+
+This section explains the construction and the proofs without the details, in the order in which a reader meets them: the model as the history of a noisy automaton (Section~\ref{sec:how-model}), the self-correcting hierarchy that runs the program (Section~\ref{sec:how-hierarchy}), how the program is read from the noise (Section~\ref{sec:how-reader}), the stored sign and the repetition code that carries it (Section~\ref{sec:how-sign}), and why the time to see the phase is the running time (Section~\ref{sec:how-time}). Each step names the section where it is proved. Our words for the parts of the construction are listed, with standard equivalents, in the glossary at the end (Section~\ref{sec:glossary}); in this section we use the standard words.
+
+\subsection{The model is the history of a noisy automaton}\label{sec:how-model}
+
+A probabilistic cellular automaton on the line updates all sites at once: the new symbol at \(x\) is drawn from a law \(p(\cdot\mid\xi)\) that depends on the old symbols \(\xi\) at the sites \(x-r,\ldots,x+r\). Draw its space--time history in the plane, with time pointing up: row \(t\) is the configuration at time \(t\). If the transition probabilities are proportional to \(e^{-\beta H(c,\xi)}\) and every row of the table \(H\) has the same multiset of entries, then the normalizing factor is the same for every \(\xi\), and the law of a two-sided stationary trajectory (a history) is a Gibbs measure of the two-dimensional interaction that gives each site \(v=(x,t)\) the energy \(H(\omega_v,\omega_{U(v)})\), where \(U(v)\) is the parent row of \(v\) \cite{dk,gklm,lms}. The simplest case is uniform replacement: the automaton applies a rule \(g\) and then, with probability \(\varepsilon\), replaces the result by a uniformly random symbol. Its space--time interaction is the mismatch interaction, energy \(1\) where a site disagrees with the rule applied to its parents and \(0\) where it agrees, and the inverse temperature and the noise rate are related by \(\varepsilon=N/(e^\beta+N-1)\) for an alphabet of \(N\) symbols \eqref{eq:rate-temperature}. Low temperature is low noise. Figure~\ref{fig:toy} shows such a history for a toy rule.
+
+\begin{figure}[t]
+\centering
+\input{fig-toy}
+\caption{A computed toy, not the automaton of this paper: the space--time history of a noisy majority rule. Each row is a ring of \(48\) sites with symbols \(0\) (white) and \(1\) (shaded), and time runs upward. Row~\(0\) is uniformly random; each later row applies the majority of the three sites \(x-1,x,x+1\) below and then, independently at each site with probability \(\varepsilon=0.1\), replaces the result by a uniformly random symbol (\(32\) steps, seed~\(1\) of \texttt{programs/toy\_figure.py}). A circle marks each of the \(\toyMarks\) sites that differ from the majority of the three sites below them: these are the sites of energy~\(1\) of the mismatch interaction, and, given row~\(0\), the probability of the history is proportional to \(e^{-\beta m}\), where \(m\) is the number of marks and \(e^\beta=19\) by \eqref{eq:rate-temperature}. The rule turns the random start into bands of equal symbols within a few steps. An isolated mark inside a band is undone at the next step; a mark at the edge of a band moves the edge; and two adjacent marks in one row (sites \(19\) and~\(20\) at \(t=29\)) start a new band that the rule keeps. Majority voting on the line does not remove such errors; the automaton of this paper uses the hierarchy of Section~\ref{sec:how-hierarchy}.}\label{fig:toy}
+\end{figure}
+
+Two facts turn statements about the automaton into statements about Gibbs states. First, the law of a two-sided stationary history of the automaton is a Gibbs state (Lemma~\ref{lem:trajectory-dlr}); so if the automaton keeps a memory of its start, the lattice model has several Gibbs states. The converse is not automatic: a Gibbs state may be conditioned on a boundary in the future, and such a state need not be a history driven forward by independent noise. The second fact handles this. Suppose that, with one realization of the noise, the histories from all starting rows agree at a given site after time \(t\) except with probability \(C_ne^{-c_nt}\): the map from the starting row to the symbol at that site is then constant (the histories \emph{coalesce}). Agreement of each fixed pair of starts would not be enough, since a disagreeing pair can be chosen after the noise is seen. Then the lattice model has exactly one Gibbs state, and the influence of the boundary of a finite volume on a site decays exponentially with the distance (Theorem~\ref{thm:transfer}). The proof compares the law of one site with and without a future boundary. For the future to matter, disagreements must be carried through regions where the noise is atypical, at every level of a scale hierarchy below the boundary; if \(d\) regions are atypical at the top, at least of order \(d/\ell\) are atypical \(\ell\) levels lower, because on a line a region lies close to only a bounded number of others at each scale, and the divergence of the harmonic series lets the probability cost of these regions beat the gain from the boundary, which is of order \(d\). This is where the line is used (Section~\ref{sec:transfer}).
+
+\subsection{A self-correcting hierarchy that runs one program}\label{sec:how-hierarchy}
+
+The automaton follows G\'acs's design \cite{gacs86,gacs01}. Its sites are grouped into blocks of \(P\) sites, and a block simulates one site of a coarser automaton of the same kind; blocks of blocks simulate a still coarser one, and so on without end (Figure~\ref{fig:how-hierarchy}). We call the coarseness the \emph{level} of a site: a site of level \(j\) is a block of \(P^j\) physical sites, and one step of level \(j\) is a period of \(\clk\) steps of level \(j-1\), that is \(\clk^j\) physical steps, where the clock period \(\clk\ge3^{10^{10}}\) is fixed once and for all (Section~\ref{sec:clock}). During one period a block first repairs its own structure: it erases sites whose neighbours disagree with them about the block's geometry and regrows damaged parts from intact ones. It then three times reads the encoded states of itself and its two neighbours, takes a majority vote, evaluates the rule of the coarser automaton once, and writes five copies of the encoded result; a final majority vote decides which sites survive (Sections~\ref{sec:native}--\ref{sec:verifier}). The same finite program runs at every level, on words twice as long at each level up. A finite program that evaluates one coarse step is a universal interpreter; the supplement lists it as one program of \(44{,}390\) rows and proves that it computes the rule (Section~\ref{sec:claims}).
+
+Errors are corrected at every level. The noise makes faults at random places, but faults that are dense at the scale of level \(j\) are rare at that scale, so a block of level \(j\) sees, with high probability, only faults that are isolated at the scale of its children, which its repair and voting remove (Section~\ref{sec:estimates}, Lemmas~\ref{lem:sparse-witness} and~\ref{lem:joint}). That a block simulates its coarse site correctly whenever the faults inside it are sparse in this sense is the organization induction, Proposition~\ref{prop:organization}, proved in Section~\ref{sec:organization}; it takes about sixty pages and is the part of the proof that adapts G\'acs's arguments most closely. We prove it directly, because our automaton also reads its program from the noise and carries a sign, and G\'acs's theorem does not apply as stated.
+
+\emph{What ``sparse'' means.} Sparsity is defined scale by scale (Definition~\ref{def:sparse}). A set of faults is sparse at level \(0\) if it is empty, and sparse at level \(j\) if in every space--time window a few blocks of level \(j\) across, one window a few blocks of level \(j-1\) across can be removed so that what remains is sparse at level \(j-1\). So at each level a block may contain one damaged region of the size of a child, and the damage elsewhere must be sparse at the level below. If a box fails to be sparse at level \(j+1\), it contains two disjoint boxes that fail at level \(j\) (Lemma~\ref{lem:sparse-witness}); since the faults in disjoint boxes are independent, the probability of failure squares from one level to the next, and for a prescribed box of level \(j\) it is at most \(C_0\varepsilon^{c_02^j}\). Faults at a fixed site are frequent over long times, but a pattern of faults that a block of level \(j\) cannot repair has a probability doubly exponentially small in \(j\). Actual faults are not independent of everything, since the reader and the stripes depend on the noise in a correlated way; Lemma~\ref{lem:joint} extends the estimate to the faults charged to these layers (the painted errors), with their supports.
+
+\emph{Why a sparse block computes correctly.} A block of level \(j\) has to do three things in each period of \(\clk\) steps of level \(j-1\): keep its shape, compute, and decide. It keeps its shape by the structural repair steps, which erase sites that disagree with their neighbours about the block's geometry and regrow them from intact parts; a damaged child-sized region is healed in a time that the period allows (Lemmas~\ref{lem:ordinary-start}--\ref{lem:ordinary-response}). It computes three times, each time reading the encoded states of itself and its two neighbours, voting over the three copies, running the interpreter once and writing five copies of the result, so that one damaged repetition is outvoted (Lemma~\ref{lem:ballot}). It decides at the end of the period: a verifier checks local consistency, and a final vote over the three completed results decides which sites survive and what they carry. When the faults are sparse in a protected neighbourhood of the block and its neighbours, and the levels below are ordinary and have not halted, the result is the coarse rule applied to the true coarse states; this holds at every level at once, because the same argument applies to the coarse automaton that the blocks simulate, with the coarse faults being the blocks that failed (Proposition~\ref{prop:organization}).
+
+Each site of every level holds a register for the program, which the rule never overwrites from below: the program register. At the lowest levels it is in a search mode. At level \(n+1\), where \(n\) is the program read from the noise as explained in Section~\ref{sec:how-reader}, it is set to the initial configuration of the universal machine \(U\) on input \(n\), and from then on each level performs one step of \(U\) on the register it inherits from the level below (Section~\ref{sec:parameter}, Lemma~\ref{lem:locking}). If \(U(n)\) halts after \(\tau(n)\) steps, the register of level \(K=n+1+\tau(n)\) holds a halted configuration, and the rule of every site of that level returns the empty symbol: above level \(K\) nothing is simulated. Then the noise erases what the lower levels store, and any two starting rows coalesce (Lemmas~\ref{lem:cap-cut} and~\ref{lem:ascent}, Section~\ref{sec:halting}). If \(U(n)\) runs forever, every level keeps simulating the next, and the clocks of all levels keep running: from a suitable start the clock phase at time \(t\) is \(t\bmod\clk\) with probability greater than \(3/4\) at every site (Lemmas~\ref{lem:past} and~\ref{lem:clock-witness}). Theorem~\ref{thm:interface} collects these two properties; the later results on the construction without the stored sign use it, as Table~\ref{tab:interface-uses} records, and the proofs about the wrapped rule and of Theorem~\ref{thm:time-unsigned} also read the construction directly.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+% left panel: nested blocks
+\begin{scope}
+\foreach \i in {0,...,24} \fill[cInk] (\i*2.4+1.2,1) circle (0.45);
+\foreach \b in {0,...,4} \draw[cInk,thick,rounded corners=0.8mm] (\b*12+0.15,-0.8) rectangle (\b*12+11.85,2.8);
+\draw[black,very thick,rounded corners=1.2mm] (-0.6,-2.2) rectangle (60.6,4.2);
+\node[anchor=west] at (62,1) {level 0, 1, 2};
+\draw[decorate,decoration={brace,amplitude=1.6mm,mirror}] (0.2,-3.4) -- (11.8,-3.4) node[midway,below=2mm,align=center] {a site of level 1:\\ \(P\) sites};
+\draw[decorate,decoration={brace,amplitude=1.6mm,mirror}] (24,-3.4) -- (60.4,-3.4) node[midway,below=2mm,align=center] {a site of level 2: \(P\) sites of level 1};
+% time axis for levels
+\draw[-{Stealth[length=1.8mm]},thick] (-6,-1) -- (-6,30) node[above] {time};
+\foreach \y/\t in {6/{one step of level 1 \(=\clk\) steps},14/{},22/{one step of level 2 \(=\clk^2\) steps}} {}
+\fill[cOne!45] (0,7) rectangle (60,13); \draw[cInk] (0,7) rectangle (60,13);
+\node at (30,10) {one period: repair, three evaluations, vote};
+\fill[cOne!25] (0,15) rectangle (60,27); \draw[cInk] (0,15) rectangle (60,27);
+\node[align=center] at (30,21) {one step of level 2 takes \(\clk\) steps of level 1,\\ that is \(\clk^2\) physical steps};
+\node[anchor=west,align=left] at (62,10) {\(\clk\) physical steps};
+\node[anchor=west,align=left] at (62,21) {\(\clk^2\) physical steps};
+\node[anchor=south] at (30,31) {(a) blocks within blocks (not to scale; \(P\) drawn as \(5\))};
+\end{scope}
+% right panel: levels and the program
+\begin{scope}[xshift=88mm]
+\def\lev#1#2#3#4{\fill[#3] (#1,#2) rectangle (#1+20,#2+4.2); \draw[cInk] (#1,#2) rectangle (#1+20,#2+4.2); \node[font=\scriptsize] at (#1+10,#2+2.1) {#4};}
+% halting column
+\lev{0}{-2}{cGrey!25}{levels \(\le n\): search}
+\lev{0}{3}{cMark!55}{\(n+1\): locked}
+\lev{0}{8}{cOne!45}{one step of \(U\)}
+\lev{0}{13}{cOne!45}{one step of \(U\)}
+\lev{0}{18}{cTwo!60}{\(K\): halted}
+\draw[dashed,cGrey] (0,23.2) rectangle (20,27.4); \node[font=\scriptsize,text=cGrey] at (10,25.3) {empty};
+\node[align=center] at (10,32) {program\\ halts};
+% running column
+\lev{24}{-2}{cGrey!25}{levels \(\le n\): search}
+\lev{24}{3}{cMark!55}{\(n+1\): locked}
+\lev{24}{8}{cOne!45}{one step of \(U\)}
+\lev{24}{13}{cOne!45}{one step of \(U\)}
+\lev{24}{18}{cOne!45}{one step of \(U\)}
+\draw[-{Stealth[length=1.8mm]},thick] (34,23.2) -- (34,29) node[above,align=center] {every level,\\ forever};
+\node[anchor=north,align=center] at (22,-4) {(b) the program register by level};
+\end{scope}
+\end{tikzpicture}
+\caption{The hierarchy. (a) A site of level \(j\) is a block of \(P\) sites of level \(j-1\), that is \(P^j\) physical sites, and one step of level \(j\) is one period of \(\clk\) steps of level \(j-1\), that is \(\clk^j\) physical steps; in each period a block repairs itself, evaluates the coarser rule three times and votes. (b) The program register: the program \(n\) is read from the noise at the lowest levels and locked at level \(n+1\); each further level performs one step of the universal machine. If the program halts after \(\tau(n)\) steps, level \(K=n+1+\tau(n)\) is halted and nothing is simulated above it; if it runs forever, every level simulates the next, from the initialized starts of Section~\ref{sec:initialized}. Schematic, not to scale (\(P\) and \(\clk\) exceed \(2^{10^{10}}\)).}\label{fig:how-hierarchy}
+\end{figure}
+
+\subsection{Reading the program from the noise}\label{sec:how-reader}
+
+The rule is one fixed rule; the only input is the noise rate. An auxiliary layer of the automaton, separate from the hierarchy, turns the rate into the program index (Sections~\ref{sec:receiver} and~\ref{sec:stripes}). Each physical site carries a raw bit whose rule writes \(0\), so the raw bits are independent coin flips with probability \(\varepsilon/2\) of being \(1\). Rare coincidences of many raw ones, at a fixed number of nearby positions, refresh marker cells (walls) at random places; the typical distance between walls depends on the rate. A small machine running in each gap between two walls measures its length \(L\) and accepts the index \(n\) when \(L\) falls in the \(n\)-th of a sequence of disjoint ranges of lengths (\(A_n/3\le\log_2L\le2A_n\), with \(A_n=8^{n+n_0}\)). On the window \(I_n\) of rates the measured length usually falls in the \(n\)-th range, so most gaps agree on \(n\). The machine then publishes, at each site \(x\), one bit of a stripe pattern of period \(2P^n\): it uses the last randomly refreshed reference mark at or to the left of \(x\), at distance at most \(R_n=2^{\lfloor A_n/4\rfloor}\), whose complete pattern (a one followed by \(k_n=\lfloor A_n/8\rfloor\) zeros) lies inside the open gap, writes zero if there is none, and otherwise writes the parity of the integer part of \((x-o)/P^n\), \(o\) the right endpoint of that pattern. This is the bit of the stripe pattern of the whole reference row whenever the window \([x-R_n-k_n,x]\) lies inside the open gap (\ref{claim:receiver}). Many independent channels do this, each with its own phase, and on large boxes a strict majority of them show static stripes of width \(P^n\), which stay put for long times (Lemma~\ref{lem:stripes}).
+
+The hierarchy reads the stripes through the program register. A site of level \(j\) loads the stripe bits at three points spaced \(P^j\) apart. Below level \(n\) the stripes are wider than twice the spacing, so in a channel with correct stripes the three bits change at most once and the register stays in search mode; at level \(n\) the spacing equals the stripe width, both neighbouring pairs differ in a majority of channels, and the register locks the initial configuration of \(U\) on input \(n\) at level \(n+1\) (Section~\ref{sec:parameter}, Lemma~\ref{lem:locking}). Errors of the reader are themselves faults of the automaton, rare at the relevant scales, and the hierarchy corrects them like any other fault.
+
+\subsection{The stored sign and the repetition code}\label{sec:how-sign}
+
+The lattice model of Theorem~A has an on-site spin. The hierarchy of Section~\ref{sec:how-hierarchy} distinguishes its two nonhalting states only by the phase of its clock, and that is what the earlier versions of this paper used, after blocking the time axis by one clock period and doubling the model. The wrapped rule \(G\) instead stores one binary sign in the program it runs, and displays it at the lowest level as an on-site spin (Section~\ref{sec:wrapped}).
+
+\emph{The sign.} Each simulated site carries, besides the fields of the hierarchy, a private file of fixed width with a token. The lowest-level physical port has an enable bit and a binary spin. The private file is computed by a second finite program of the same kind as the interpreter, which runs alongside it and never influences the hierarchy's own computation (the private implementation lemmas \ref{claim:private-tick}--\ref{claim:private-reversal}, proved in the supplement). The file carries a sign \(b\in\{-1,1\}\) down the levels, as a token of the represented sites; at the lowest level a live site with an enable bit set shows \(b\) as its spin, and a vacant or disabled site keeps a binary spin of its own. When the program runs forever there is, for each \(b\), a start from which at every site and time the central copy shows the sign \(b\) with probability greater than \(3/4\) (Theorem~A\textup{(iv)}); averaging over translations and times gives two translation-invariant Gibbs states in which \(d\) has mean at least \(3/4-1/4=1/2\), respectively at most \(-1/2\).
+
+\emph{The repetition code.} A single error should not be able to flip a stored spin, and an isolated error should not separate two histories forever. Each physical symbol of \(G\) is therefore a bundle of \(2k+1\) copies of a core letter, the copy of index \(j\) being the core letter intended for the site \(x+j\) (Figure~\ref{fig:how-sign}). To update, each site decodes the core letters near it by a vote over the \(2k+1\) reports about each target, applies the rule of the hierarchy to the decoded letters, and writes the window of intended letters around it. Every bundle the rule proposes is a window of one intended row, even when the old bundles conflict. Unless at least \(k+1\) faults fall within distance \(2k\), more than half the reports about each target are correct, so the decoded letter is the intended one, and an indicator (the syndrome) records exactly whether the site's own bundle was wrong. With \(k=64{,}016{,}881{,}052\), dense faults are far rarer than anything the hierarchy has to correct.
+
+\emph{The reader under the code.} The raw bits of Section~\ref{sec:how-reader} are read only by gates that change a register or use a raw bit when several distinct probes show a one simultaneously, never on a single one. So one isolated fault cannot move the reader, whatever its content, and the reader's estimates hold for the code as they did before (the probe-and-mark form of the estimates, Lemma~\ref{lem:probe-mark}).
+
+\emph{Why halting gives one Gibbs state.} If the program halts, the hierarchy collapses above level \(K\) and the private files are reset to a default; only the hidden spins of disabled sites could keep two histories apart. At a site whose proposed token is zero, a vacancy or a disabled site, the physical port keeps a binary spin and multiplies the old spin by \((-1)^s\), where \(s\) is the old syndrome: \(d'=(-1)^sd\). The same flip applied to two opposite spins keeps them opposite; the reset comes from the coupling. All starting rows are coupled through common offers and fair signs, and at an isolated offer the fault decision depends on the history: there is a fault exactly when the history's intended spin differs from the common fair sign, so the next spin is that sign in every history at once. With this coupling all histories agree, on the whole bundle, at each site except with probability \(C_ne^{-c_nt}\), and the transfer theorem, adapted to innovations that are finite-range functions of i.i.d.\ variables, gives exactly one Gibbs state with exponential weak mixing (Section~\ref{sec:signproof}). When the table is invariant under the spin flip \(R\), the unique state is \(R\)-invariant, so \(d\) has mean zero.
+
+\emph{The spin flip, and its limits.} The involution \(R\) negates the spin of every copy and every odd token of the private file and leaves the hierarchy's fields alone; the rule commutes with it \ref{claim:private-reversal}. When the specification is \(R\)-invariant, for instance when \(H(Rc,R\xi)=H(c,\xi)\), the reflection of a Gibbs state is a Gibbs state, so the two nonhalting states can be chosen exchanged by \(R\). The equal-spectrum tables near the mismatch interaction include tables that are not \(R\)-invariant, and for some of them no Gibbs state has a reflected partner: \(R\)-invariance of the specification is necessary for an exchanged pair (Theorem~A\textup{(iii)}, Lemma~\ref{lem:no-partner}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\def\kk{2}
+% sites x-3..x+3 at horizontal positions
+\foreach \s in {-3,...,3} {
+  \foreach \j in {-2,...,2} {
+    \pgfmathtruncatemacro{\tgt}{\s+\j}
+    \ifnum\tgt=0
+      \fill[cTwo!65] (\s*15-5,\j*5-2.2) rectangle (\s*15+5,\j*5+2.2);
+    \else
+      \fill[cOne!25] (\s*15-5,\j*5-2.2) rectangle (\s*15+5,\j*5+2.2);
+    \fi
+    \draw[cInk] (\s*15-5,\j*5-2.2) rectangle (\s*15+5,\j*5+2.2);
+    \node[font=\scriptsize] at (\s*15,\j*5) {\(c_{\tgt}\)};
+  }
+  \draw[black,thick] (\s*15-5.6,-12.8) rectangle (\s*15+5.6,12.8);
+}
+\node[anchor=north] at (-45,-13.5) {\(x-3\)};
+\node[anchor=north] at (-30,-13.5) {\(x-2\)};
+\node[anchor=north] at (-15,-13.5) {\(x-1\)};
+\node[anchor=north] at (0,-13.5) {\(x\)};
+\node[anchor=north] at (15,-13.5) {\(x+1\)};
+\node[anchor=north] at (30,-13.5) {\(x+2\)};
+\node[anchor=north] at (45,-13.5) {\(x+3\)};
+\node[anchor=east,align=right] at (-53,0) {copy index\\ \(j=-k,\ldots,k\)};
+% vote
+\node[draw=black,thick,fill=white,rounded corners=1mm,align=center] (vote) at (0,26) {vote over the \(2k+1\) reports about \(x\)\\ gives the decoded core letter at \(x\)};
+\draw[-{Stealth[length=1.8mm]},thick,cTwo] (-30,12.8) -- (vote.south west);
+\draw[-{Stealth[length=1.8mm]},thick,cTwo] (30,12.8) -- (vote.south east);
+\draw[-{Stealth[length=1.8mm]},thick,cTwo] (0,12.8) -- (vote.south);
+% core letter fields
+\begin{scope}[yshift=-30mm]
+\draw[thick] (-40,0) rectangle (10,6); \node at (-15,3) {public fields of the hierarchy};
+\draw[thick,fill=cMark!35] (10,0) rectangle (30,6); \node at (20,3) {private file};
+\draw[thick] (30,0) rectangle (36,6); \node at (33,3) {\(e\)};
+\draw[thick,fill=cTwo!35] (36,0) rectangle (42,6); \node at (39,3) {\(d\)};
+\node[anchor=east,align=right] at (-42,3) {a core letter:};
+\node[anchor=north,align=center,text width=120mm] at (0,-1.5) {The flip \(R\) negates \(d\) and the odd tokens of the private file in every copy, and fixes the public fields and \(e\).\\ The on-site spin of the lattice model is \(d\) of the central copy \(j=0\).};
+\end{scope}
+\end{tikzpicture}
+\caption{The repetition code and the sign. Each physical site holds a bundle of \(2k+1\) copies of a core letter (drawn for \(k=2\)); the copy of index \(j\) at site \(y\) is the letter intended for site \(y+j\), so the \(2k+1\) reports about one target lie on a diagonal (dark). The rule decodes each target by a vote over its reports; a fault at one site changes at most one report about each target. A core letter carries the fields of the hierarchy, a private file, an enable bit \(e\) and a binary spin \(d\). Schematic.}\label{fig:how-sign}
+\end{figure}
+
+\emph{Stability.} The proof uses only that the rows of the energy table share one multiset of energies and have their unique minimum at the rule's output: then the specification is that of a noisy automaton whose correct output has probability \(1-u_H(\beta)\), with the wrong outputs distributed in any way. Strict inequalities are an open condition, so the alternative persists on a relatively open set of such tables, each with its own windows (Theorem~A\textup{(iii)}). Leaving this class, a small symmetric change can break it: a slightly cheaper wrong child that toggles the enable bit, offered in every row where the spins of the proposed bundle are nearly balanced, brings the absolute mean of \(d\) below \(10^{-3}\) in every invariant Gibbs state at every temperature (Theorem~S\textup{(3)}). The changes that stay within the class have positive codimension, which is why there is no conflict with the classical fact that uniqueness is generic in the space of all interactions.
+
+\subsection{Why the time to see the phase is the running time}\label{sec:how-time}
+
+On the window of a halting program the hierarchy runs correctly up to level \(K-1\) for as long as its clock lasts there. When the program halts after at least three steps, a start prepared with the sign \(b\) at every level up to a finite top level keeps the sign visible at the lowest level for about \(\clk^{K-2}/4\) steps, so two starts with opposite signs are still distinguishable then: the forgetting time is at least \(\clk^{K-2}/4-2\) (Theorem~B\textup{(i)}). Once the time is a large multiple of \(\clk^{\max(K,\jth)}\), the collapse above level \(K\) has reached a prescribed site, and the coupling of Section~\ref{sec:how-sign} merges the histories there: at a prescribed site, the probability that some starts still disagree is at most \(\theta\) by time \(C\clk^{\max(K,\jth)}\log(2/\theta)\), which therefore bounds the forgetting time at tolerance \(\theta\). The thermal rank \(\jth\) is the first level whose blocks are large enough to contain the rare events of the reader, of order \(b_h\) times the inverse temperature divided by \(\log P\); above it the running time alone sets the scale.
+
+In the lattice model, the boundary of a square acts on its centre through the history it imposes. When the program halts after at least three steps, a square of radius about \(\clk^{K-2}/4\) cannot see past the clock's lifetime, so two boundaries carrying opposite signs move the centre: \(L^*_\theta\ge\clk^{K-2}/4-4\). For \(K\ge\jth\), under the spatial hypotheses of Theorem~B\textup{(ii)}, the upper bound comes as follows. A boundary condition in the future can favour histories with atypical noise, and the cost of such histories must be paid in the space directions as well as in time; blocks of level \(j\) are \(P^j\) wide and \(\clk^j\) long, and an estimate of clusters of atypical blocks that keeps the two directions apart gives \(L^*_\theta\le C_H(\clk P)^K\log(2/\theta)\) (Section~\ref{sec:finitelab}). At a fixed tolerance and above the thermal rank the exponent therefore lies between \(K\) and \((1+\log_\clk P)K<1.631K\), up to additive constants; whether it is \(K+O(1)\) is open.
+
+Since \(\tau(n)\) is not bounded by any computable function of \(n\), neither the time nor the size is bounded on the promised halting windows by any total computable function of the rational inverse temperature. For the construction without the sign corresponding bounds hold for \(0<\theta<1/2\), with the clock's phase in place of the sign (Theorem~\ref{thm:time-unsigned}).
+
+What a finite volume shows, then, is this, stated for the blocked and doubled models of Theorem~\ref{thm:time-unsigned}, where it is proved. At a rational rate or rational inverse temperature in the window of program \(n\), and a rational \(\theta\), the law of the centre of the square \([-L,L]^2\) of radius \(L\) (side \(2L+1\)), under the worst boundary condition, is a finite sum of Boltzmann weights, so for a given \(L\) one can decide whether the boundary moves the centre by more than \(\theta\) by exact comparisons, of rational numbers at a rational rate and of the signs of finitely many polynomials in \(e^{-\beta}\) at a rational inverse temperature (Theorem~\ref{thm:time-unsigned}\textup{(c)}). Fix \(0<\theta<1/2\). If the program halts, a large enough square shows that the boundary moves the centre by at most \(\theta\); on the window promise such a successful comparison certifies the halting branch at that tolerance, and the size it needs is controlled by the running time. If the program runs forever, no square ever certifies anything. A procedure that examines larger and larger squares can therefore switch its answer at most once, from ``several states'' to ``one state'', and no algorithm says when the switch has become final.
+
+\subsection{The proof in one page}\label{sec:roadmap}
+
+Table~\ref{tab:roadmap} lists the steps of the proofs of Theorems~A and~B in the order of the argument, with the section that proves each and what it uses; Figure~\ref{fig:proofmap} draws the same dependencies.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}@{}}
+\caption{The steps of the proofs of Theorems~A and~B.}\label{tab:roadmap}\\
+\toprule
+Step & Where & Uses \\
+\midrule
+\endfirsthead
+\toprule
+Step & Where & Uses \\
+\midrule
+\endhead
+The finite machines compute what their descriptions say (the receiver in the segment-local form of \ref{claim:receiver}) & Section~\ref{sec:claims}, supplement & listings, written case analysis, counts and control graphs computed from the listings \\
+Faults are sparse at every level, with probability doubly exponentially close to one & Section~\ref{sec:estimates} & independence of the noise; Lemma~\ref{lem:sparse-witness} \\
+The reader turns the rate into \(n\) and the stripes; the program locks at level \(n+1\) & Sections~\ref{sec:receiver}, \ref{sec:stripes}; Lemma~\ref{lem:locking} & raw bits; estimates \\
+A block with sparse faults simulates its coarse site & Proposition~\ref{prop:organization} & structural repair, three repetitions, vote \\
+Halting: the level \(K\) is empty and all starts coalesce & Lemmas~\ref{lem:cap-cut}, \ref{lem:ascent}, \ref{lem:window-uniform} & organization induction \\
+Running forever: an initialized start keeps its clock & Lemmas~\ref{lem:past}, \ref{lem:clock-witness}, \ref{lem:two-period} & organization induction \\
+The private file carries the sign; the code corrects single faults & Section~\ref{sec:wrapped}; Lemma~\ref{lem:rider} & \ref{claim:private-tick}--\ref{claim:private-reversal} \\
+The reader is unaffected by isolated faults & Lemma~\ref{lem:probe-mark} & gates that need several ones \\
+Halting: all starts coalesce on the whole bundle & Section~\ref{sec:signproof} & coupling with isolated offers, surrogate rows \\
+Coalescence gives one Gibbs state with mixing & Theorem~\ref{thm:transfer} and its adaptation to i.i.d.\ primitives & the harmonic-series estimate on the line \\
+Running forever: two invariant states with means \(\ge\tfrac12\) and \(\le-\tfrac12\) & Section~\ref{sec:signproof} & initialized signed start, averaging \\
+The time and size laws & Section~\ref{sec:finitelab} & finite top rank, coalescence rate, anisotropic clusters \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Glossary}\label{sec:glossary}
+
+The construction needs names for its parts; Table~\ref{tab:glossary} gives each of our words with the standard term it corresponds to and where it is defined.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}@{}}
+\caption{Our words and standard ones.}\label{tab:glossary}\\
+\toprule
+Our word & Standard term or meaning & Where \\
+\midrule
+\endfirsthead
+\toprule
+Our word & Standard term or meaning & Where \\
+\midrule
+\endhead
+rank & level of the hierarchy of simulations; rank \(0\) is the physical automaton & Section~\ref{sec:construction} \\
+home & block of \(P=5P_0\) sites of rank \(j-1\) that simulates one site of rank \(j\) (G\'acs: colony) & Section~\ref{sec:native} \\
+packet & the encoding of one simulated state in \(P_0\) letters; a home holds five copies & Section~\ref{sec:packets} \\
+work period & one step of the simulated automaton: \(\clk\) steps of rank \(j-1\) & Section~\ref{sec:clock} \\
+Purge, Grow, Shrink & the structural repair steps of a home: erase inconsistent sites, regrow, trim (G\'acs: healing) & Section~\ref{sec:native} \\
+repetition, evaluation & one of three readings of the neighbouring packets followed by one evaluation of the simulated rule & Section~\ref{sec:packets} \\
+verifier, ballot & local consistency check and final majority vote of a work period & Section~\ref{sec:verifier} \\
+read-only parameter & program register: a word the simulation inherits from below and never overwrites & Section~\ref{sec:parameter} \\
+promotion; SEARCH, LOCKED & the update of the program register at each rank; its search and locked modes & Section~\ref{sec:parameter} \\
+first halted rank \(K\) & the rank whose register holds a halted configuration of \(U\), \(K=n+1+\tau(n)\) & Lemma~\ref{lem:locking} \\
+cap, empty cut & the empty rank above \(K\) and the region it clears & Lemma~\ref{lem:cap-cut} \\
+helper rule, lane & auxiliary automaton in separate fields that reads the noise rate; a residue class of sites that carries one copy of it & Section~\ref{sec:embedding} \\
+raw bit, probe & a field whose rule writes \(0\), so that it shows the noise; a read of it & Section~\ref{sec:receiver} \\
+receiver, wall, bin & the rate estimator: segments between noise-refreshed markers and the length ranges that identify \(n\) & Section~\ref{sec:receiver} \\
+reference channel, stripes, anchor & independent random reference bits and the period-\(2P^n\) pattern measured from them & Section~\ref{sec:stripes} \\
+sparse, painted errors & error sets that are isolated at every scale; the regions charged to faults & Section~\ref{sec:estimates} \\
+organization induction & the deterministic statement that a home whose errors are sparse in a protected test simulates correctly when the lower ranks are ordinary and unhalted & Proposition~\ref{prop:organization} \\
+interface & the summary of what the construction provides & Theorem~\ref{thm:interface} \\
+wrapper, bundle & repetition code: a symbol holds \(2k+1\) copies of a core letter & Section~\ref{sec:wrapped} \\
+syndrome & indicator that a site's own bundle disagrees with the decoded row & Section~\ref{sec:wrapped} \\
+private file, private program & the field that carries the sign, and the program that computes it & Section~\ref{sec:claims} \\
+enable, port, stored sign & the bit that makes the spin live, the spin field, and the sign \(b\) it shows & Section~\ref{sec:wrapped} \\
+rider lemma & the statement that the private computation is carried correctly by the public one & Lemma~\ref{lem:rider} \\
+probe-and-mark estimate & the reader estimates when faults are allowed to be adversarial on rare marked sets & Lemma~\ref{lem:probe-mark} \\
+mismatch interaction & space--time interaction of uniform replacement: energy \(1\) per disagreement & Section~\ref{sec:results-setting} \\
+equal-spectrum chart & the tables whose rows share one multiset of energies and have their unique minimum at the rule's output: a sufficient chart of tables whose specifications are noisy automata & Theorem~A\textup{(iii)} \\
+thermal rank & the first rank whose blocks are large enough to contain the rare events of the reader & Theorem~B \\
+crossover radius & least square radius at which the boundary moves the centre by at most \(\theta\) & Theorem~B \\
+\bottomrule
+\end{longtable}}
